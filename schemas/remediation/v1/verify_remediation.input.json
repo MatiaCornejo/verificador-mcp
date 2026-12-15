@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "before_report_id": {
+      "title": "Before Report Id",
+      "type": "string"
+    },
+    "after_report_id": {
+      "title": "After Report Id",
+      "type": "string"
+    },
+    "item_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Item Ids"
+    }
+  },
+  "required": [
+    "target_id",
+    "scope_id",
+    "before_report_id",
+    "after_report_id"
+  ],
+  "title": "verify_remediationArguments"
+}

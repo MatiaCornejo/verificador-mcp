@@ -1,0 +1,33 @@
+{
+  "assessments": [
+    {
+      "assessment_id": "E1",
+      "assumption_id": "A1",
+      "version": "1.0",
+      "date": "2026-09-01",
+      "approver": "dpo",
+      "scope": "app-salud",
+      "measure_ids": [
+        "M1"
+      ],
+      "category": "health"
+    }
+  ],
+  "measures": [
+    {
+      "measure_id": "M1",
+      "test_case_id": "T1",
+      "evidence_id": "EV1"
+    }
+  ],
+  "tests": [
+    {
+      "test_case_id": "T1"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV1"
+    }
+  ]
+}

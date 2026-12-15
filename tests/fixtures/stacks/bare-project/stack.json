@@ -1,0 +1,29 @@
+{
+ "platforms": [
+  "web",
+  "api"
+ ],
+ "reference": {
+  "PII": {
+   "field_keywords": [
+    {
+     "keyword": "email",
+     "pii_type": "EMAIL",
+     "confidence": "media"
+    },
+    {
+     "keyword": "full_name",
+     "pii_type": "NAME",
+     "confidence": "media"
+    }
+   ],
+   "patterns": {},
+   "allowlist": {}
+  }
+ },
+ "defects": [],
+ "unanalyzed": [],
+ "variants": [
+  "correct"
+ ]
+}

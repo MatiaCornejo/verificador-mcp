@@ -1,0 +1,30 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M08",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "p1",
+      "kind": "precondition",
+      "observations": {
+        "status_code": 403,
+        "effects": {
+          "db_writes": 0,
+          "queue_messages": 0,
+          "external_calls": 0,
+          "exports": 0
+        }
+      }
+    },
+    {
+      "case_id": "p2",
+      "kind": "positive_control",
+      "observations": {
+        "status_code": 200,
+        "effect_applied": true
+      }
+    }
+  ]
+}

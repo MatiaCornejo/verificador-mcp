@@ -1,0 +1,95 @@
+{
+  "artifact_revision": null,
+  "artifact_digest": null,
+  "extends": null,
+  "M01": {
+    "inventory": [],
+    "destinations": [],
+    "ignore_hosts": [],
+    "allowed_permissions": [],
+    "data_sources": []
+  },
+  "M02": {
+    "canaries": [],
+    "sinks": [],
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null
+  },
+  "M03": {
+    "datasets": []
+  },
+  "M04": {
+    "delegated_idp": null,
+    "synthetic_passwords": {},
+    "exports": []
+  },
+  "M05": {
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null,
+    "deny_codes": {},
+    "field_allowlist": {},
+    "public_routes": [],
+    "schema_sources": [],
+    "unauthenticated_roles": [],
+    "privileged_roles": [],
+    "matrix": [],
+    "privacy_defaults": {}
+  },
+  "M06": {
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null,
+    "restore_runner": null,
+    "policy": {
+      "allowed_principals": [],
+      "kms_key_required": null
+    },
+    "device_backup_allowed": null
+  },
+  "M07": {
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null,
+    "sources": [],
+    "right_routes": [],
+    "export_fields": []
+  },
+  "M08": {
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null,
+    "treatments": [],
+    "consent_history_editors": []
+  },
+  "M09": {
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null,
+    "copy_map": [],
+    "schema_sources": [],
+    "subject_tables": []
+  },
+  "M10": {
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null,
+    "approved": [],
+    "ignore_hosts": []
+  },
+  "M11": {
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null,
+    "endpoints": [],
+    "ca_bundle": null
+  },
+  "M12": {
+    "probe_cases": [],
+    "probe_target": null,
+    "probe_observer": null,
+    "assumptions": [],
+    "expected_artifact_digest": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "standard": "ISO_27034",
+ "edition": "referencia-del-proyecto",
+ "origin": "compliance-security",
+ "license": "Documento del proyecto (resumen; no es el texto de la norma ISO)",
+ "note": "Solo los numerales que los documentos del proyecto desarrollan; un numeral ausente aquí no significa que no exista en la norma.",
+ "sources": [
+  {
+   "path": "ISO/27034.md",
+   "sha256": "138c067006908402307de437388a5ea272c2443790989520df7d72d9e96e1a3e"
+  }
+ ],
+ "count": 2,
+ "entries": [
+  {
+   "id": "1.1",
+   "title": "Requisitos de Gobernanza",
+   "source_locator": "ISO/27034.md"
+  },
+  {
+   "id": "3.1",
+   "title": "Clasificación de Criticidad y Definición de TLOT",
+   "source_locator": "ISO/27034.md"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "Mode": {
+      "enum": [
+        "inspect",
+        "isolated_test"
+      ],
+      "title": "Mode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "target_id": {
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "minLength": 1,
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "mode": {
+      "$ref": "#/$defs/Mode",
+      "default": "inspect"
+    },
+    "reference_set_id": {
+      "minLength": 1,
+      "title": "Reference Set Id",
+      "type": "string"
+    },
+    "evidence_set_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Set Id"
+    },
+    "test_profile_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Test Profile Id"
+    },
+    "card_id": {
+      "pattern": "^F(0[1-9]|10)$",
+      "title": "Card Id",
+      "type": "string"
+    },
+    "point_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Point Ids"
+    }
+  },
+  "required": [
+    "target_id",
+    "scope_id",
+    "reference_set_id",
+    "card_id"
+  ],
+  "title": "CardRequest",
+  "type": "object"
+}

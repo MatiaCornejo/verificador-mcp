@@ -1,0 +1,546 @@
+{
+  "origen": "Ejemplo histórico adaptado. No reutilizar como informe firmado ni como prueba Linux.",
+  "ejemplo": {
+    "result": "fail",
+    "plan": {
+      "schema_version": "rem/1.0",
+      "target_id": "contexto-demo",
+      "scope_id": "demo",
+      "source_report_ids": [
+        "caf4212d-3a34-4863-9f3a-7ff6e73e8440"
+      ],
+      "catalog_version": "0.3.0",
+      "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+      "status": "ok",
+      "blockers": [],
+      "limitations": [
+        "Prioridad orientativa. Cada tarea conserva su propio informe y revisión."
+      ],
+      "human_review_status": "pending",
+      "legal_conclusion": "not_determined",
+      "total_tasks": 3,
+      "total_cases": 6,
+      "optional_pending": 0,
+      "counts": {
+        "P1": 2,
+        "P2": 1
+      },
+      "tasks": [
+        {
+          "capability": "credentials",
+          "component": "backend",
+          "context_level": "L3",
+          "task_id": "task_2bce4e46a3ae71f207adb5164c6ab8882d4e964770c2c6bf9aaff3f0595a8a8a",
+          "report_id": "caf4212d-3a34-4863-9f3a-7ff6e73e8440",
+          "item_id": "ri_201b97ba775b5c1f2a153fbe1cf96d03434cd7b067f1981ec9bed74dff28c342",
+          "rule_id": "M04.FAST_HASH",
+          "revision_group": "7e3a908b41bfa2d003f5a4b6b4c5ce9394e8dbcdc485b5b276ea1bec58b9d349",
+          "priority": "P1",
+          "action": "fix_control",
+          "instruction": "Aplicar la KDF aprobada y verificar todos los flujos de alta y cambio.",
+          "role": "backend",
+          "effort": "M",
+          "depends_on": [],
+          "review": null,
+          "extension": false
+        },
+        {
+          "capability": "credentials",
+          "component": "api",
+          "context_level": "L5",
+          "task_id": "task_5e56120a7fe5ce435828bc2bf83f15403f3907231dc80fe2069fbf431e4023d2",
+          "report_id": "caf4212d-3a34-4863-9f3a-7ff6e73e8440",
+          "item_id": "ri_dca9f10ef5957166ab61fb0af7751bad440740e1bcea18854cd74ccc66447a3d",
+          "rule_id": "M04.FAST_HASH",
+          "revision_group": "7e3a908b41bfa2d003f5a4b6b4c5ce9394e8dbcdc485b5b276ea1bec58b9d349",
+          "priority": "P1",
+          "action": "fix_control",
+          "instruction": "Aplicar la KDF aprobada y verificar todos los flujos de alta y cambio.",
+          "role": "backend",
+          "effort": "M",
+          "depends_on": [],
+          "review": null,
+          "extension": false
+        },
+        {
+          "capability": "credentials",
+          "component": null,
+          "context_level": "L0",
+          "task_id": "task_6e31ec3cf2000d1450313570876b7fd53bb58d5e14129067a24de0be384bb2cf",
+          "report_id": "caf4212d-3a34-4863-9f3a-7ff6e73e8440",
+          "item_id": "ri_5a6311546d58118d27bd2068377a8c539a74bc76cf4bf2441756c058a4ed6bdf",
+          "rule_id": "M04.PARAMETERS_BELOW_BASELINE",
+          "revision_group": "7e3a908b41bfa2d003f5a4b6b4c5ce9394e8dbcdc485b5b276ea1bec58b9d349",
+          "priority": "P2",
+          "action": "unblock_check",
+          "instruction": "Completar la referencia del operador. Entradas previstas: reference.M04.baseline, credentials.json, código",
+          "role": "backend",
+          "effort": "unknown",
+          "depends_on": [],
+          "review": null,
+          "extension": false
+        }
+      ],
+      "next_cursor": null
+    },
+    "examples": {
+      "backend": {
+        "guide": {
+          "schema_version": "rem/1.0",
+          "target_id": "contexto-demo",
+          "scope_id": "demo",
+          "source_report_ids": [
+            "caf4212d-3a34-4863-9f3a-7ff6e73e8440"
+          ],
+          "catalog_version": "0.3.0",
+          "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+          "status": "ok",
+          "blockers": [],
+          "limitations": [
+            "Orientación preliminar. No verifica cierres ni modifica la aplicación.",
+            "Los hashes locales comprueban consistencia, no autoría."
+          ],
+          "human_review_status": "pending",
+          "legal_conclusion": "not_determined",
+          "items": [
+            {
+              "technology": {
+                "level": "L3",
+                "platform": null,
+                "language": "typescript",
+                "component": "backend",
+                "file": "backend/src/a.ts",
+                "line": 1,
+                "symbol": null,
+                "file_digest": "sha256:8905173add0b354eda022765ccb9614e424e059d618205fc74f4556ad4acda12",
+                "framework": "nestjs",
+                "framework_version": null,
+                "version_status": "unknown",
+                "test_runner": "vitest",
+                "manifests": [
+                  "backend/package.json"
+                ],
+                "warnings": [
+                  "DECLARATION_NOT_RUNTIME",
+                  "VERSION_UNRESOLVED"
+                ]
+              },
+              "item_id": "ri_201b97ba775b5c1f2a153fbe1cf96d03434cd7b067f1981ec9bed74dff28c342",
+              "rule_id": "M04.FAST_HASH",
+              "case_status": "failed",
+              "action": "fix_control",
+              "reason_code": null,
+              "instruction": "Aplicar la KDF aprobada y verificar todos los flujos de alta y cambio.",
+              "extension": false,
+              "guide": {
+                "rule_id": "M04.FAST_HASH",
+                "guide_version": "1.0.0",
+                "language": "es",
+                "owner_role": "backend",
+                "default_priority": "P1",
+                "effort": "M",
+                "action": "fix_control",
+                "summary": "Sustituir el hash rápido en la ruta confirmada de almacenamiento de contraseñas.",
+                "preconditions": [
+                  "Confirmar uso para contraseñas",
+                  "Obtener la política de KDF vigente"
+                ],
+                "steps": [
+                  "Identificar las rutas de alta, cambio y recuperación afectadas.",
+                  "Aplicar la biblioteca de credenciales aprobada y sus parámetros de referencia.",
+                  "Preparar una migración controlada de registros anteriores y medir su avance."
+                ],
+                "acceptance": [
+                  "Las rutas nuevas usan el formato aprobado",
+                  "Se verifica la transición de registros anteriores si aplica"
+                ],
+                "required_evidence": [
+                  "Referencia M04 de la revisión",
+                  "Resultados sintéticos sin valores de credenciales"
+                ],
+                "test_refs": [
+                  "M04.FAST_HASH.good",
+                  "M04.FAST_HASH.bad",
+                  "M04.FAST_HASH.missing"
+                ],
+                "dependencies": [],
+                "stack_variants": [],
+                "rollback": "Conservar compatibilidad de lectura durante la transición sin volver a escribir formatos débiles.",
+                "review_roles": [
+                  "security"
+                ],
+                "limitations": [
+                  "La observación estática aislada no acredita autenticación ni migración."
+                ]
+              }
+            }
+          ]
+        },
+        "changes": {
+          "schema_version": "rem/1.0",
+          "target_id": "contexto-demo",
+          "scope_id": "demo",
+          "source_report_ids": [
+            "caf4212d-3a34-4863-9f3a-7ff6e73e8440"
+          ],
+          "catalog_version": "0.3.0",
+          "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+          "status": "partial",
+          "blockers": [],
+          "limitations": [
+            "Propuesta para revisión humana. No se han modificado archivos.",
+            "DECLARATION_NOT_RUNTIME",
+            "VERSION_UNRESOLVED",
+            "La observación estática aislada no acredita autenticación ni migración."
+          ],
+          "human_review_status": "pending",
+          "legal_conclusion": "not_determined",
+          "technology": {
+            "level": "L3",
+            "platform": null,
+            "language": "typescript",
+            "component": "backend",
+            "file": "backend/src/a.ts",
+            "line": 1,
+            "symbol": null,
+            "file_digest": "sha256:8905173add0b354eda022765ccb9614e424e059d618205fc74f4556ad4acda12",
+            "framework": "nestjs",
+            "framework_version": null,
+            "version_status": "unknown",
+            "test_runner": "vitest",
+            "manifests": [
+              "backend/package.json"
+            ],
+            "warnings": [
+              "DECLARATION_NOT_RUNTIME",
+              "VERSION_UNRESOLVED"
+            ]
+          },
+          "capability": "credentials",
+          "item_id": "ri_201b97ba775b5c1f2a153fbe1cf96d03434cd7b067f1981ec9bed74dff28c342",
+          "rule_id": "M04.FAST_HASH",
+          "level": "contextual",
+          "stack_id": "typescript",
+          "steps": [
+            "Identificar las rutas de alta, cambio y recuperación afectadas.",
+            "En TypeScript, separar los tipos de contraseña de entrada y credencial derivada y restringir el repositorio al segundo.",
+            "En NestJS, usar un proveedor del módulo de identidad e inyectarlo en los servicios que crean y actualizan usuarios.",
+            "Aplicar la biblioteca de credenciales aprobada y sus parámetros de referencia.",
+            "Preparar una migración controlada de registros anteriores y medir su avance."
+          ],
+          "acceptance": [
+            "Las rutas nuevas usan el formato aprobado",
+            "Se verifica la transición de registros anteriores si aplica"
+          ],
+          "rollback": "Conservar compatibilidad de lectura durante la transición sin volver a escribir formatos débiles."
+        },
+        "tests": {
+          "schema_version": "rem/1.0",
+          "target_id": "contexto-demo",
+          "scope_id": "demo",
+          "source_report_ids": [
+            "caf4212d-3a34-4863-9f3a-7ff6e73e8440"
+          ],
+          "catalog_version": "0.3.0",
+          "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+          "status": "partial",
+          "blockers": [],
+          "limitations": [
+            "Diseños sin ejecutar. Conectar fixtures y oráculos independientes del detector.",
+            "No atribuir un resultado a la revisión mientras existan bloqueos."
+          ],
+          "human_review_status": "pending",
+          "legal_conclusion": "not_determined",
+          "technology": {
+            "level": "L3",
+            "platform": null,
+            "language": "typescript",
+            "component": "backend",
+            "file": "backend/src/a.ts",
+            "line": 1,
+            "symbol": null,
+            "file_digest": "sha256:8905173add0b354eda022765ccb9614e424e059d618205fc74f4556ad4acda12",
+            "framework": "nestjs",
+            "framework_version": null,
+            "version_status": "unknown",
+            "test_runner": "vitest",
+            "manifests": [
+              "backend/package.json"
+            ],
+            "warnings": [
+              "DECLARATION_NOT_RUNTIME",
+              "VERSION_UNRESOLVED"
+            ]
+          },
+          "runner": "vitest",
+          "outline": "import {it} from 'vitest';\nimport assert from 'node:assert/strict';\nimport {runSyntheticCase, expectedCase} from './rem-fixtures.js';\nfor (const id of [\"M04.FAST_HASH.good\", \"M04.FAST_HASH.bad\", \"M04.FAST_HASH.missing\"]) {\n  it(id, async () => {\n    const result = await runSyntheticCase(id);\n    assert.equal(result.rule_id, \"M04.FAST_HASH\");\n    assert.equal(result.status, expectedCase(id));\n  });\n}\n",
+          "item_id": "ri_201b97ba775b5c1f2a153fbe1cf96d03434cd7b067f1981ec9bed74dff28c342",
+          "rule_id": "M04.FAST_HASH",
+          "scenarios": [
+            {
+              "test_ref": "M04.FAST_HASH.good",
+              "setup": "Aportar credencial sintética con KDF reconocida, escenario estable y parámetros de referencia completos.",
+              "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+              "oracle": "Acreditar con evidencia positiva: No se usa hash rápido genérico para contraseñas.",
+              "evidence": [
+                "Referencia M04 de la revisión",
+                "Resultados sintéticos sin valores de credenciales"
+              ],
+              "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+            },
+            {
+              "test_ref": "M04.FAST_HASH.bad",
+              "setup": "Cambiar únicamente el formato sintético por el fixture de hash rápido.",
+              "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+              "oracle": "No aprobar el criterio. Exigir fallo confirmado o revisión si la señal es ambigua.",
+              "evidence": [
+                "Referencia M04 de la revisión",
+                "Resultados sintéticos sin valores de credenciales"
+              ],
+              "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+            },
+            {
+              "test_ref": "M04.FAST_HASH.missing",
+              "setup": "Retirar la evidencia indispensable sin cambiar la política.",
+              "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+              "oracle": "No afirmar el cumplimiento del criterio sin evidencia suficiente.",
+              "evidence": [
+                "Referencia M04 de la revisión",
+                "Resultados sintéticos sin valores de credenciales"
+              ],
+              "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+            }
+          ],
+          "pytest_outline": null
+        }
+      },
+      "api": {
+        "guide": {
+          "schema_version": "rem/1.0",
+          "target_id": "contexto-demo",
+          "scope_id": "demo",
+          "source_report_ids": [
+            "caf4212d-3a34-4863-9f3a-7ff6e73e8440"
+          ],
+          "catalog_version": "0.3.0",
+          "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+          "status": "ok",
+          "blockers": [],
+          "limitations": [
+            "Orientación preliminar. No verifica cierres ni modifica la aplicación.",
+            "Los hashes locales comprueban consistencia, no autoría."
+          ],
+          "human_review_status": "pending",
+          "legal_conclusion": "not_determined",
+          "items": [
+            {
+              "technology": {
+                "level": "L5",
+                "platform": null,
+                "language": "python",
+                "component": "api",
+                "file": "api/users.py",
+                "line": 4,
+                "symbol": "Account.save",
+                "file_digest": "sha256:50397c7c4bbbb0cf54021475f19e819ee34b5d3ee94a0240ca73efc8626d3b12",
+                "framework": "django",
+                "framework_version": "5.1.2",
+                "version_status": "approved_pin",
+                "test_runner": "pytest",
+                "manifests": [
+                  "api/requirements.txt"
+                ],
+                "warnings": [
+                  "DECLARATION_NOT_RUNTIME"
+                ]
+              },
+              "item_id": "ri_dca9f10ef5957166ab61fb0af7751bad440740e1bcea18854cd74ccc66447a3d",
+              "rule_id": "M04.FAST_HASH",
+              "case_status": "failed",
+              "action": "fix_control",
+              "reason_code": null,
+              "instruction": "Aplicar la KDF aprobada y verificar todos los flujos de alta y cambio.",
+              "extension": false,
+              "guide": {
+                "rule_id": "M04.FAST_HASH",
+                "guide_version": "1.0.0",
+                "language": "es",
+                "owner_role": "backend",
+                "default_priority": "P1",
+                "effort": "M",
+                "action": "fix_control",
+                "summary": "Sustituir el hash rápido en la ruta confirmada de almacenamiento de contraseñas.",
+                "preconditions": [
+                  "Confirmar uso para contraseñas",
+                  "Obtener la política de KDF vigente"
+                ],
+                "steps": [
+                  "Identificar las rutas de alta, cambio y recuperación afectadas.",
+                  "Aplicar la biblioteca de credenciales aprobada y sus parámetros de referencia.",
+                  "Preparar una migración controlada de registros anteriores y medir su avance."
+                ],
+                "acceptance": [
+                  "Las rutas nuevas usan el formato aprobado",
+                  "Se verifica la transición de registros anteriores si aplica"
+                ],
+                "required_evidence": [
+                  "Referencia M04 de la revisión",
+                  "Resultados sintéticos sin valores de credenciales"
+                ],
+                "test_refs": [
+                  "M04.FAST_HASH.good",
+                  "M04.FAST_HASH.bad",
+                  "M04.FAST_HASH.missing"
+                ],
+                "dependencies": [],
+                "stack_variants": [],
+                "rollback": "Conservar compatibilidad de lectura durante la transición sin volver a escribir formatos débiles.",
+                "review_roles": [
+                  "security"
+                ],
+                "limitations": [
+                  "La observación estática aislada no acredita autenticación ni migración."
+                ]
+              }
+            }
+          ]
+        },
+        "changes": {
+          "schema_version": "rem/1.0",
+          "target_id": "contexto-demo",
+          "scope_id": "demo",
+          "source_report_ids": [
+            "caf4212d-3a34-4863-9f3a-7ff6e73e8440"
+          ],
+          "catalog_version": "0.3.0",
+          "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+          "status": "partial",
+          "blockers": [],
+          "limitations": [
+            "Propuesta para revisión humana. No se han modificado archivos.",
+            "DECLARATION_NOT_RUNTIME",
+            "La observación estática aislada no acredita autenticación ni migración."
+          ],
+          "human_review_status": "pending",
+          "legal_conclusion": "not_determined",
+          "technology": {
+            "level": "L5",
+            "platform": null,
+            "language": "python",
+            "component": "api",
+            "file": "api/users.py",
+            "line": 4,
+            "symbol": "Account.save",
+            "file_digest": "sha256:50397c7c4bbbb0cf54021475f19e819ee34b5d3ee94a0240ca73efc8626d3b12",
+            "framework": "django",
+            "framework_version": "5.1.2",
+            "version_status": "approved_pin",
+            "test_runner": "pytest",
+            "manifests": [
+              "api/requirements.txt"
+            ],
+            "warnings": [
+              "DECLARATION_NOT_RUNTIME"
+            ]
+          },
+          "capability": "credentials",
+          "item_id": "ri_dca9f10ef5957166ab61fb0af7751bad440740e1bcea18854cd74ccc66447a3d",
+          "rule_id": "M04.FAST_HASH",
+          "level": "contextual",
+          "stack_id": "python",
+          "steps": [
+            "Identificar las rutas de alta, cambio y recuperación afectadas.",
+            "En Python, concentrar alta y verificación en un adaptador de credenciales y revisar todos sus llamadores.",
+            "Si la ruta usa usuarios Django, usar set_password y check_password del modelo, revisar PASSWORD_HASHERS y las altas que escriben directamente.",
+            "Repetir el ensayo con django 5.1.2, fijado y admitido por el perfil. Confirmar la versión del despliegue.",
+            "Aplicar la biblioteca de credenciales aprobada y sus parámetros de referencia.",
+            "Preparar una migración controlada de registros anteriores y medir su avance."
+          ],
+          "acceptance": [
+            "Las rutas nuevas usan el formato aprobado",
+            "Se verifica la transición de registros anteriores si aplica"
+          ],
+          "rollback": "Conservar compatibilidad de lectura durante la transición sin volver a escribir formatos débiles."
+        },
+        "tests": {
+          "schema_version": "rem/1.0",
+          "target_id": "contexto-demo",
+          "scope_id": "demo",
+          "source_report_ids": [
+            "caf4212d-3a34-4863-9f3a-7ff6e73e8440"
+          ],
+          "catalog_version": "0.3.0",
+          "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+          "status": "partial",
+          "blockers": [],
+          "limitations": [
+            "Diseños sin ejecutar. Conectar fixtures y oráculos independientes del detector.",
+            "No atribuir un resultado a la revisión mientras existan bloqueos."
+          ],
+          "human_review_status": "pending",
+          "legal_conclusion": "not_determined",
+          "technology": {
+            "level": "L5",
+            "platform": null,
+            "language": "python",
+            "component": "api",
+            "file": "api/users.py",
+            "line": 4,
+            "symbol": "Account.save",
+            "file_digest": "sha256:50397c7c4bbbb0cf54021475f19e819ee34b5d3ee94a0240ca73efc8626d3b12",
+            "framework": "django",
+            "framework_version": "5.1.2",
+            "version_status": "approved_pin",
+            "test_runner": "pytest",
+            "manifests": [
+              "api/requirements.txt"
+            ],
+            "warnings": [
+              "DECLARATION_NOT_RUNTIME"
+            ]
+          },
+          "runner": "pytest",
+          "outline": "import pytest\n\n@pytest.mark.parametrize('test_ref', ['M04.FAST_HASH.good', 'M04.FAST_HASH.bad', 'M04.FAST_HASH.missing'])\ndef test_remediation(test_ref, run_synthetic_case, expected_case):\n    actual = run_synthetic_case(test_ref)\n    assert actual.rule_id == 'M04.FAST_HASH'\n    assert actual.status == expected_case(test_ref)\n",
+          "item_id": "ri_dca9f10ef5957166ab61fb0af7751bad440740e1bcea18854cd74ccc66447a3d",
+          "rule_id": "M04.FAST_HASH",
+          "scenarios": [
+            {
+              "test_ref": "M04.FAST_HASH.good",
+              "setup": "Aportar credencial sintética con KDF reconocida, escenario estable y parámetros de referencia completos.",
+              "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+              "oracle": "Acreditar con evidencia positiva: No se usa hash rápido genérico para contraseñas.",
+              "evidence": [
+                "Referencia M04 de la revisión",
+                "Resultados sintéticos sin valores de credenciales"
+              ],
+              "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+            },
+            {
+              "test_ref": "M04.FAST_HASH.bad",
+              "setup": "Cambiar únicamente el formato sintético por el fixture de hash rápido.",
+              "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+              "oracle": "No aprobar el criterio. Exigir fallo confirmado o revisión si la señal es ambigua.",
+              "evidence": [
+                "Referencia M04 de la revisión",
+                "Resultados sintéticos sin valores de credenciales"
+              ],
+              "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+            },
+            {
+              "test_ref": "M04.FAST_HASH.missing",
+              "setup": "Retirar la evidencia indispensable sin cambiar la política.",
+              "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+              "oracle": "No afirmar el cumplimiento del criterio sin evidencia suficiente.",
+              "evidence": [
+                "Referencia M04 de la revisión",
+                "Resultados sintéticos sin valores de credenciales"
+              ],
+              "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+            }
+          ],
+          "pytest_outline": "import pytest\n\n@pytest.mark.parametrize('test_ref', ['M04.FAST_HASH.good', 'M04.FAST_HASH.bad', 'M04.FAST_HASH.missing'])\ndef test_remediation(test_ref, run_synthetic_case, expected_case):\n    actual = run_synthetic_case(test_ref)\n    assert actual.rule_id == 'M04.FAST_HASH'\n    assert actual.status == expected_case(test_ref)\n"
+        }
+      }
+    }
+  }
+}

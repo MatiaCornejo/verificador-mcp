@@ -1,0 +1,43 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M06",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "j",
+      "kind": "backup_job",
+      "observations": {
+        "status": "success"
+      }
+    },
+    {
+      "case_id": "a",
+      "kind": "backup_access",
+      "observations": {
+        "principals": [
+          "backup-svc"
+        ]
+      }
+    },
+    {
+      "case_id": "p",
+      "kind": "backup_policy",
+      "observations": {
+        "encrypted": true,
+        "retention_days": 14
+      }
+    },
+    {
+      "case_id": "r",
+      "kind": "restore_test",
+      "observations": {
+        "deleted_markers_served": [],
+        "duration_s": 600,
+        "duration_origin": "reported",
+        "suppressions_applied_before_open": false
+      }
+    }
+  ]
+}

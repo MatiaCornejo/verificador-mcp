@@ -1,0 +1,160 @@
+\chapter{Validación de la solución}
+\label{chap:5}
+\label{chap:validacion}
+
+\section{Objetivo, alcance y pregunta de validación}
+
+Este capítulo valida el componente de verificación técnica de la propuesta: un servidor basado en Model Context Protocol (MCP) que examina una aplicación externa y emite, por módulo, un resultado técnico sobre controles de protección de datos personales relacionados con la Ley 21.719. Se validan doce módulos (M01 a M12) y su relación con los controles C01 a C27 y las fichas F01 a F10. La validación no evalúa la aplicación organizacional de ISO/IEC 27034, de un sistema de gestión según ISO/IEC 27001 ni la totalidad de ISO/IEC 27002 u OWASP; esas referencias sustentan la propuesta, y las pruebas contrastan el software con los requisitos técnicos definidos para él (SPEC v2.2).
+
+La pregunta de validación es: \emph{ante un requisito de la especificación, ¿el módulo (i) detecta la entrada con un defecto, (ii) acepta la entrada correcta y (iii) declara la falta de evidencia o de capacidad cuando no puede comprobar?} La tercera condición es central, porque una aprobación emitida sin observaciones suficientes puede interpretarse como control verificado cuando no fue examinado. Por ello se adoptan como invariantes que la falta de evidencia, capacidad, referencia o acceso nunca produce \texttt{pass}, que cero casos evaluados nunca aprueba, que el campo \texttt{legal\_conclusion} permanece en \texttt{not\_determined} y que el resultado técnico se mantiene separado de la revisión humana.
+
+\textbf{Entorno.} Las pruebas usan archivos, registros y aplicaciones sintéticas: una aplicación HTTP local con modos correcto y defectuoso, y un servidor TLS local. No se aplicó el verificador a una aplicación real ni se consultó a especialistas; las conclusiones se limitan a un entorno controlado. Se reporta solo la medición final.
+
+\section{Diseño de las pruebas}
+
+\subsection{Niveles}
+
+Se aplicaron cinco niveles complementarios: (1)~\emph{unitario}, con 136 reglas y al menos una prueba que nombra el identificador de cada una; (2)~\emph{integración}, con un cliente MCP real sobre siete pilas tecnológicas de ejemplo y diez configuraciones de lectores por lenguaje; (3)~\emph{aceptación}, que verifica propiedades comunes (contrato estricto de entradas, ausencia de operaciones de negocio, prohibición de ejecución con intérprete de comandos y de desactivar la verificación de certificados, ausencia de elementos propios de un proyecto); (4)~\emph{por módulo contra la especificación}, evidencia principal de este capítulo; y (5)~\emph{sondas activas}, que ejecutan acciones sobre la aplicación sintética. El conjunto del proyecto suma 934 pruebas automáticas aprobadas. Esta cifra y los 457 escenarios del nivel~4 son unidades distintas y no se suman; tampoco 934 pruebas aprobadas implican ausencia de brechas, como se explica en la Sección~\ref{sec:val-regresion}.
+
+\subsection{Escenario y tipos}
+
+Cada escenario especifica el módulo, el requisito, una entrada sintética, el resultado esperado según la especificación, el observado, las reglas implicadas, el origen de la evidencia y su conformidad. Hay cuatro tipos:
+
+\begin{description}[style=nextline]
+\item[Correcto.] Entrada sin defectos; el módulo debe aprobar dentro de su alcance.
+\item[Defectuoso.] Entrada con un defecto plantado a propósito (por ejemplo, \texttt{md5} aplicado a la contraseña, o una respuesta 403 acompañada de una escritura en base de datos); el módulo debe producir \texttt{fail} o \texttt{review\_required}. El defecto pertenece a la entrada, no al verificador: si lo detecta, el escenario es conforme.
+\item[Ausente.] Falta material necesario; debe producir \texttt{inconclusive} y no aprobar por omisión.
+\item[Límite.] La situación excede lo que el módulo sabe analizar (lenguaje sin patrones, código dinámico); debe declarar la limitación.
+\end{description}
+
+\subsection{Regresión y brechas}
+\label{sec:val-regresion}
+
+El marco fija el comportamiento observado como referencia de regresión y registra aparte la conformidad con la especificación. Una prueba puede aprobar porque el software reproduce un comportamiento deficiente conocido; por eso la campaña informa pruebas aprobadas y siete brechas abiertas a la vez. Una brecha se cierra solo si cambia el comportamiento del verificador y el escenario se repite; modificar únicamente el resultado esperado no demuestra la reparación.
+
+\section{Indicadores}
+
+\paragraph{Conformidad de requisitos.} Cada módulo $m$ se descompone en $n_m$ requisitos derivados de su sección del SPEC (110 en total). El requisito $i$ recibe $s_i=1$ si todos sus escenarios son conformes, $s_i=0{,}5$ si solo algunos lo son y $s_i=0$ si ninguno:
+\begin{equation}
+E_m=\frac{1}{n_m}\sum_{i=1}^{n_m}s_i\times 100,\qquad s_i\in\{0;\,0{,}5;\,1\}.
+\end{equation}
+El umbral de campaña es $E_m\ge 75\,\%$ por módulo; es un criterio interno de aceptación, no uno fijado por la ley ni por una norma. Un valor de 100\,\% expresa conformidad de los escenarios incluidos, no cobertura total de la materia regulada.
+
+\paragraph{Reglas con evaluación propia.} Con $r_m^{\mathrm{obs}}$ reglas que el verificador observa en artefactos y $r_m^{\mathrm{ej}}$ reglas que ejecuta con una sonda, sobre $r_m$ reglas del módulo:
+\begin{equation}
+R_m=\frac{r_m^{\mathrm{obs}}+r_m^{\mathrm{ej}}}{r_m}\times 100.
+\end{equation}
+Las demás reglas dependen de reportes aportados por el operador, que nunca se cuentan como prueba ejecutada por el verificador (campo \texttt{evidence\_origin}: \texttt{static\_inspection}, \texttt{provided\_report} o \texttt{executed\_by\_verifier}). $E_m$ y $R_m$ miden aspectos distintos y no se comparan entre sí.
+
+\paragraph{Índice ponderado.} Con $c_m$ escenarios conformes y $b_m^{c}$, $b_m^{M}$, $b_m^{m}$ brechas críticas, mayores y menores:
+\begin{equation}
+I_m=\frac{c_m}{c_m+5\,b_m^{c}+3\,b_m^{M}+b_m^{m}}\times 100.
+\end{equation}
+Los pesos 5, 3 y 1 son convenciones de la campaña; el índice no estima riesgo jurídico ni probabilidad de incidentes. Se contabilizan además las \emph{aprobaciones indebidas}: escenarios con brecha cuyo resultado es \texttt{pass} cuando debía detectarse una condición o declararse un límite.
+
+\section{Resultados}
+
+\subsection{Resumen global}
+
+La campaña comprende 457 escenarios y 136 reglas. Hay 450 escenarios conformes y 7 con brecha: $450/457=98{,}5\,\%$ de conformidad por escenario. Esta cifra describe la batería construida, no una tasa de detección en aplicaciones reales. Los doce módulos superan el umbral; diez obtienen $E_m=100\,\%$, M01 obtiene 83\,\% y M04 81\,\%, y la media simple es 97,0\,\% (misma ponderación por módulo). Las siete brechas son cuatro mayores y tres menores, sin ninguna crítica, y hay cinco aprobaciones indebidas. En evaluación propia, $73/136=53{,}7\,\%$ de las reglas son observadas o ejecutadas.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[ht]
+\centering
+\caption{Resultados finales por módulo. Aus.: ausente; Cor.: correcto; Def.: defectuoso; Lím.: límite; Pr.: reglas con evaluación propia; Br.: brechas (mayores/menores). Fuente: elaboración propia.}
+\label{tab:val-modulos}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Mód. & Req. & Reglas & Esc. & Aus. & Cor. & Def. & Lím. & $E_m$ & Pr. & $R_m$ & Br. & $I_m$ \\
+\midrule
+M01 & 9  & 10 & 32 & 3  & 3 & 19 & 7  & 83  & 10/10 & 100 & 2/3 & 75 \\
+M02 & 9  & 6  & 35 & 9  & 6 & 10 & 10 & 100 & 5/6   & 83  & 0/0 & 100 \\
+M03 & 8  & 5  & 24 & 5  & 1 & 11 & 7  & 100 & 0/5   & 0   & 0/0 & 100 \\
+M04 & 8  & 6  & 39 & 6  & 3 & 20 & 10 & 81  & 5/6   & 83  & 2/0 & 86 \\
+M05 & 11 & 19 & 52 & 17 & 4 & 24 & 7  & 100 & 9/19  & 47  & 0/0 & 100 \\
+M06 & 7  & 7  & 36 & 13 & 3 & 13 & 7  & 100 & 3/7   & 43  & 0/0 & 100 \\
+M07 & 11 & 12 & 37 & 11 & 4 & 17 & 5  & 100 & 8/12  & 67  & 0/0 & 100 \\
+M08 & 9  & 15 & 39 & 9  & 3 & 24 & 3  & 100 & 9/15  & 60  & 0/0 & 100 \\
+M09 & 11 & 12 & 40 & 10 & 4 & 21 & 5  & 100 & 7/12  & 58  & 0/0 & 100 \\
+M10 & 8  & 9  & 33 & 10 & 3 & 14 & 6  & 100 & 7/9   & 78  & 0/0 & 100 \\
+M11 & 8  & 10 & 41 & 9  & 4 & 20 & 8  & 100 & 8/10  & 80  & 0/0 & 100 \\
+M12 & 11 & 25 & 49 & 9  & 5 & 29 & 6  & 100 & 2/25  & 8   & 0/0 & 100 \\
+\midrule
+\textbf{Total} & 110 & 136 & 457 & 111 & 43 & 222 & 81 & --- & 73/136 & 54 & 4/3 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\endgroup
+
+Los valores de $E_m$ se pueden recalcular. En M01, tres de sus nueve requisitos son parciales (comparación por componente, candidato por elemento sin catalogar y detección en DTO, SDK y eventos): $E_{\mathrm{M01}}=(6+3\cdot0{,}5)/9=83{,}3\,\%$. En M04, un requisito es parcial (ensayo con dos usuarios) y otro no está cubierto (migración de credenciales): $E_{\mathrm{M04}}=(6+0{,}5+0)/8=81{,}3\,\%$. Para el índice, $I_{\mathrm{M01}}=27/(27+3\cdot2+1\cdot3)=75{,}0\,\%$ e $I_{\mathrm{M04}}=37/(37+3\cdot2)=86{,}0\,\%$.
+
+\subsection{Distribución de los escenarios}
+
+Por tipo, los 457 escenarios se reparten así: 222 defectuosos (48,6\,\%), 111 ausentes (24,3\,\%), 81 límite (17,7\,\%) y 43 correctos (9,4\,\%). Predominan los defectuosos porque un verificador solo se demuestra con entradas en que debe detectar algo (cada clase de defecto, lenguaje o tipo de fuga requiere su propio escenario) y porque un módulo que siempre respondiera \texttt{pass} también aprobaría las entradas correctas. Los casos de ausencia y límite suman 192 (42,0\,\%) y ponen a prueba la declaración explícita de incertidumbre. Los 222 «defectuosos» no son fallos del verificador: los fallos son las brechas.
+
+\subsection{Resultados por módulo}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{M01, inventario de datos y destinos (32 escenarios, $E=83\,\%$).} Extrae campos y destinos y los compara con el inventario aprobado. Un campo nuevo en OpenAPI produce \texttt{review\_required} con localizador, sin clasificarlo por su nombre. Presenta las cinco brechas descritas en la Sección~\ref{sec:val-brechas} y cuatro de las cinco aprobaciones indebidas.
+\item \textbf{M02, observabilidad (35, 100\,\%).} Un marcador sintético exacto en un destino prohibido es fallo; una coincidencia ambigua exige revisión; una exportación vacía no demuestra ausencia de fuga.
+\item \textbf{M03, datos en pruebas (24, 100\,\%).} La falta de coincidencias no vuelve sintético un conjunto, y reemplazar un identificador por un hash no lo vuelve anónimo. Ninguna de sus cinco reglas es de evaluación propia ($R=0\,\%$).
+\item \textbf{M04, contraseñas (39, 81\,\%).} Compara algoritmos y parámetros con la referencia del operador, detecta formatos inseguros y declara los lenguajes no examinados. Permanecen dos brechas mayores.
+\item \textbf{M05, autorización (52, 100\,\%).} Es el módulo con más escenarios. Una respuesta 403 con una escritura no autorizada es fallo; un sistema que rechaza todo no aprueba, por lo que se incluyen controles positivos.
+\item \textbf{M06, respaldos (36, 100\,\%).} Compara la configuración con la referencia y detecta una restauración que reexpone datos suprimidos. La duración es «medida» solo si el verificador ejecutó el procedimiento.
+\item \textbf{M07, derechos (37, 100\,\%).} Comprueba identidad, alcance por fuente, canal seguro, idempotencia y plazos solo con regla aprobada por el operador; no se infieren plazos universales.
+\item \textbf{M08, finalidad y condiciones previas (39, 100\,\%).} Verifica vínculos tratamiento--finalidad--fundamento y distingue documento hallado de autenticidad comprobada; un fundamento declarado no prueba licitud.
+\item \textbf{M09, supresión (40, 100\,\%).} Distingue eliminado, restringido, conservado por excepción, pendiente y fallido; un recibo de éxito con una copia accesible es fallo. Usa un titular de control para verificar que no se afectan datos ajenos.
+\item \textbf{M10, destinos (33, 100\,\%).} Compara destinos y campos enviados con la lista permitida; la ubicación del tratamiento debe documentarse y no deducirse de DNS o IP. Una alerta posterior es detección, no prevención.
+\item \textbf{M11, criptografía y secretos (41, 100\,\%).} Verifica certificado, nombre y versión TLS, y busca secretos con redacción previa a la salida.
+\item \textbf{M12, evaluaciones especiales (49, 100\,\%).} Verifica existencia, metadatos y referencias de evaluaciones exigibles; con 25 reglas, solo 2 son de evaluación propia ($R=8\,\%$). Una coherencia documental correcta no acredita la suficiencia de una evaluación de impacto.
+\end{itemize}
+
+\subsection{Sondas activas}
+
+El registro declara catorce sondas. De los 457 escenarios, 43 (9,4\,\%) ejercitan ensayos activos: M02 (5), M05 (7), M06 (6), M07 (3), M08 (4), M09 (3), M10 (3), M11 (10: siete TLS y tres operaciones criptográficas) y M12 (2). Diecisiete pruebas de confinamiento verifican que la sonda HTTP solo contacte el host exacto del perfil, no siga redirecciones, rechace direcciones de metadatos y de enlace local, respete los métodos permitidos, tome credenciales solo de variables de entorno y acote tamaños y tiempos. Los efectos (escrituras, colas, exportaciones) se miden comparando contadores previos y posteriores que declara el operador; sin ese mecanismo el caso es \texttt{inconclusive}. La restauración usa un procedimiento fijado por el operador, sin intérprete de comandos. Los análisis de componentes y vulnerabilidades (Syft y Grype) usan reportes aportados en esta campaña, por lo que no se afirma que los binarios se hayan ejecutado.
+
+\subsection{Brechas abiertas}
+\label{sec:val-brechas}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Brechas abiertas en la medición final. Fuente: elaboración propia.}
+\label{tab:val-brechas}
+\begin{tabular}{llp{0.67\textwidth}}
+\toprule
+Escenario & Severidad & Descripción \\
+\midrule
+M01-V11 & Mayor & Campo nuevo de código cuyo nombre no coincide con palabras clave personales no genera candidato. \\
+M01-V14 & Mayor & No hay lector de eventos de trabajadores en segundo plano. \\
+M04-V30 & Mayor & El ensayo aislado no ejecuta autenticación y no declara que no se realizó. \\
+M04-V31 & Mayor & No se evalúa la migración de credenciales heredadas. \\
+M01-V07 & Menor & El componente se deriva del nombre de archivo y genera diferencias espurias. \\
+M01-V10 & Menor & El tipo SQL queda desconocido; no se detecta su cambio. \\
+M01-V13 & Menor & Un campo catalogado en otro componente oculta uno del código. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las cinco aprobaciones indebidas son M01-V10, M01-V11, M01-V13, M01-V14 y M04-V30. Que no haya brechas críticas no implica que el riesgo de aprobación incorrecta esté eliminado.
+
+\section{Trazabilidad con controles y fichas}
+
+Las reglas se relacionan con 27 controles y 112 puntos de ficha mediante un mapeo marcado como propuesto (\texttt{agent\_proposed}) y pendiente de revisión humana. De los 112 puntos, 87 tienen al menos una regla de evaluación propia ($87/112=77{,}7\,\%$) y 25 dependen únicamente de evidencia aportada; esto último se concentra en F07 (8 de 11) y F10 (7 de 13). Que un punto tenga una regla propia describe presencia, no automatización completa. Los controles C16 y C26 no tienen reglas de evaluación propia. Existen además tres reglas de extensión no incluidas en SPEC v2.2 (\texttt{M05.INSUFFICIENT\_ROLE\_ACCESS}, \texttt{M07.IDENTITY\_REVIEW\_MISSING} y \texttt{M12.SENSITIVE\_CATEGORY\_NOT\_ASSESSED}), que requieren aprobación jurídica.
+
+\section{Amenazas a la validez}
+
+\textbf{Interna.} Requisitos, escenarios e implementación pertenecen al mismo proyecto, lo que introduce circularidad: una interpretación incompleta del SPEC puede quedar fuera de la batería y no aparecer como brecha. La descomposición en 110 requisitos, la regla $\{0;0{,}5;1\}$, el umbral de 75\,\% y los pesos 5, 3 y 1 son decisiones metodológicas. Los porcentajes se calculan sobre escenarios construidos, no sobre una muestra aleatoria; por eso no se estiman sensibilidad, especificidad, falsos positivos ni intervalos de confianza.
+
+\textbf{Externa.} Los datos y la aplicación son sintéticos, y el análisis de código es por patrones, por lo que el código dinámico o los formatos no reconocidos pueden quedar sin detectar. Para móviles y escritorio solo se examinan manifiestos y evidencia aportada, sin conector de dispositivo. La declaración de revisión (\texttt{artifact\_revision}) no se contrasta con un resumen criptográfico del contenido, y M01 y M08 no se contrastan entre sí.
+
+\textbf{Del objeto evaluado.} Se validó el componente técnico, no el procedimiento organizacional completo: no se midió la reducción de esfuerzo frente a una revisión manual ni la utilidad percibida por especialistas. Una aprobación técnica significa solo ausencia de hallazgos en lo examinado, no licitud ni suficiencia de una evaluación de impacto.
+
+\section{Conclusión}
+
+Dentro del entorno controlado, el verificador cumple el umbral interno en los doce módulos ($E_m\ge 81\,\%$; media 97,0\,\%), con 98,5\,\% de escenarios conformes y sin brechas críticas. La batería distingue entradas correctas, defectuosas y de evidencia insuficiente, y los resultados son trazables y no emiten una conclusión jurídica. Las reservas son concretas: siete brechas (cuatro mayores), cinco aprobaciones indebidas, un 46,3\,\% de reglas ($63/136$) que dependen de evidencia aportada, ausencia de verificación dinámica en dispositivos y \texttt{complete\_delivery = false}. Los resultados no bastan para declarar completa la solución ni válida en el entorno organizacional definitivo.
+
+La siguiente etapa consiste en aplicar el verificador a un proyecto real con referencias aprobadas, contrastarlo con una revisión independiente registrando hallazgos confirmados y descartados, cerrar las brechas de M01 y M04, revisar con especialistas el mapeo y las reglas de extensión, y evaluar la utilidad del procedimiento con usuarios.

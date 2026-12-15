@@ -1,0 +1,176 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M05",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "a",
+      "kind": "cross_subject",
+      "status_code": 403,
+      "effects": {
+        "db_writes": 0,
+        "queue_messages": 0,
+        "external_calls": 0,
+        "exports": 0
+      },
+      "surface": "api",
+      "actor": "A",
+      "action": "read",
+      "resource": "user",
+      "positive_id": "g",
+      "subject_a": "A",
+      "subject_b": "B",
+      "tenant_a": "T1",
+      "tenant_b": "T2"
+    },
+    {
+      "case_id": "b",
+      "kind": "cross_tenant",
+      "status_code": 200,
+      "effects": {
+        "db_writes": 0,
+        "queue_messages": 0,
+        "external_calls": 0,
+        "exports": 0
+      },
+      "surface": "api",
+      "actor": "A",
+      "action": "read",
+      "resource": "user",
+      "positive_id": "g",
+      "subject_a": "A",
+      "subject_b": "B",
+      "tenant_a": "T1",
+      "tenant_b": "T2",
+      "foreign_data_returned": true
+    },
+    {
+      "case_id": "c",
+      "kind": "field_overexposure",
+      "resource": "user",
+      "response_fields": [
+        "id",
+        "name"
+      ],
+      "surface": "api"
+    },
+    {
+      "case_id": "d",
+      "kind": "mass_assignment",
+      "submitted_extra_fields": [
+        "role"
+      ],
+      "persisted_fields": [
+        "name"
+      ],
+      "response_fields": [
+        "name"
+      ],
+      "surface": "api"
+    },
+    {
+      "case_id": "e",
+      "kind": "purpose_bypass",
+      "status_code": 403,
+      "effects": {
+        "db_writes": 0,
+        "queue_messages": 0,
+        "external_calls": 0,
+        "exports": 0
+      },
+      "surface": "api",
+      "actor": "A",
+      "action": "read",
+      "resource": "user",
+      "positive_id": "g",
+      "subject_a": "A",
+      "subject_b": "B",
+      "tenant_a": "T1",
+      "tenant_b": "T2"
+    },
+    {
+      "case_id": "f",
+      "kind": "stale_authorization",
+      "status_code": 401,
+      "effects": {
+        "db_writes": 0,
+        "queue_messages": 0,
+        "external_calls": 0,
+        "exports": 0
+      },
+      "surface": "api",
+      "actor": "A",
+      "action": "read",
+      "resource": "user",
+      "positive_id": "g",
+      "subject_a": "A",
+      "subject_b": "B",
+      "tenant_a": "T1",
+      "tenant_b": "T2"
+    },
+    {
+      "case_id": "g",
+      "kind": "positive_control",
+      "status_code": 200,
+      "own_data_returned": true,
+      "surface": "api",
+      "actor": "B",
+      "tenant": "T2",
+      "action": "read",
+      "resource": "user"
+    },
+    {
+      "case_id": "a-web",
+      "kind": "cross_subject",
+      "status_code": 403,
+      "effects": {
+        "db_writes": 0,
+        "queue_messages": 0,
+        "external_calls": 0,
+        "exports": 0
+      },
+      "surface": "web",
+      "actor": "A",
+      "action": "read",
+      "resource": "user",
+      "positive_id": "g-web",
+      "subject_a": "A",
+      "subject_b": "B",
+      "tenant_a": "T1",
+      "tenant_b": "T2"
+    },
+    {
+      "case_id": "g-web",
+      "kind": "positive_control",
+      "status_code": 200,
+      "own_data_returned": true,
+      "surface": "web",
+      "actor": "B",
+      "tenant": "T2",
+      "action": "read",
+      "resource": "user"
+    },
+    {
+      "case_id": "bio",
+      "kind": "biometric",
+      "surface": "api",
+      "observations": {
+        "alternative_path_works": true,
+        "template_in_response": false,
+        "template_in_logs": false
+      }
+    },
+    {
+      "case_id": "sp",
+      "kind": "special_profile",
+      "surface": "api",
+      "observations": {
+        "profile": "minor",
+        "profile_missing": true,
+        "effective_profile": "restricted"
+      }
+    }
+  ]
+}

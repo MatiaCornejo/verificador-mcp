@@ -1,0 +1,369 @@
+{
+ "standard": "OWASP_MASVS",
+ "edition": "2.1.0",
+ "source_repo": "https://github.com/OWASP/masvs",
+ "tag": "v2.1.0",
+ "commit": "8e133d09f4140518ed04cc254b18be9ff4990ffc",
+ "license": "CC BY-SA 4.0 (OWASP)",
+ "sources": [
+  {
+   "path": "controls/MASVS-STORAGE-1.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-STORAGE-1.md",
+   "sha256": "6516942c742420d9e4520c3d35cf379ec10c33413ad9a093b69f91b643438fc3"
+  },
+  {
+   "path": "controls/MASVS-STORAGE-2.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-STORAGE-2.md",
+   "sha256": "e6ad87b6f81a7dfad03288b1cd0bcaf44e55458a5fae334506b3b0e4b1a9b504"
+  },
+  {
+   "path": "controls/MASVS-CRYPTO-1.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-CRYPTO-1.md",
+   "sha256": "10be9834360d842babc8c591c39ffe095a8818d7b01df7ebccd894f1299ab957"
+  },
+  {
+   "path": "controls/MASVS-CRYPTO-2.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-CRYPTO-2.md",
+   "sha256": "5f8bea064a6dbf6f4fe06eb487cae6f85494bdb9e5cf0e1ec32f996e8054e9ce"
+  },
+  {
+   "path": "controls/MASVS-AUTH-1.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-AUTH-1.md",
+   "sha256": "8e3595d08c12bf37d4ade5c6c33f6b00b934d4bdeb85fd9f153913985896fd73"
+  },
+  {
+   "path": "controls/MASVS-AUTH-2.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-AUTH-2.md",
+   "sha256": "917ae9e45ce28965e4a9b0f71081fa399c2fed35197b371c1ce123720c22ad68"
+  },
+  {
+   "path": "controls/MASVS-AUTH-3.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-AUTH-3.md",
+   "sha256": "218684c9c651fcab47b0dbca297b385be5e4120ce4a34151ef6ee08715ede8fe"
+  },
+  {
+   "path": "controls/MASVS-NETWORK-1.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-NETWORK-1.md",
+   "sha256": "4b15aa795487f5c7bfae06530ebafbf83895499471d2e291a31250fa533b1bfd"
+  },
+  {
+   "path": "controls/MASVS-NETWORK-2.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-NETWORK-2.md",
+   "sha256": "94332f35a90cad6c7f22adecbef5e2183870ec37cb9fff7556f5f58f4fc43d40"
+  },
+  {
+   "path": "controls/MASVS-PLATFORM-1.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PLATFORM-1.md",
+   "sha256": "1ba22491684d295840821b5e88b04d1046bd1df229e20ae0d797a8bd9cad7550"
+  },
+  {
+   "path": "controls/MASVS-PLATFORM-2.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PLATFORM-2.md",
+   "sha256": "b718559fc7c854e7cd20139b5d75edee8a97603c1633f86ee81fabf7f853a441"
+  },
+  {
+   "path": "controls/MASVS-PLATFORM-3.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PLATFORM-3.md",
+   "sha256": "8676a40e51022bb69acaeebff8c1e695183a0021302c95a7a0993ef6fa971b56"
+  },
+  {
+   "path": "controls/MASVS-CODE-1.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-CODE-1.md",
+   "sha256": "60bd25bf9dbb8007aca71779c5982b1145f983a5eab6f7dcf030a9890bc71475"
+  },
+  {
+   "path": "controls/MASVS-CODE-2.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-CODE-2.md",
+   "sha256": "4eb495bc5c963834763fa759d10be2a64cf0583d4dc7582687b477fdda633fa7"
+  },
+  {
+   "path": "controls/MASVS-CODE-3.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-CODE-3.md",
+   "sha256": "852e1952511e63c34805919ab4195b819276bcee7f8712d71013ec4a469b6a8d"
+  },
+  {
+   "path": "controls/MASVS-CODE-4.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-CODE-4.md",
+   "sha256": "6996c9622c7929dc71088600a35a2912aae3d6ab2b3e82120594bc428fd97f54"
+  },
+  {
+   "path": "controls/MASVS-RESILIENCE-1.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-RESILIENCE-1.md",
+   "sha256": "f8ab294c673903b26ba13f95e29899f14f4e08ba0d90d7449288f9045bf9a532"
+  },
+  {
+   "path": "controls/MASVS-RESILIENCE-2.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-RESILIENCE-2.md",
+   "sha256": "95ff7f741fc73763811d4c64e69630840890b9ab8098d057e9e9381035e3148a"
+  },
+  {
+   "path": "controls/MASVS-RESILIENCE-3.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-RESILIENCE-3.md",
+   "sha256": "3fe5361c51d2aa9c7738da64d5fd02a4cea7024a85600e03b441333db7fedcd4"
+  },
+  {
+   "path": "controls/MASVS-RESILIENCE-4.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-RESILIENCE-4.md",
+   "sha256": "f4d091d90fad2e05583d90812d98847c7d2661a35b57f488dd3fe14db8c6ff7f"
+  },
+  {
+   "path": "controls/MASVS-PRIVACY-1.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PRIVACY-1.md",
+   "sha256": "430c18f5cfabfee62583caeb29cfb9932f878d80e653d947b39bfeda71c45ae2"
+  },
+  {
+   "path": "controls/MASVS-PRIVACY-2.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PRIVACY-2.md",
+   "sha256": "b67df70e340aba2c686e2350e6550db38d99b259d31bb14730f206925b7522b3"
+  },
+  {
+   "path": "controls/MASVS-PRIVACY-3.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PRIVACY-3.md",
+   "sha256": "d67983569e1cfd014f8f76830c06736f572ca5232039fc478efefbc3fc4a49df"
+  },
+  {
+   "path": "controls/MASVS-PRIVACY-4.md",
+   "source_uri": "https://raw.githubusercontent.com/OWASP/masvs/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PRIVACY-4.md",
+   "sha256": "55e666027910e1ac8ab00ebe9299fe958e45e346c7d91b5ebe1e924040c34fff"
+  }
+ ],
+ "count": 24,
+ "entries": [
+  {
+   "id": "MASVS-AUTH-1",
+   "group": "AUTH",
+   "statement": "The app uses secure authentication and authorization protocols and follows the relevant best practices.",
+   "source_locator": "controls/MASVS-AUTH-1.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/07-MASVS-AUTH.md"
+  },
+  {
+   "id": "MASVS-AUTH-2",
+   "group": "AUTH",
+   "statement": "The app performs local authentication securely according to the platform best practices.",
+   "source_locator": "controls/MASVS-AUTH-2.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/07-MASVS-AUTH.md"
+  },
+  {
+   "id": "MASVS-AUTH-3",
+   "group": "AUTH",
+   "statement": "The app secures sensitive operations with additional authentication.",
+   "source_locator": "controls/MASVS-AUTH-3.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/07-MASVS-AUTH.md"
+  },
+  {
+   "id": "MASVS-CODE-1",
+   "group": "CODE",
+   "statement": "The app requires an up-to-date platform version.",
+   "source_locator": "controls/MASVS-CODE-1.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/10-MASVS-CODE.md"
+  },
+  {
+   "id": "MASVS-CODE-2",
+   "group": "CODE",
+   "statement": "The app has a mechanism for enforcing app updates.",
+   "source_locator": "controls/MASVS-CODE-2.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/10-MASVS-CODE.md"
+  },
+  {
+   "id": "MASVS-CODE-3",
+   "group": "CODE",
+   "statement": "The app only uses software components without known vulnerabilities.",
+   "source_locator": "controls/MASVS-CODE-3.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/10-MASVS-CODE.md"
+  },
+  {
+   "id": "MASVS-CODE-4",
+   "group": "CODE",
+   "statement": "The app validates and sanitizes all untrusted inputs.",
+   "source_locator": "controls/MASVS-CODE-4.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/10-MASVS-CODE.md"
+  },
+  {
+   "id": "MASVS-CRYPTO-1",
+   "group": "CRYPTO",
+   "statement": "The app employs current strong cryptography and uses it according to industry best practices.",
+   "source_locator": "controls/MASVS-CRYPTO-1.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/06-MASVS-CRYPTO.md"
+  },
+  {
+   "id": "MASVS-CRYPTO-2",
+   "group": "CRYPTO",
+   "statement": "The app performs key management according to industry best practices.",
+   "source_locator": "controls/MASVS-CRYPTO-2.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/06-MASVS-CRYPTO.md"
+  },
+  {
+   "id": "MASVS-NETWORK-1",
+   "group": "NETWORK",
+   "statement": "The app secures all network traffic according to the current best practices.",
+   "source_locator": "controls/MASVS-NETWORK-1.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/08-MASVS-NETWORK.md"
+  },
+  {
+   "id": "MASVS-NETWORK-2",
+   "group": "NETWORK",
+   "statement": "The app performs identity pinning for all remote endpoints under the developer's control.",
+   "source_locator": "controls/MASVS-NETWORK-2.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/08-MASVS-NETWORK.md"
+  },
+  {
+   "id": "MASVS-PLATFORM-1",
+   "group": "PLATFORM",
+   "statement": "The app uses IPC mechanisms securely.",
+   "source_locator": "controls/MASVS-PLATFORM-1.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/09-MASVS-PLATFORM.md"
+  },
+  {
+   "id": "MASVS-PLATFORM-2",
+   "group": "PLATFORM",
+   "statement": "The app uses WebViews securely.",
+   "source_locator": "controls/MASVS-PLATFORM-2.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/09-MASVS-PLATFORM.md"
+  },
+  {
+   "id": "MASVS-PLATFORM-3",
+   "group": "PLATFORM",
+   "statement": "The app uses the user interface securely.",
+   "source_locator": "controls/MASVS-PLATFORM-3.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/09-MASVS-PLATFORM.md"
+  },
+  {
+   "id": "MASVS-PRIVACY-1",
+   "group": "PRIVACY",
+   "statement": "The app minimizes access to sensitive data and resources.",
+   "source_locator": "controls/MASVS-PRIVACY-1.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/12-MASVS-PRIVACY.md"
+  },
+  {
+   "id": "MASVS-PRIVACY-2",
+   "group": "PRIVACY",
+   "statement": "The app prevents identification of the user.",
+   "source_locator": "controls/MASVS-PRIVACY-2.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/12-MASVS-PRIVACY.md"
+  },
+  {
+   "id": "MASVS-PRIVACY-3",
+   "group": "PRIVACY",
+   "statement": "The app is transparent about data collection and usage.",
+   "source_locator": "controls/MASVS-PRIVACY-3.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/12-MASVS-PRIVACY.md"
+  },
+  {
+   "id": "MASVS-PRIVACY-4",
+   "group": "PRIVACY",
+   "statement": "The app offers user control over their data.",
+   "source_locator": "controls/MASVS-PRIVACY-4.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/12-MASVS-PRIVACY.md"
+  },
+  {
+   "id": "MASVS-RESILIENCE-1",
+   "group": "RESILIENCE",
+   "statement": "The app validates the integrity of the platform.",
+   "source_locator": "controls/MASVS-RESILIENCE-1.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/11-MASVS-RESILIENCE.md"
+  },
+  {
+   "id": "MASVS-RESILIENCE-2",
+   "group": "RESILIENCE",
+   "statement": "The app implements anti-tampering mechanisms.",
+   "source_locator": "controls/MASVS-RESILIENCE-2.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/11-MASVS-RESILIENCE.md"
+  },
+  {
+   "id": "MASVS-RESILIENCE-3",
+   "group": "RESILIENCE",
+   "statement": "The app implements anti-static analysis mechanisms.",
+   "source_locator": "controls/MASVS-RESILIENCE-3.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/11-MASVS-RESILIENCE.md"
+  },
+  {
+   "id": "MASVS-RESILIENCE-4",
+   "group": "RESILIENCE",
+   "statement": "The app implements anti-dynamic analysis techniques.",
+   "source_locator": "controls/MASVS-RESILIENCE-4.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/11-MASVS-RESILIENCE.md"
+  },
+  {
+   "id": "MASVS-STORAGE-1",
+   "group": "STORAGE",
+   "statement": "The app securely stores sensitive data.",
+   "source_locator": "controls/MASVS-STORAGE-1.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/05-MASVS-STORAGE.md"
+  },
+  {
+   "id": "MASVS-STORAGE-2",
+   "group": "STORAGE",
+   "statement": "The app prevents leakage of sensitive data.",
+   "source_locator": "controls/MASVS-STORAGE-2.md",
+   "in_local_maswe_mapping": true,
+   "local_group_file": "MASVS 2.0/05-MASVS-STORAGE.md"
+  }
+ ],
+ "origin_note": "Declaraciones de controles: fuente oficial 2.1.0 (commit fijado). compliance-security trae los grupos y el mapeo MASWE→MASVS, no los controles.",
+ "local_groups": {
+  "STORAGE": {
+   "file": "MASVS 2.0/05-MASVS-STORAGE.md",
+   "sha256": "a97a9f31032a633a7729a1ae5a3117578c75e2e5c1bcc297b30334232986e9e4",
+   "title": "Storage"
+  },
+  "CRYPTO": {
+   "file": "MASVS 2.0/06-MASVS-CRYPTO.md",
+   "sha256": "f7fa6ee60185a35776e9b083680224e34c0bbe009fa7f1b10706520f93a73599",
+   "title": "Cryptography"
+  },
+  "AUTH": {
+   "file": "MASVS 2.0/07-MASVS-AUTH.md",
+   "sha256": "e1752c9f4a36c31981ff647359406f1dfe42b28bed39c24583a1392b1abd2186",
+   "title": "Authentication and Authorization"
+  },
+  "NETWORK": {
+   "file": "MASVS 2.0/08-MASVS-NETWORK.md",
+   "sha256": "5a795fa45c61eb32b201fff09e32528800d20e59efd7b2555a541795068408b3",
+   "title": "Network Communication"
+  },
+  "PLATFORM": {
+   "file": "MASVS 2.0/09-MASVS-PLATFORM.md",
+   "sha256": "c980539d745d048270abad45a142d8286cdf9b22fa3d99861f77c40d0dd7efcc",
+   "title": "Platform Interaction"
+  },
+  "CODE": {
+   "file": "MASVS 2.0/10-MASVS-CODE.md",
+   "sha256": "c23f95f1e93a053128290eacb1ebd83bca713190eab6129c369cc1e00b635ab1",
+   "title": "Code Quality"
+  },
+  "RESILIENCE": {
+   "file": "MASVS 2.0/11-MASVS-RESILIENCE.md",
+   "sha256": "59afb519f2a2c3f770a28bea6dd2a1e437ddff80ba5cc62d4d4003ba9e3c0988",
+   "title": "Resilience Against Reverse Engineering and Tampering"
+  },
+  "PRIVACY": {
+   "file": "MASVS 2.0/12-MASVS-PRIVACY.md",
+   "sha256": "d156e4cd674709ed5802494e320f117770a314ed3f17f787b587ddf7ef438820",
+   "title": "Privacy"
+  }
+ },
+ "origin": "external"
+}

@@ -1,0 +1,16 @@
+{
+  "product_version": "1.0",
+  "kind": "integration_inventory",
+  "complete_delivery": false,
+  "linux_validation": "pending",
+  "runtime_manifest": "artifacts/dev-<id>/build-manifest.json",
+  "history": "docs/validacion/LINEA_BASE.md",
+  "checks": 12,
+  "rules": 136,
+  "tools_full_profile": 28,
+  "technical_schemas": 9,
+  "remediation_schemas": 10,
+  "controls": 27,
+  "points": 112,
+  "cards": 10
+}

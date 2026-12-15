@@ -1,0 +1,10 @@
+Verificador de privacidad MCP 1.0
+Copyright 2026 Matia Cornejo
+
+Este producto se distribuye bajo la Licencia Apache, versión 2.0 (archivo LICENSE).
+
+Incluye catálogos con identificadores y títulos de proyectos de la OWASP Foundation
+(ASVS, MASVS, MASWE, TCASVS y Top 10), publicados bajo Creative Commons
+Attribution-ShareAlike 4.0 International. Los catálogos ISO son resúmenes del
+proyecto y no reproducen el texto de las normas. Los componentes de terceros de la
+imagen se enumeran en THIRD_PARTY_NOTICES.txt de la distribución.

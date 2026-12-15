@@ -1,0 +1,232 @@
+{
+  "$defs": {
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "title": "Capability",
+          "type": "string"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Component"
+        },
+        "context_level": {
+          "title": "Context Level",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "report_id": {
+          "title": "Report Id",
+          "type": "string"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "revision_group": {
+          "title": "Revision Group",
+          "type": "string"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "instruction": {
+          "title": "Instruction",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "effort": {
+          "title": "Effort",
+          "type": "string"
+        },
+        "depends_on": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Review"
+        },
+        "extension": {
+          "title": "Extension",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "capability",
+        "component",
+        "context_level",
+        "task_id",
+        "report_id",
+        "item_id",
+        "rule_id",
+        "revision_group",
+        "priority",
+        "action",
+        "instruction",
+        "role",
+        "effort",
+        "depends_on",
+        "review",
+        "extension"
+      ],
+      "title": "Task",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "rem/1.0",
+      "default": "rem/1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "source_report_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Report Ids",
+      "type": "array"
+    },
+    "catalog_version": {
+      "title": "Catalog Version",
+      "type": "string"
+    },
+    "catalog_digest": {
+      "title": "Catalog Digest",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "partial",
+        "blocked"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "human_review_status": {
+      "const": "pending",
+      "default": "pending",
+      "title": "Human Review Status",
+      "type": "string"
+    },
+    "legal_conclusion": {
+      "const": "not_determined",
+      "default": "not_determined",
+      "title": "Legal Conclusion",
+      "type": "string"
+    },
+    "total_tasks": {
+      "title": "Total Tasks",
+      "type": "integer"
+    },
+    "total_cases": {
+      "title": "Total Cases",
+      "type": "integer"
+    },
+    "optional_pending": {
+      "title": "Optional Pending",
+      "type": "integer"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/Task"
+      },
+      "title": "Tasks",
+      "type": "array"
+    },
+    "next_cursor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Cursor"
+    }
+  },
+  "required": [
+    "target_id",
+    "scope_id",
+    "source_report_ids",
+    "catalog_version",
+    "catalog_digest",
+    "status",
+    "blockers",
+    "limitations",
+    "total_tasks",
+    "total_cases",
+    "optional_pending",
+    "counts",
+    "tasks",
+    "next_cursor"
+  ],
+  "title": "Plan",
+  "type": "object"
+}

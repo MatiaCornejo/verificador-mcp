@@ -1,0 +1,309 @@
+[
+  {
+    "check": "M01",
+    "path": "inventory_required_fields",
+    "kind": "list",
+    "required": false,
+    "description": "Metadatos que debe consignar cada campo del inventario además de los básicos (p. ej. origin, necessity, recipient, retention); los fija el operador.",
+    "rules": [
+      "M01.INVENTORY_METADATA_INCOMPLETE"
+    ]
+  },
+  {
+    "check": "M02",
+    "path": "log_object_names",
+    "kind": "list",
+    "required": false,
+    "description": "Nombres de variables que suelen contener un registro completo (row, payload, body…); si se omite se usa una lista genérica que el reporte declara.",
+    "rules": [
+      "M02.PERSONAL_DATA_IN_LOG_CALL"
+    ]
+  },
+  {
+    "check": "M03",
+    "path": "required_safeguards",
+    "kind": "list",
+    "required": true,
+    "description": "Salvaguardas exigidas a datasets no sintéticos (p. ej. encrypted).",
+    "rules": [
+      "M03.PRODUCTION_COPY_UNAUTHORIZED",
+      "M03.PSEUDONYM_AS_ANONYMOUS"
+    ]
+  },
+  {
+    "check": "M04",
+    "path": "baseline",
+    "kind": "object",
+    "required": true,
+    "description": "Mínimos de KDF: argon2 {m_min,t_min,p_min}, bcrypt {cost_min}.",
+    "rules": [
+      "M04.PARAMETERS_BELOW_BASELINE",
+      "M04.FAST_HASH"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "auth_markers",
+    "kind": "list",
+    "required": false,
+    "description": "Subcadenas (sin distinguir mayúsculas) que identifican decoradores, dependencias o middleware de autenticación/autorización en rutas de código; si se omite se usa una lista genérica que el reporte declara.",
+    "rules": [
+      "M05.NO_SECURITY_DECLARED"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "special_profiles",
+    "kind": "list",
+    "required": false,
+    "description": "Perfiles especiales declarados por el operador (p. ej. menores).",
+    "rules": [
+      "M05.SPECIAL_PROFILE_INHERITED"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "age_rule",
+    "kind": "object",
+    "required": false,
+    "description": "Regla de edad del operador: {min_age, exceptions, sensitive_guardian_below opcional: bajo esa edad los datos sensibles exigen consentimiento de representante}. No se inventa.",
+    "rules": [
+      "M05.AGE_RULE_VIOLATED"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "policy.encrypted_required",
+    "kind": "bool",
+    "required": true,
+    "description": "Si los backups deben estar cifrados.",
+    "rules": [
+      "M06.BACKUP_POLICY_MISMATCH"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "policy.retention_days_max",
+    "kind": "int",
+    "required": true,
+    "description": "Retención máxima de backups en días.",
+    "rules": [
+      "M06.BACKUP_POLICY_MISMATCH"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "policy.rto_s",
+    "kind": "int",
+    "required": true,
+    "description": "Objetivo de recuperación (RTO) en segundos.",
+    "rules": [
+      "M06.RECOVERY_OBJECTIVE_MISSED"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "policy.max_job_age_days",
+    "kind": "int",
+    "required": false,
+    "description": "Antigüedad máxima del último respaldo exitoso, en días (se compara `completed_at` con `reported_at` del caso).",
+    "rules": [
+      "M06.BACKUP_JOB_FAILED"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "policy.require_suppression_before_open",
+    "kind": "bool",
+    "required": false,
+    "description": "Si debe comprobarse que las supresiones/bloqueos se aplican antes de abrir el entorno restaurado (`suppressions_applied_before_open`).",
+    "rules": [
+      "M06.DELETED_DATA_RESTORED"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "policy.rpo_s",
+    "kind": "int",
+    "required": false,
+    "description": "Objetivo de punto de recuperación (RPO) en segundos (se compara con `recovery_point_age_s` del ensayo de restauración).",
+    "rules": [
+      "M06.RECOVERY_OBJECTIVE_MISSED"
+    ]
+  },
+  {
+    "check": "M07",
+    "path": "deadline_rule",
+    "kind": "object",
+    "required": false,
+    "description": "Regla de plazo del operador: {amount, unit (calendar_days|business_days), holidays [YYYY-MM-DD], extension opcional {amount, unit} aplicable una sola vez}.",
+    "rules": [
+      "M07.DEADLINE_CRITERION_FAILED"
+    ]
+  },
+  {
+    "check": "M07",
+    "path": "temporal_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos temporales aprobados por Privacidad: case_id, expected_due.",
+    "rules": [
+      "M07.DEADLINE_CRITERION_FAILED"
+    ]
+  },
+  {
+    "check": "M08",
+    "path": "geolocation",
+    "kind": "object",
+    "required": false,
+    "description": "Límites de geolocalización: {max_precision_m, min_interval_s}.",
+    "rules": [
+      "M08.GEOLOCATION_EXCEEDS_PURPOSE"
+    ]
+  },
+  {
+    "check": "M09",
+    "path": "retention",
+    "kind": "object",
+    "required": false,
+    "description": "Regla de retención del operador: {days, update_moves_start?, trigger, action, exceptions} (disparador, duración, acción y excepciones; `exceptions` puede ser una lista vacía declarada).",
+    "rules": [
+      "M09.RETENTION_BOUNDARY",
+      "M09.RETENTION_RULE_INCOMPLETE"
+    ]
+  },
+  {
+    "check": "M07",
+    "path": "authorized_actor_roles",
+    "kind": "list",
+    "required": false,
+    "description": "Roles autorizados para suspender, ampliar o rechazar un plazo de derechos; los fija el operador.",
+    "rules": [
+      "M07.DEADLINE_CAUSE_ACTOR_MISSING"
+    ]
+  },
+  {
+    "check": "M08",
+    "path": "catalog_required_fields",
+    "kind": "list",
+    "required": false,
+    "description": "Campos que debe consignar cada tratamiento del catálogo (p. ej. status, reviewed_at); los fija el operador.",
+    "rules": [
+      "M08.CATALOG_ENTRY_INCOMPLETE"
+    ]
+  },
+  {
+    "check": "M10",
+    "path": "allowed_regions",
+    "kind": "list",
+    "required": false,
+    "description": "Regiones de tratamiento permitidas por el operador (mismo vocabulario que `region` en `approved`). En `approved` pueden declararse además `replication_regions`, `support_access` y `subprocessors` (lista de {name, region}).",
+    "rules": [
+      "M10.REGION_OUTSIDE_ALLOWED"
+    ]
+  },
+  {
+    "check": "M10",
+    "path": "sdk_table",
+    "kind": "object",
+    "required": false,
+    "description": "Paquetes/SDK conocidos y el destino de datos que implican: {paquete: destino o [destinos]}. Una dependencia es un indicio, no tráfico observado.",
+    "rules": [
+      "M10.UNREGISTERED_DESTINATION"
+    ]
+  },
+  {
+    "check": "M11",
+    "path": "tls_baseline",
+    "kind": "object",
+    "required": true,
+    "description": "Línea base TLS del operador: {min_version, ...}.",
+    "rules": [
+      "M11.TLS_BASELINE_FAILED"
+    ]
+  },
+  {
+    "check": "M12",
+    "path": "applicability_required_fields",
+    "kind": "list",
+    "required": false,
+    "description": "Campos que debe consignar cada supuesto de aplicabilidad (p. ej. role, population, data_category, decision_reason, approver); los fija el operador.",
+    "rules": [
+      "M12.APPLICABILITY_RECORD_INCOMPLETE"
+    ]
+  },
+  {
+    "check": "M12",
+    "path": "measure_control_required",
+    "kind": "bool",
+    "required": false,
+    "description": "Si cada medida de `assessments.json` debe referenciar un control del catálogo (`control_id`, C01–C27) para completar la cadena supuesto → medida → control.",
+    "rules": [
+      "M12.MISSING_MEASURE_EVIDENCE"
+    ]
+  },
+  {
+    "check": "M12",
+    "path": "sensitive_categories",
+    "kind": "list",
+    "required": false,
+    "description": "Categorías de datos sensibles que define el operador (p. ej. salud, biometría, menores, geolocalización, perfilamiento); un supuesto con `category` en la lista declarado no exigible va a revisión reforzada.",
+    "rules": [
+      "M12.SENSITIVE_CATEGORY_NOT_ASSESSED"
+    ]
+  },
+  {
+    "check": "M12",
+    "path": "max_advisory_age_days",
+    "kind": "int",
+    "required": false,
+    "description": "Antigüedad máxima aceptada de la base de avisos SCA.",
+    "rules": [
+      "M12.BUILD_ADVISORY_STALE"
+    ]
+  },
+  {
+    "check": "M12",
+    "path": "blocking_severities",
+    "kind": "list",
+    "required": false,
+    "description": "Severidades que bloquean (p. ej. critical, high).",
+    "rules": [
+      "M12.BUILD_FINDING_REPORTED"
+    ]
+  },
+  {
+    "check": "PII",
+    "path": "patterns",
+    "kind": "object",
+    "required": false,
+    "description": "Patrones de PII: {TIPO: {regex, validator (rut_cl_modulo11|luhn|tarjeta_credito|ipv4_valido; omitir si no aplica), confidence (baja|media|alta), context_keywords opcional}}.",
+    "rules": [
+      "M01.PII_UNCATALOGED",
+      "M02.PII_IN_LOG",
+      "M03.IDENTIFIERS_IN_SYNTHETIC"
+    ]
+  },
+  {
+    "check": "PII",
+    "path": "field_keywords",
+    "kind": "list",
+    "required": false,
+    "description": "Palabras clave de nombre de campo que indican dato personal o sensible: keyword, pii_type, confidence.",
+    "rules": [
+      "M01.PII_UNCATALOGED"
+    ]
+  },
+  {
+    "check": "PII",
+    "path": "allowlist",
+    "kind": "object",
+    "required": false,
+    "description": "Falsos positivos conocidos: {TIPO: [regex que descarta el valor completo]}.",
+    "rules": [
+      "M01.PII_UNCATALOGED",
+      "M02.PII_IN_LOG",
+      "M03.IDENTIFIERS_IN_SYNTHETIC"
+    ]
+  }
+]

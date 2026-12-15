@@ -1,0 +1,5 @@
+[mcp_servers.privacidad]
+command = "docker"
+args = ["exec", "-i", "verificador-mcp", "verificador-mcp", "--profile", "/work/target.toml"]
+startup_timeout_sec = 30
+tool_timeout_sec = 180

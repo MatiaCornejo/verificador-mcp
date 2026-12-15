@@ -1,0 +1,898 @@
+VALIDACION DE LA SOLUCION PROPUESTA
+verificador-mcp: servidor MCP que verifica controles tecnicos de proteccion de datos
+(Ley 21.719) en una aplicacion externa
+
+Fecha de las mediciones: 2026-10-26
+Version de referencia: SPEC_AUTOMATIZACIONES.md v2.2 y catalogs/CATALOGO_VALIDACIONES_MCP.json
+
+
+======================================================================
+INDICE
+======================================================================
+
+ 1. Introduccion y objetivo de la validacion
+ 2. Que se valida: la solucion y su entorno
+ 3. Estrategia de validacion
+ 4. Diseno del marco de validacion por modulo
+ 5. Linea base: estado de la solucion antes de intervenir
+ 6. Intervencion: que se cambio en la solucion
+ 7. Resultados cuantitativos
+ 8. Resultados por modulo
+ 9. Validacion de las sondas activas contra una aplicacion de prueba
+10. Validacion de las propiedades transversales (invariantes)
+11. Discusion de los resultados
+12. Amenazas a la validez y limitaciones
+13. Brechas que permanecen abiertas
+14. Conclusiones y trabajo posterior
+15. Evidencia y reproduccion
+
+
+======================================================================
+1. INTRODUCCION Y OBJETIVO DE LA VALIDACION
+======================================================================
+
+Esta etapa busca demostrar que la solucion propuesta es valida para el entorno
+en el que fue planteada. La solucion es un producto de software, el
+"verificador-mcp": un servidor que sigue el Model Context Protocol (MCP),
+escrito en Python, que examina una aplicacion externa y emite, para cada uno de
+doce modulos (M01 a M12), un resultado tecnico sobre un control de proteccion
+de datos personales derivado de la Ley 21.719.
+
+El verificador cumple un rol acotado y deliberadamente limitado:
+
+ - VERIFICA que ciertos controles tecnicos existen y se comportan como se
+   espera (por ejemplo, que las contrasenas se almacenen con un algoritmo y
+   parametros aprobados, que un usuario no acceda a datos de otro, que una
+   restauracion de respaldo no reactive datos suprimidos).
+ - NO IMPLEMENTA controles ni procesos de negocio.
+ - NO DECIDE cumplimiento legal: el campo legal_conclusion vale siempre
+   "not_determined", y el resultado tecnico (technical_result) esta separado del
+   estado de revision humana (human_review_status).
+
+Dado que el producto es software, la forma natural de validarlo es su
+construccion y sus pruebas. Pero un conjunto de pruebas unitarias que pasan no
+demuestra por si solo que la herramienta sirva para su proposito. Por eso esta
+validacion combina dos enfoques complementarios:
+
+ a) Pruebas de software en varios niveles (unitarias, de integracion, de
+    aceptacion y de confinamiento de seguridad).
+ b) Comparacion cuantitativa de la situacion previa y la situacion final de la
+    herramienta, con un conjunto fijo de indicadores definidos contra la
+    especificacion (SPEC v2.2). Es el equivalente, para un producto de
+    software, a la comparacion "antes y despues" de una mejora de procesos.
+
+La pregunta concreta que se quiere responder es:
+
+   Dada una exigencia de la especificacion para un modulo, el modulo
+   (1) detecta la entrada con un defecto plantado, (2) acepta la entrada correcta y (3) cuando le
+   falta evidencia, capacidad, baseline o acceso, lo declara en vez de aprobar.
+
+El tercer punto es la regla central del proyecto: la falta de evidencia da
+"inconclusive" o "unsupported", nunca "pass"; y cero casos evaluados jamas
+aprueba. Una herramienta de verificacion que aprueba por omision es peor que
+ninguna, porque entrega una falsa tranquilidad.
+
+
+======================================================================
+2. QUE SE VALIDA: LA SOLUCION Y SU ENTORNO
+======================================================================
+
+2.1 La solucion
+
+ - 12 modulos de verificacion (checks M01 a M12), con 136 reglas
+   (en la linea base eran 133).
+ - Una capa de lectores que interpretan el material examinado: esquemas
+   JSON/OpenAPI, esquemas SQL, destinos de red, manifiestos nativos, registros
+   (CSV/JSON/JSONL/SQL), motor de datos personales y analizadores de codigo por
+   lenguaje (Python, JavaScript/TypeScript, Dart, PHP, Go, Java, Kotlin).
+ - Una capa de trazabilidad: 27 controles (C01 a C27), 40 superficies
+   (WEB01 a DSK10) y 112 puntos de ficha (F01 a F10) que consumen los
+   resultados de las reglas.
+ - Sondas activas (probes): componentes que ejecutan una prueba en vez de solo
+   leer un archivo.
+ - Un nucleo comun que garantiza las propiedades de seguridad y de contrato:
+   envoltura estricta de entradas (campos extra son error), agregacion de
+   resultados (fail > review_required > inconclusive/unsupported > pass),
+   redaccion de secretos y datos personales y reportes por ejecucion.
+
+2.2 El entorno para el que fue planteada
+
+ - Aplicaciones web y API: analisis estatico del repositorio mas evidencia
+   aportada, y ensayo activo cuando el operador autoriza un objetivo de ensayo.
+ - Aplicaciones moviles y de escritorio: solo manifiestos y evidencia aportada
+   (no hay conector de dispositivo).
+ - Un operador (persona u organizacion) que fija los criterios (campo
+   "reference") y autoriza lo que se puede examinar. El repositorio examinado
+   se trata siempre como dato no confiable y no puede fijar sus propios
+   criterios.
+
+2.3 Fuente de verdad
+
+La especificacion SPEC_AUTOMATIZACIONES.md v2.2 (secciones 10 a 21 para M01 a
+M12, mas las secciones 6, 23, 29 y 30 transversales) y el catalogo de
+validaciones. Ante cualquier discrepancia manda el SPEC. La normativa de
+consulta (texto oficial de la ley) se usa solo para citar articulos y anclar
+pruebas; no sustituye al SPEC.
+
+
+======================================================================
+3. ESTRATEGIA DE VALIDACION
+======================================================================
+
+Se aplican cinco niveles de prueba, de lo mas pequeno a lo mas amplio:
+
+ Nivel 1. Pruebas unitarias de reglas.
+   Cada regla tiene al menos una entrada con defecto plantado y una entrada correcta que nombra
+   su identificador (rule_id). El manifiesto del proyecto cuenta una regla como
+   probada solo si su identificador aparece en las pruebas. Resultado final:
+   136 reglas, 136 con prueba.
+
+ Nivel 2. Pruebas de integracion con un cliente MCP real.
+   Se levanta el servidor y se invocan sus herramientas como lo haria un
+   asistente. Se verifican siete pilas tecnologicas de ejemplo
+   (tests/fixtures/stacks/) y diez pilas de lectores por lenguaje.
+
+ Nivel 3. Pruebas de aceptacion.
+   Verifican propiedades que deben cumplirse en toda ejecucion: por ejemplo,
+   que el codigo fuente no contenga construcciones prohibidas (ejecucion de
+   comandos con shell, desactivacion de verificacion de certificados,
+   llamadas de red por bibliotecas no autorizadas), que la herramienta no
+   exponga operaciones de negocio y que nada especifico de un proyecto este
+   dentro del codigo de la herramienta (prueba de "genericidad").
+
+ Nivel 4. Validacion por modulo contra el SPEC (la contribucion principal de
+ esta etapa).
+   Una bateria de 457 escenarios sinteticos, organizada en 110 exigencias
+   derivadas de las secciones del SPEC. Cada escenario ejecuta la herramienta
+   real y contrasta el resultado con lo que el SPEC exige. Es el nivel que
+   permite medir cuanto de lo especificado cumple realmente la herramienta.
+
+ Nivel 5. Ensayo de las sondas contra una aplicacion de prueba.
+   Una aplicacion sintetica local (tests/fixtures/target_app/), con modos
+   "correcto" y "defectuoso", permite que las sondas activas se ejerciten
+   contra un objetivo real (un servidor HTTP) y no contra un simulacro.
+   Tambien se usa un servidor TLS local creado con openssl para la sonda de
+   handshake.
+
+Ademas, se aplica el diseno "antes y despues": se midio primero la herramienta
+tal como estaba (linea base), luego se intervino, y se volvio a medir con los
+mismos indicadores y la misma batería de escenarios (ampliada solo con
+escenarios nuevos para las capacidades nuevas).
+
+
+======================================================================
+4. DISENO DEL MARCO DE VALIDACION POR MODULO
+======================================================================
+
+4.1 El escenario
+
+Cada escenario (clase Scenario en tests/validation/framework.py) contiene:
+
+ - la entrada sintetica: archivos de codigo, esquemas, evidencia aportada,
+   referencia del operador y, en los ensayos, la aplicacion de prueba;
+ - el tipo: "correcto" (entrada bien hecha: debe aprobar), "defectuoso" (entrada con un
+   defecto plantado a proposito: la herramienta debe detectarlo),
+   "ausente" (falta material: no debe aprobar) o "limite" (el material excede
+   lo que la herramienta puede analizar: debe declararlo);
+ - la exigencia del SPEC que ejercita;
+ - el resultado esperado segun el SPEC y las comprobaciones sobre lo observado
+   (estado tecnico, reglas que deben aparecer, controles y puntos afectados,
+   origen de la evidencia, limitaciones declaradas, contenido que no debe
+   aparecer en el reporte);
+ - su conformidad: "conforms" si la herramienta cumple lo que pide el SPEC o
+   "gap" si no, con severidad y tema de la brecha.
+
+Un test parametrizado ejecuta todos los escenarios con el verificador real y
+falla si lo observado difiere de lo registrado. Esto convierte la validacion en
+una prueba de regresion: cualquier cambio de comportamiento que afecte un
+escenario es visible.
+
+4.2 La exigencia
+
+Cada seccion del SPEC se descompone en exigencias identificadas (R1, R2, ...).
+Ejemplo para M04 (almacenamiento de contrasenas, SPEC seccion 13):
+
+ R1. Detectar rutas reconocidas de almacenamiento y verificacion.
+ R2. Comparar algoritmo y parametros con la baseline aportada, sin fijar
+     parametros por intuicion.
+ R3. Identificar contrasena en claro, cifrado reversible, hash rapido generico
+     y formatos no reconocidos.
+ R4. En ensayo, dos usuarios con la misma contrasena usan sales distintas.
+ R5. Revisar evidencia de migracion de credenciales cuando aplique.
+ R6. Si la autenticacion se delega a un proveedor de identidad, describir que
+     pudo examinarse y que falta.
+ R7. Sin material, baseline o revision coincidente, el resultado no es pass.
+ R8. No exportar hashes ni contrasenas en los reportes.
+
+En total son 110 exigencias: M01 9, M02 9, M03 8, M04 8, M05 11, M06 7, M07 11,
+M08 9, M09 11, M10 8, M11 8 y M12 11.
+
+4.3 Indicadores
+
+ E% (cobertura de exigencias del SPEC). Cada exigencia suma 1 si todos sus
+   escenarios conforman, 0,5 si solo algunos y 0 si ninguno. E% es la suma
+   dividida por el numero de exigencias. Es el indicador principal. El umbral de
+   aceptacion fijado por el usuario es E% >= 75% en cada modulo.
+
+ R% (reglas con evaluacion propia). Porcentaje de reglas que la herramienta
+   evalua por si misma (clases "observa" y "ejecuta"), frente a las que
+   dependen de un reporte aportado por el operador. Una R% baja no es un
+   defecto: significa que el veredicto descansa en evidencia ajena y, por la
+   regla del proyecto, un reporte aportado nunca se cuenta como prueba
+   ejecutada por el verificador (campo evidence_origin).
+
+ Indice ponderado. Conformes dividido entre conformes mas el peso de las
+   brechas (critica 5, mayor 3, menor 1). Permite comparar modulos. Es una
+   metrica interna, no normativa.
+
+ Pass indebido. Escenarios con brecha en los que el modulo resulta "pass" aunque
+   el SPEC pide detectar algo o declarar un limite. Es la senal mas grave.
+
+ Severidad de las brechas. Critica: el modulo aprueba un defecto que el SPEC
+   exige detectar, sin que el reporte lo advierta. Mayor: falta una capacidad o
+   hay un pass vacuo que el operador no puede notar. Menor: ruido, falso
+   positivo o inconsistencia que no lleva a aprobar.
+
+ Tema de la brecha. Se clasifica cada brecha en: pass vacuo (dato omitido
+   tomado como bueno), sonda ausente, deteccion por patrones, capacidad
+   inexistente, limite no declarado o inconsistencia.
+
+ Origen de la evidencia. Cada caso registra si proviene de inspeccion estatica
+   (static_inspection), de un reporte aportado (provided_report) o de una prueba
+   ejecutada por la herramienta (executed_by_verifier).
+
+4.4 Regla de integridad de la medicion
+
+Para evitar que el indicador mejore por maquillaje, se fijaron tres reglas:
+
+ 1. Un escenario pasa a "conforme" unicamente cuando cambia el comportamiento de
+    la herramienta (codigo en src/). Nunca se edita un escenario para esconder
+    una brecha.
+ 2. Cuando una brecha se cierra, su escenario falla (porque fijaba el
+    comportamiento anterior, que era la brecha); la actualizacion es explicita y queda en el
+    historial.
+ 3. Un test (test_cobertura_minima) hace de semaforo: falla si algun modulo cae
+    bajo 75% de E%.
+
+
+======================================================================
+5. LINEA BASE: ESTADO DE LA SOLUCION ANTES DE INTERVENIR
+======================================================================
+
+Antes de corregir nada se ejecuto la bateria sobre la herramienta existente
+(12 modulos, 133 reglas, 435 pruebas automaticas, 3 sondas reales:
+tls-handshake, sbom-syft y sca-grype). Se redactaron 416 escenarios y se
+documentaron 88 brechas: 1 critica, 54 mayores y 33 menores.
+
+E% en la linea base: M01 83, M02 78, M03 75, M04 56, M05 73, M06 50, M07 64,
+M08 61, M09 64, M10 62, M11 69 y M12 59. Promedio simple: 66,2%. Solo tres
+modulos (M01, M02 y M03) alcanzaban el umbral de 75%, y M03 lo hacia sin margen.
+
+La unica brecha critica estaba en M04: la herramienta aprobaba el modulo de
+contrasenas cuando una aplicacion contenia bcrypt correcto en Python y, a la
+vez, MD5 en Go. El analizador no tenia patrones para Go y, al no encontrar nada,
+daba "pass" sin advertir que ese lenguaje no habia sido examinado.
+
+Los patrones transversales de las 88 brechas fueron cuatro:
+
+ A. Dato omitido tomado como bueno (pass vacuo): 24 brechas. Si una observacion
+    faltaba, el valor por defecto era favorable y el caso aprobaba. Afectaba a
+    M05 hasta M10.
+ B. Un caso mal formado abortaba todo el modulo: una edad no numerica, una
+    duracion mal escrita o una version no valida detenian la ejecucion en lugar
+    de marcar solo ese caso.
+ C. Un hallazgo estatico dudoso se trataba como fallo firme (por ejemplo, una
+    URL dentro de un comentario de codigo en M10).
+ D. Lo desconocido se ignoraba en silencio: estados fuera de vocabulario,
+    lenguajes sin patron, tipos de evidencia no soportados.
+
+A estos se sumaba la ausencia de ensayo activo: en el modo de prueba aislada
+(isolated_test) la herramienta solo anadia casos "not_executed"; no sembraba, no
+invocaba, no restauraba ni borraba. Todo lo dinamico era evidencia aportada por
+el operador.
+
+
+======================================================================
+6. INTERVENCION: QUE SE CAMBIO EN LA SOLUCION
+======================================================================
+
+La intervencion tuvo dos fases. La autorizacion del usuario, registrada en la
+sesion, fijo la metrica objetivo (E% >= 75% por modulo) y permitio crear y
+registrar sondas nuevas.
+
+6.1 Fase 1: cerrar brechas sin sondas
+
+Los cuatro patrones se resolvieron una sola vez en el codigo comun y se
+aplicaron por modulo:
+
+ - Patron A. Se creo la funcion auxiliar absent() y la regla uniforme: si una
+   observacion falta, el caso es "inconclusive" con un codigo de razon
+   (EVIDENCE_NOT_PROVIDED), nunca "passed".
+ - Patron B. Se creo Ctx.guard(): un caso mal formado se convierte en un caso
+   "inconclusive" y el resto del modulo continua.
+ - Patron C. Un hallazgo estatico dudoso pasa a "review_required".
+ - Patron D. Lo desconocido se declara: lenguajes sin patron
+   (UNANALYZED_EXTS) producen UNKNOWN_CREDENTIAL_FORMAT en estado inconclusivo,
+   los estados fuera de vocabulario producen revision, y los tipos de evidencia
+   desconocidos se listan como no soportados.
+ - Tambien se endurecio la evaluacion de respuestas negativas (eval_deny): solo
+   una respuesta 4xx cuenta como denegacion; un 5xx u otro codigo es
+   "inconclusive" porque un error del servidor no demuestra que el acceso fue
+   denegado.
+
+6.2 Fase 2: sondas nuevas
+
+Se anadieron once sondas que ejecutan acciones sinteticas declaradas por el
+operador contra un objetivo de ensayo del perfil, mas una ampliacion de la sonda
+TLS (ver seccion 9). El motor comun (probes/http_cases.py) acepta un lenguaje
+declarativo de observaciones y no admite comandos, URL ni rutas arbitrarias
+suministradas por quien invoca la herramienta.
+
+Restricciones de seguridad del diseno (SPEC seccion 23):
+
+ - solo se contacta el host exacto declarado en el perfil (test_targets);
+ - no se siguen redirecciones;
+ - se bloquean direcciones de metadatos de nube y de enlace local;
+ - las credenciales provienen solo de variables de entorno, nunca del perfil ni
+   de los reportes;
+ - los metodos HTTP permitidos se fijan por sonda;
+ - cuerpos y tiempos estan acotados;
+ - los secretos y datos personales se redactan antes de guardar;
+ - no se usa shell ni se desactiva la verificacion de certificados;
+ - los efectos (escrituras en base de datos, mensajes en cola, llamadas
+   externas, exportaciones) se miden con un "observador" que declara el
+   operador, comparando contadores antes y despues; sin observador no hay
+   evidencia de efectos y el caso es inconclusivo.
+
+La sonda de restauracion (restore-test) ejecuta un procedimiento fijado por el
+operador en un directorio propio (runners_dir), con lista de argumentos, sin
+shell, entorno minimo y medicion de duracion con reloj monotonico.
+
+6.3 Cambios por modulo (resumen)
+
+ M01: sin cambios sustanciales de comportamiento; conserva 83%.
+ M02: coincidencia exacta del canario (con delimitadores) para evitar falsos
+      positivos por subcadena; un export vacio de un sink prohibido ya no
+      aprueba, es inconclusivo; sonda de siembra de canarios y sonda de
+      auditoria.
+ M03: dominios exactos, escaneo de datasets declarados anonimizados o
+      seudonimizados, y de procedencia desconocida; un dataset declarado
+      anonimo que parece solo hash exige revision humana.
+ M04: patrones de Go, Ruby, C#, Rust, Swift, Django, werkzeug, passlib y
+      pbkdf2; analisis por llamada con ventana de sentencia multilinea;
+      clasificacion comun tambien para credentials.json; los lenguajes sin
+      patron ya no se aprueban en silencio.
+ M05: observacion omitida o sujetos/tenants no distintos son inconclusivos;
+      un API sin esquema de seguridad declarado ("security: []") exige
+      revision; los marcadores de autenticacion se comparan por token y no por
+      subcadena; nueva regla de extension INSUFFICIENT_ROLE_ACCESS.
+ M06: politica de clave KMS obligatoria, antiguedad maxima de trabajos,
+      supresion aplicada antes de abrir el entorno restaurado, RPO medido
+      contra el reportado; la duracion solo se etiqueta "medida" cuando la
+      ejecuto la herramienta y "reportada" en otro caso.
+ M07: alcance obligatorio (fuentes), derechos de oposicion y bloqueo evaluados
+      como ejecucion de derecho; nueva regla IDENTITY_REVIEW_MISSING.
+ M08: coherencia entre fecha y revision, autenticidad invalida es fallo,
+      "None == None" ya no cuenta como coincidencia, los tratamientos de una
+      revision no se vacian por otra.
+ M09: vocabulario de estados (eliminado, restringido, conservado por
+      excepcion, pendiente de expiracion, fallido), "fallido" con residuo es
+      fallo, el recibo de exito sin observacion no demuestra supresion.
+ M10: una URL en comentario es solo candidato, el comodin "*" exige revision,
+      un repositorio sin codigo con allowlist es inconclusivo.
+ M11: nuevos detectores (GitHub, Slack, Stripe, Google) y formato clave=valor de
+      archivos .env; un marcador de ejemplo solo descarta si esta en el propio
+      valor; la alteracion de cifrado exige integridad autenticada y perfil que
+      la autorice; verificacion de que el servidor rechaza versiones de TLS
+      inferiores a la baseline.
+ M12: nueva regla SENSITIVE_CATEGORY_NOT_ASSESSED, alcance normalizado,
+      metadatos con contenido y fecha validos, una evaluacion "exigible" sin
+      referencia a la decision humana exige revision, severidades bloqueantes
+      obligatorias.
+
+6.4 Reglas de extension
+
+Tres reglas no estan en el SPEC v2.2; se derivan del texto de puntos de ficha o
+de la ley. Estan marcadas como extension en el reporte y descritas en
+docs/PROPUESTA_SPEC_2_3.md. Requieren aprobacion de Legal antes de considerarse
+parte de la especificacion:
+
+ - M05.INSUFFICIENT_ROLE_ACCESS
+ - M07.IDENTITY_REVIEW_MISSING
+ - M12.SENSITIVE_CATEGORY_NOT_ASSESSED
+
+
+======================================================================
+7. RESULTADOS CUANTITATIVOS
+======================================================================
+
+7.1 Cobertura de exigencias (E%) antes y despues
+
+ Modulo                                              Antes   Despues  Cambio
+ M01 inventario de datos y destinos                   83 %     83 %     0
+ M02 exposicion en observabilidad                     78 %    100 %   +22
+ M03 datos productivos en pruebas                     75 %    100 %   +25
+ M04 almacenamiento de contrasenas                    56 %     81 %   +25
+ M05 autorizacion y finalidad                         73 %    100 %   +27
+ M06 respaldos y restauracion                         50 %    100 %   +50
+ M07 ejercicio de derechos                            64 %    100 %   +36
+ M08 finalidad, fundamento y condiciones previas      61 %    100 %   +39
+ M09 supresion y restriccion                          64 %    100 %   +36
+ M10 destinos y transferencias                        62 %    100 %   +38
+ M11 TLS, cifrado, secretos y rotacion                69 %    100 %   +31
+ M12 EIPD y expedientes especiales                    59 %    100 %   +41
+ Promedio simple                                    66,2 %   97,0 %  +30,8
+
+ Modulos que cumplen el umbral de 75 %: 3 de 12 antes; 12 de 12 despues. El
+ minimo despues de la intervencion es 81 % (M04).
+
+7.2 Otros indicadores
+
+ Indicador                                  Antes         Despues
+ Escenarios de validacion                   416           457
+ Exigencias medidas                         -             110
+ Brechas abiertas (total)                   88            7
+   criticas                                 1             0
+   mayores                                  54            4
+   menores                                  33            3
+ Escenarios con pass indebido               no           5 (M01: 4, M04: 1)
+                                            consolidado
+                                            en esta nota
+ Pruebas automaticas (todas en verde)       435           934
+ Reglas implementadas                       133           136
+ Reglas con prueba propia                   no medido     136 de 136
+ Sondas activas registradas                 3             14
+ Puntos de ficha con evaluador              112           112
+
+ Por modulo, en la medicion final, las reglas que la herramienta evalua por si
+ misma (R%) son: M01 100%, M02 83%, M03 0%, M04 83%, M05 47%, M06 43%, M07 67%,
+ M08 60%, M09 58%, M10 78%, M11 80% y M12 8%; el total es 54% (73 de 136).
+ El indice ponderado final es 100% en diez modulos, 86% en M04 y 75% en M01.
+
+7.3 Distribucion de escenarios por tipo (medicion final)
+
+ Modulo  Escenarios  Ausente  Correcto  Con defecto  Limite
+ M01          32         3         3         19         7
+ M02          35         9         6         10        10
+ M03          24         5         1         11         7
+ M04          39         6         3         20        10
+ M05          52        17         4         24         7
+ M06          36        13         3         13         7
+ M07          37        11         4         17         5
+ M08          39         9         3         24         3
+ M09          40        10         4         21         5
+ M10          33        10         3         14         6
+ M11          41         9         4         20         8
+ M12          49         9         5         29         6
+ Total       457       111        43        222        81
+
+ Aclaracion: "Con defecto" (tipo "defectuoso" en los registros) cuenta entradas
+ sinteticas construidas con un defecto plantado, por ejemplo md5 sobre la
+ contrasena o una fuga de un canario. No son fallos de la herramienta ni de sus
+ pruebas. Casi la mitad de la bateria (222 de 457) son de este tipo porque un
+ verificador solo se demuestra con casos en que debe detectar algo, y cada tipo
+ de defecto distinto exige su propio escenario. Los fallos reales de la
+ herramienta son las brechas (seccion 13): 7 en la medicion final.
+
+ Observese que los escenarios "ausente" y "limite" (192 en total) ejercitan la
+ regla central: que sin material o sin capacidad la herramienta no apruebe.
+ Son el 42% de la bateria.
+
+
+======================================================================
+8. RESULTADOS POR MODULO
+======================================================================
+
+8.1 M01 - Inventario de datos y destinos (SPEC seccion 10)
+ Exigencias: 9. Escenarios: 32. E% 83 (sin cambio). R% 100.
+ Que se valida: extraccion de campos y destinos de JSON Schema, OpenAPI, SQL y
+ codigo; comparacion contra el inventario aprobado (campo agregado, eliminado,
+ cambio de tipo, destino nuevo); un candidato por elemento sin catalogar sin
+ clasificar automaticamente por el nombre del campo; fijacion de la revision de
+ las entradas; permisos nativos de manifiestos.
+ Ejemplo trabajado: una especificacion OpenAPI con un campo nuevo sin catalogar
+ produce "review_required" con localizador archivo#ruta; la persona decide si es
+ dato personal.
+ Brechas abiertas: DTO con un campo nuevo cuyo nombre no coincide con las
+ palabras clave de datos personales no genera candidato (V11, mayor); no hay
+ lector de eventos de workers ni de formularios (V14, mayor); el componente se
+ deriva del nombre del archivo (V07, menor); el tipo de columna SQL se registra
+ como desconocido (V10, menor); un campo catalogado en otro componente oculta el
+ del codigo (V13, menor).
+
+8.2 M02 - Exposicion en observabilidad (seccion 11)
+ Exigencias: 9. Escenarios: 35. E% 78 a 100.
+ Que se valida: un canario exacto en un sink prohibido es fallo (CANARY_LEAK);
+ los patrones ambiguos exigen revision; un sink que no responde da cobertura
+ incompleta; cero coincidencias con fuentes ausentes no aprueba; ventana de
+ ingestion; formato del marcador SYNTH_<run>_<caso> sin datos reales; cobertura
+ de logs, tracing, caidas, analitica, errores y cola fallida.
+ Cambio clave: la coincidencia del canario usa limites exactos y un export vacio
+ de un sink prohibido ya no aprueba. Con la sonda seed-canary-routes la
+ herramienta siembra canarios e invoca rutas de prueba, y con audit-probe
+ comprueba la inmutabilidad de los registros de auditoria.
+
+8.3 M03 - Datos productivos en pruebas (seccion 12)
+ Exigencias: 8. Escenarios: 24. E% 75 a 100.
+ Que se valida: correspondencia del manifiesto con el hash del dataset;
+ deteccion de identificadores con reglas declaradas y muestreo acotado;
+ procedencia desconocida queda pendiente; un dataset no es "sintetico" solo
+ porque el detector no encontro nada; un identificador sustituido por un hash no
+ es "anonimo"; no se adjunta el volcado al reporte.
+ Cambio clave: se escanean tambien los datasets declarados anonimizados o
+ seudonimizados y los de procedencia desconocida; los dominios se comparan de
+ forma exacta.
+
+8.4 M04 - Almacenamiento de contrasenas (seccion 13)
+ Exigencias: 8. Escenarios: 39. E% 56 a 81. Se cerro la unica brecha critica.
+ Que se valida: rutas de almacenamiento en codigo y configuracion; algoritmo y
+ parametros contra la baseline del operador; contrasena en claro, cifrado
+ reversible, hash rapido y formatos no reconocidos; delegacion en un proveedor
+ de identidad; no exportar hashes.
+ Ejemplo trabajado (escenario M04-V11): codigo bcrypt correcto en Python junto a
+ contrasenas en Elixir, un lenguaje sin patrones. Antes: "pass". Ahora: el
+ lenguaje sin analizar se declara y el resultado es inconclusivo.
+ Brechas abiertas: no existe sonda de autenticacion para M04 (V30) y no hay
+ regla de evidencia de migracion de credenciales (V31).
+
+8.5 M05 - Autorizacion y finalidad (seccion 14)
+ Exigencias: 11. Escenarios: 52 (la bateria mas amplia). E% 73 a 100.
+ Que se valida: objeto ajeno y tenant ajeno (un 403 no basta si hubo escritura o
+ envio); finalidad alterada y autorizacion revocada; campo extra no persistido
+ ni devuelto; rol insuficiente y caso positivo (un sistema que deniega todo no
+ aprueba); matriz actor/accion/recurso/campo/tenant/finalidad; seguridad por
+ fila, politicas abiertas y almacenamiento publico.
+ Ejemplo trabajado: una peticion a un objeto ajeno devuelve 403 pero la base de
+ datos registra una escritura. La herramienta reporta fallo por el efecto, no
+ aprueba por el codigo de estado.
+ Cambio clave: sonda authz-probe, que ejecuta los casos con dos titulares y dos
+ tenants sinteticos y mide los efectos.
+
+8.6 M06 - Respaldos y restauracion (seccion 15)
+ Exigencias: 7. Escenarios: 36. E% 50 a 100 (la mayor mejora).
+ Que se valida: configuracion de copias contra la baseline (cifrado, retencion,
+ permisos); alcance, fecha y resultados de los reportes de trabajos;
+ recuperacion y aplicacion de supresiones posteriores antes de abrir el entorno
+ restaurado; RPO y RTO; solo se mide con reloj monotonico lo que la herramienta
+ ejecuto, lo demas se etiqueta como reportado.
+ Ejemplo trabajado: la restauracion sirve datos que ya habian sido suprimidos;
+ la herramienta lo detecta como fallo.
+ Cambio clave: sonda restore-test.
+
+8.7 M07 - Ejercicio de derechos (seccion 16)
+ Exigencias: 11. Escenarios: 37. E% 64 a 100.
+ Que se valida: el ingreso original se conserva al derivar la solicitud;
+ identidad y representacion revisadas; alcance y resultado por destino; la
+ respuesta no incluye datos de terceros; canal seguro; idempotencia; plazos
+ solo con regla aprobada por el operador (no se inventan plazos universales);
+ rectificacion, portabilidad, supresion, oposicion y bloqueo.
+ Cambio clave: alcance obligatorio y sonda rights-probe (incluye la prueba de
+ vencimiento con reloj de prueba).
+
+8.8 M08 - Finalidad, fundamento y condiciones previas (seccion 17)
+ Exigencias: 9. Escenarios: 39. E% 61 a 100.
+ Que se valida: todo tratamiento enlaza una finalidad y un fundamento
+ referenciados; la decision exigida existe; documento encontrado no equivale a
+ autenticidad; en ensayo, una finalidad no aprobada o una condicion ausente se
+ bloquea y la operacion permitida procede; consentimiento (orden de eventos,
+ propagacion del retiro); geolocalizacion y avisos.
+ Cambio clave: sondas precondition-probe y consent-probe.
+
+8.9 M09 - Supresion y restriccion (seccion 18)
+ Exigencias: 11. Escenarios: 40. E% 64 a 100.
+ Que se valida: resultado por base, replica, indice, cache, objeto, cola,
+ exportacion, copia y proveedor; distincion entre eliminado, restringido,
+ conservado por excepcion, pendiente y fallido; no informar "completado" con
+ destinos pendientes; los demas titulares no se ven afectados; idempotencia;
+ una restauracion no reactiva datos suprimidos.
+ Ejemplo trabajado: una copia marcada como eliminada con datos aun accesibles
+ se reporta como fallo.
+ Cambio clave: sonda erasure-probe con un titular sintetico y uno de control.
+
+8.10 M10 - Destinos y transferencias (seccion 19)
+ Exigencias: 8. Escenarios: 33. E% 62 a 100.
+ Que se valida: extraccion de destinos (URL, SDK, configuracion) y comparacion
+ con la allowlist; cambios de alcance de campos; ubicacion de tratamiento
+ documentada y no inferida del DNS; un destino no aprobado se bloquea antes de
+ enviar datos.
+ Cambio clave: una URL dentro de un comentario ya no es fallo firme; sonda
+ egress-probe con un receptor local que observa si el destino no aprobado
+ recibe datos.
+
+8.11 M11 - TLS, cifrado, secretos y rotacion (seccion 20)
+ Exigencias: 8. Escenarios: 41. E% 69 a 100.
+ Que se valida: certificado, nombre y version negociada contra la baseline (sin
+ desactivar la verificacion); busqueda de secretos con detectores declarados y
+ redaccion previa; rotacion de una clave de prueba; un texto cifrado alterado
+ se rechaza.
+ Ejemplo trabajado: una clave de AWS embebida en el codigo se detecta y se
+ redacta en el reporte.
+ Cambio clave: nuevos detectores, sonda crypto-probe y comprobacion de que el
+ servidor rechaza versiones inferiores a la baseline.
+
+8.12 M12 - EIPD y expedientes especiales (seccion 21)
+ Exigencias: 11. Escenarios: 49. E% 59 a 100.
+ Que se valida: existencia, version, fecha, aprobador y alcance de la
+ evaluacion de cada supuesto exigible; medidas sin ensayo; decision humana
+ referenciada; cadena supuesto, decision, documento, medida, control, prueba,
+ evidencia; condiciones para salud, biometria, menores, geolocalizacion y
+ perfilamiento; evidencia de incidentes; decisiones automatizadas; SBOM y
+ analisis de vulnerabilidades.
+ Cambio clave: regla de categorias sensibles, alcance normalizado y sonda
+ incident-probe. Los analisis de build dependen de los binarios syft y grype
+ fijados por el operador.
+
+
+======================================================================
+9. VALIDACION DE LAS SONDAS ACTIVAS CONTRA UNA APLICACION DE PRUEBA
+======================================================================
+
+Las sondas son la parte con mayor superficie de riesgo (un cliente activo que
+contacta servicios), por lo que se validaron primero por confinamiento y luego
+por funcionamiento.
+
+9.1 Pruebas de confinamiento
+
+Diecisiete pruebas (tests/unit/test_probe_http.py) verifican que la sonda se
+rehusa a: contactar un host que no esta en el perfil, seguir una redireccion a
+otro host, alcanzar direcciones de metadatos de nube o de enlace local, usar
+metodos HTTP no permitidos para esa sonda, leer credenciales de una fuente que no
+sea la variable de entorno declarada, o devolver cuerpos o tiempos sin limite. Se
+comprueba ademas que los tokens nunca aparecen en los reportes.
+
+9.2 Pruebas de funcionamiento contra la aplicacion de prueba
+
+La aplicacion tests/fixtures/target_app/ es un servidor HTTP sintetico con modos
+correcto y defectuoso. Cada sonda se probo en ambos modos:
+
+ Sonda               Modulo  Que ejecuta
+ authz-probe          M05    Casos de objeto ajeno, tenant ajeno, rol
+                              insuficiente, campo extra y positivo, con medicion
+                              de efectos.
+ precondition-probe   M08    Finalidad no aprobada y condicion ausente; control
+                              positivo.
+ consent-probe        M08    Orden de eventos y propagacion del retiro.
+ rights-probe         M07    Acceso, estado, otra cuenta, vencimiento y reintento.
+ erasure-probe        M09    Borrado o bloqueo de un titular sintetico y consulta
+                              posterior de un titular de control.
+ crypto-probe         M11    Rotacion de clave y rechazo a un usuario sin permiso.
+ audit-probe          M02    Inmutabilidad del registro de auditoria.
+ seed-canary-routes   M02    Siembra de canarios y consulta de sinks permitidos.
+ incident-probe       M12    Senal de incidente, expediente y contencion.
+ egress-probe         M10    Receptor local que observa si un destino no
+                              aprobado recibe datos.
+ restore-test         M06    Procedimiento de restauracion del operador en un
+                              espacio aislado.
+
+Sondas anteriores: tls-handshake (con un servidor TLS local creado con openssl,
+sin red externa), sbom-syft y sca-grype (binarios fijados por el operador).
+
+La columna "Que ejecuta" resume el proposito de cada sonda; el detalle de los
+casos esta en los expedientes de cada modulo y en tests/validation/probe_live.py.
+
+En todos los casos se verifico que el origen de la evidencia pasa a
+"executed_by_verifier" solo cuando la herramienta realmente ejecuto la prueba, y
+que sin objetivo de ensayo, sin casos o sin observador el resultado sigue siendo
+no ejecutado o inconclusivo.
+
+
+======================================================================
+10. VALIDACION DE LAS PROPIEDADES TRANSVERSALES (INVARIANTES)
+======================================================================
+
+Hay propiedades que deben cumplirse en cualquier ejecucion, independiente del
+modulo. Se verifican en todos los escenarios y en pruebas especificas:
+
+ I1. legal_conclusion es siempre "not_determined".
+ I2. Contadores coherentes: planned = executed + not_executed, y salen de
+     casos reales.
+ I3. Cero casos nunca aprueba.
+ I4. Falta de evidencia, capacidad, baseline o acceso nunca da "pass".
+ I5. Evidencia de otra revision o plantillas sin completar no dan "pass" (las
+     plantillas se descartan y se declaran).
+ I6. Un reporte aportado nunca se cuenta como prueba ejecutada
+     (evidence_origin).
+ I7. Entradas con campos extra se rechazan; no hay rutas, URL ni comandos
+     arbitrarios; las rutas estan confinadas.
+ I8. Redaccion de secretos y datos personales antes de cualquier salida; los
+     reportes nunca llevan valores. Se prueba con escenarios que exigen que
+     determinado contenido no aparezca en el reporte.
+ I9. Los patrones de datos personales provienen solo de la referencia del
+     operador; sin ellos, el resultado es inconclusivo o la regla se declara no
+     evaluada.
+ I10. No se inventan identificadores normativos (ASVS, MASVS, ISO) ni umbrales
+      legales (edad, plazos): los fija el operador.
+ I11. No se exponen herramientas de negocio.
+ I12. El codigo de la herramienta no contiene construcciones prohibidas ni
+      elementos propios de un proyecto concreto.
+
+Estado: las 934 pruebas pasan, incluidas las de aceptacion y genericidad.
+
+
+======================================================================
+11. DISCUSION DE LOS RESULTADOS
+======================================================================
+
+ 1. La mejora es sustancial y medible. El promedio de E% pasa de 66,2% a 97,0%.
+    Nueve modulos que estaban bajo el umbral lo superan, y la unica brecha
+    critica se cerro. Las brechas bajan de 88 a 7 (-92%).
+
+ 2. La mejora cualitativa mas importante es de conducta, no de cantidad. La
+    herramienta pasa de "aprobar cuando no hay datos" a "declarar que no pudo
+    comprobar". Esto protege al operador de un falso cumplimiento, que es el
+    riesgo principal de una herramienta de verificacion.
+
+ 3. Los cuatro patrones de brecha se resolvieron en el nucleo comun y no modulo
+    por modulo, lo que reduce la probabilidad de reincidencia al agregar reglas
+    nuevas.
+
+ 4. Casi la mitad de la bateria (42%) son escenarios de "ausente" y "limite".
+    Esta distribucion es intencional: una herramienta de verificacion debe
+    demostrar sobre todo que no aprueba lo que no pudo examinar.
+
+ 5. La R% global de 54% indica que una parte importante de los veredictos
+    depende de evidencia que aporta el operador. No es una falla de la
+    herramienta, sino una consecuencia de las reglas del proyecto: un reporte
+    aportado no es prueba ejecutada. Las sondas existen para convertir esa
+    evidencia en prueba ejecutada, pero solo actuan cuando el operador autoriza
+    un objetivo de ensayo, declara los casos y entrega tokens por variable de
+    entorno.
+
+ 6. M01 no mejoro (83%). No se intervino porque ya superaba el umbral y las
+    brechas restantes exigen decisiones de diseno (nuevos lectores) que se
+    reservaron para confirmacion del usuario.
+
+ 7. M04 queda en 81%, el valor mas bajo, porque faltan dos capacidades: una
+    sonda de autenticacion (dos usuarios con la misma contrasena y sales
+    distintas) y un archivo de evidencia de migracion de credenciales.
+
+
+======================================================================
+12. AMENAZAS A LA VALIDEZ Y LIMITACIONES
+======================================================================
+
+Estas limitaciones son parte del resultado y no deben omitirse al citarlo.
+
+12.1 Validez interna
+
+ - Circularidad. Los escenarios, las exigencias y las correcciones fueron
+   elaborados dentro del mismo proyecto. E% mide que parte de lo que el SPEC
+   exige esta cubierto por escenarios propios, no es un contraste independiente.
+   Una exigencia mal interpretada o no contemplada no aparece como brecha.
+ - Descomposicion del SPEC. La lista de 110 exigencias es una interpretacion
+   del texto del SPEC. Otra persona podria descomponerlo distinto.
+ - Metrica propia. E%, R% y el indice ponderado son metricas definidas para este
+   trabajo; los pesos 5, 3 y 1 y la regla 1 / 0,5 / 0 son convenciones.
+ - Cubierta no significa completa. Una exigencia "cubierta en lo examinado"
+   indica que sus escenarios conforman, no que el analisis sea exhaustivo.
+
+12.2 Validez externa
+
+ - Entorno sintetico. Todas las pruebas usan fixtures y una aplicacion de
+   prueba escrita para el proyecto. No se aplico a una aplicacion real de una
+   organizacion.
+ - Analisis de codigo por patrones. Un hallazgo es un candidato con localizador
+   que requiere revision humana; la ausencia de hallazgos no prueba conformidad.
+ - Movil y escritorio. No hay conector de dispositivo; solo se examinan
+   manifiestos y evidencia aportada.
+ - Los analisis de build de M12 dependen de los binarios syft y grype que
+   proporcione el operador.
+
+12.3 Validez de constructo
+
+ - Mapeo propuesto. La relacion entre puntos de ficha, controles y reglas esta
+   marcada como propuesta por el agente (agent_proposed) y no ha sido aprobada
+   por un especialista.
+ - Reglas de extension. Tres reglas carecen de aprobacion de Legal.
+ - Resultado no juridico. La herramienta no determina cumplimiento legal; un
+   resultado "pass" significa solo "sin hallazgos en lo examinado".
+
+12.4 Validacion no realizada
+
+ - No se entrevisto ni encuesto a especialistas en proteccion de datos o en
+   seguridad.
+ - No se midio el tiempo ni el esfuerzo del operador frente a una revision
+   manual.
+ - No se midio la tasa de falsos positivos en codigo real.
+
+El indicador "complete_delivery" del manifiesto permanece en falso por estos
+motivos y no debe declararse el producto como completo.
+
+
+======================================================================
+13. BRECHAS QUE PERMANECEN ABIERTAS
+======================================================================
+
+Siete brechas (0 criticas, 4 mayores, 3 menores), todas documentadas con su
+escenario en docs/validacion/:
+
+ Severidad  Modulo  Escenario  Descripcion
+ mayor      M01     V11        DTO de codigo con un campo nuevo no personal: solo
+                               se considera si el nombre coincide con las
+                               palabras clave de datos personales.
+ mayor      M01     V14        Atributo nuevo en un evento de worker: no hay
+                               lector de eventos, colas ni formularios.
+ mayor      M04     V30        No existe sonda de autenticacion; en prueba
+                               aislada el resultado es identico al de lectura y
+                               no declara que el ensayo no se hizo.
+ mayor      M04     V31        Migracion de credenciales: no hay regla ni archivo
+                               de evidencia; el MD5 heredado se reporta como hash
+                               rapido sin distinguir que es parte de una
+                               migracion.
+ menor      M01     V07        Un inventario con otro nombre de componente genera
+                               ruido (seguro, nunca pass).
+ menor      M01     V10        El tipo de columna SQL queda desconocido; el cambio
+                               de tipo no se detecta en esquemas SQL.
+ menor      M01     V13        Un campo catalogado en otro componente oculta el
+                               del codigo.
+
+Las brechas de M01 y M04 se corrigen solo con confirmacion del usuario, porque
+implican nuevas reglas o lectores.
+
+
+======================================================================
+14. CONCLUSIONES Y TRABAJO POSTERIOR
+======================================================================
+
+14.1 Conclusiones
+
+ 1. La solucion es valida como verificador tecnico en un entorno controlado.
+    Los doce modulos superan el umbral de 75% de exigencias del SPEC (el minimo
+    es 81%), no queda ninguna brecha critica y las 934 pruebas automaticas
+    pasan.
+
+ 2. La comparacion antes y despues respalda que la mejora proviene de cambios
+    reales en la herramienta: E% promedio de 66,2% a 97,0%, brechas de 88 a 7,
+    sondas de 3 a 14, reglas de 133 a 136, escenarios de 416 a 457.
+
+ 3. La propiedad de seguridad esencial del proyecto, que la falta de evidencia
+    no se convierta en aprobacion, se cumple de forma sistematica y esta cubierta
+    por 192 escenarios de ausencia y de limite.
+
+ 4. Las sondas activas se validaron por confinamiento (17 pruebas) y por
+    funcionamiento contra una aplicacion de prueba con modos correcto y
+    defectuoso.
+
+ 5. La evidencia no basta para afirmar validez en un entorno real: no hubo
+    aplicacion a un caso real ni validacion por especialistas. Por tanto la
+    conclusion se limita a "valida en el entorno de prueba controlado".
+
+14.2 Trabajo posterior recomendado (en este orden)
+
+ 1. Aplicar la herramienta a un caso real: una aplicacion de la organizacion
+    con perfil, referencias por nivel, objetivo de ensayo y tokens declarados
+    por el operador. Registrar tasa de falsos positivos y de candidatos
+    descartados por revision humana.
+ 2. Revision de Legal del SPEC, de las tres reglas de extension y del mapeo
+    propuesto (agent_proposed).
+ 3. Entrevistas o encuesta a especialistas en proteccion de datos y seguridad
+    sobre utilidad y claridad de los resultados.
+ 4. Cerrar las siete brechas abiertas (lectores adicionales en M01; sonda de
+    autenticacion y regla de migracion en M04).
+ 5. Implementar el conector de dispositivo para aplicaciones moviles y de
+    escritorio.
+ 6. Comparar el esfuerzo de una revision manual con el de una revision asistida
+    por la herramienta.
+
+
+======================================================================
+15. EVIDENCIA Y REPRODUCCION
+======================================================================
+
+ Solo validacion por modulo .... bash scripts/dev.sh test tests/validation
+ Expedientes generados ......... bash scripts/dev.sh validation
+
+
+ Documentos de respaldo
+   docs/validacion/CONSOLIDADO.md   resumen, matriz de controles, brechas
+   docs/validacion/M01.md .. M12.md expediente por modulo (exigencias,
+                                    escenarios con entrada, casos y resultado)
+   docs/validacion/README.md        guia del marco
+   docs/ESTADO_Y_PENDIENTES.md      estado, limites y brechas
+   docs/HISTORIAL.md                registro de cambios
+   docs/PROPUESTA_SPEC_2_3.md       reglas de extension para Legal
+   docs/EVIDENCIA.md                tipos de evidencia y origen
+   docs/GUIA_CONFIGURACION.md       configuracion de perfil, sondas y referencias
+   tests/validation/                marco y escenarios
+   tests/fixtures/target_app/       aplicacion de prueba sintetica
+   tests/unit/test_probe_http.py    pruebas de confinamiento de sondas

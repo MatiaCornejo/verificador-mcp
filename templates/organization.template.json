@@ -1,0 +1,83 @@
+{
+  "M01": {
+    "inventory_required_fields": []
+  },
+  "M02": {
+    "log_object_names": []
+  },
+  "M03": {
+    "required_safeguards": []
+  },
+  "M04": {
+    "baseline": {
+      "argon2": {
+        "m_min": null,
+        "t_min": null,
+        "p_min": null
+      },
+      "bcrypt": {
+        "cost_min": null
+      }
+    }
+  },
+  "M05": {
+    "auth_markers": [],
+    "special_profiles": [],
+    "age_rule": {
+      "min_age": null,
+      "exceptions": []
+    }
+  },
+  "M06": {
+    "policy": {
+      "encrypted_required": null,
+      "retention_days_max": null,
+      "rto_s": null,
+      "max_job_age_days": null,
+      "require_suppression_before_open": null,
+      "rpo_s": null
+    }
+  },
+  "M07": {
+    "deadline_rule": {
+      "amount": null,
+      "unit": null,
+      "holidays": []
+    },
+    "temporal_cases": [],
+    "authorized_actor_roles": []
+  },
+  "M08": {
+    "geolocation": {
+      "max_precision_m": null,
+      "min_interval_s": null
+    },
+    "catalog_required_fields": []
+  },
+  "M09": {
+    "retention": {
+      "days": null
+    }
+  },
+  "M10": {
+    "allowed_regions": [],
+    "sdk_table": {}
+  },
+  "M11": {
+    "tls_baseline": {
+      "min_version": null
+    }
+  },
+  "M12": {
+    "applicability_required_fields": [],
+    "measure_control_required": null,
+    "sensitive_categories": [],
+    "max_advisory_age_days": null,
+    "blocking_severities": []
+  },
+  "PII": {
+    "patterns": {},
+    "field_keywords": [],
+    "allowlist": {}
+  }
+}

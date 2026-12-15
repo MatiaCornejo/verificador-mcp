@@ -1,0 +1,405 @@
+{
+  "origen": "Ejemplo histórico adaptado. No reutilizar como informe firmado ni como prueba Linux.",
+  "ejemplo": {
+    "tools": 27,
+    "results": [
+      "fail",
+      "pass"
+    ],
+    "plan": {
+      "schema_version": "rem/1.0",
+      "target_id": "credenciales-demo",
+      "scope_id": "demo",
+      "source_report_ids": [
+        "41135a98-0f7b-4afe-8f35-f07af9f4ac2a"
+      ],
+      "catalog_version": "0.3.0",
+      "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+      "status": "ok",
+      "blockers": [],
+      "limitations": [
+        "Prioridad orientativa. Cada tarea conserva su propio informe y revisión."
+      ],
+      "human_review_status": "pending",
+      "legal_conclusion": "not_determined",
+      "total_tasks": 2,
+      "total_cases": 5,
+      "optional_pending": 0,
+      "counts": {
+        "P1": 1,
+        "P2": 1
+      },
+      "tasks": [
+        {
+          "capability": "credentials",
+          "component": null,
+          "context_level": "L0",
+          "task_id": "task_05685cb6d12963c7c197eea22bb45b1a25a66f2da494bf2f679c1638e96dd72b",
+          "report_id": "41135a98-0f7b-4afe-8f35-f07af9f4ac2a",
+          "item_id": "ri_cbac07ddf1692de170f9103b3874c030e4b4239bbd76d708e56e4ef85695311d",
+          "rule_id": "M04.FAST_HASH",
+          "revision_group": "33cf1a6a92aa8e09a9678a4746da02c36eef3e44d4ea2dfce8dd601e82595dd3",
+          "priority": "P1",
+          "action": "fix_control",
+          "instruction": "Aplicar la KDF aprobada y verificar todos los flujos de alta y cambio.",
+          "role": "backend",
+          "effort": "M",
+          "depends_on": [],
+          "review": null,
+          "extension": false
+        },
+        {
+          "capability": "credentials",
+          "component": null,
+          "context_level": "L0",
+          "task_id": "task_bb7d3b84403ead23e4a742b3188b9d3334020812ee808e3ac2e3349e11b4605b",
+          "report_id": "41135a98-0f7b-4afe-8f35-f07af9f4ac2a",
+          "item_id": "ri_36b41a3145683f1d246080949586530cfaadbf1b69986652d0c624127984dccc",
+          "rule_id": "M04.PARAMETERS_BELOW_BASELINE",
+          "revision_group": "33cf1a6a92aa8e09a9678a4746da02c36eef3e44d4ea2dfce8dd601e82595dd3",
+          "priority": "P2",
+          "action": "unblock_check",
+          "instruction": "Completar la referencia del operador. Entradas previstas: reference.M04.baseline, credentials.json, código",
+          "role": "backend",
+          "effort": "unknown",
+          "depends_on": [],
+          "review": null,
+          "extension": false
+        }
+      ],
+      "next_cursor": null
+    },
+    "guide": {
+      "schema_version": "rem/1.0",
+      "target_id": "credenciales-demo",
+      "scope_id": "demo",
+      "source_report_ids": [
+        "41135a98-0f7b-4afe-8f35-f07af9f4ac2a"
+      ],
+      "catalog_version": "0.3.0",
+      "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+      "status": "ok",
+      "blockers": [],
+      "limitations": [
+        "Orientación preliminar. No verifica cierres ni modifica la aplicación.",
+        "Los hashes locales comprueban consistencia, no autoría."
+      ],
+      "human_review_status": "pending",
+      "legal_conclusion": "not_determined",
+      "items": [
+        {
+          "technology": {
+            "level": "L0",
+            "platform": null,
+            "language": null,
+            "component": null,
+            "file": null,
+            "line": null,
+            "symbol": null,
+            "file_digest": null,
+            "framework": null,
+            "framework_version": null,
+            "version_status": "unknown",
+            "test_runner": null,
+            "manifests": [],
+            "warnings": [
+              "NO_BOUND_SOURCE"
+            ]
+          },
+          "item_id": "ri_cbac07ddf1692de170f9103b3874c030e4b4239bbd76d708e56e4ef85695311d",
+          "rule_id": "M04.FAST_HASH",
+          "case_status": "failed",
+          "action": "fix_control",
+          "reason_code": null,
+          "instruction": "Aplicar la KDF aprobada y verificar todos los flujos de alta y cambio.",
+          "extension": false,
+          "guide": {
+            "rule_id": "M04.FAST_HASH",
+            "guide_version": "1.0.0",
+            "language": "es",
+            "owner_role": "backend",
+            "default_priority": "P1",
+            "effort": "M",
+            "action": "fix_control",
+            "summary": "Sustituir el hash rápido en la ruta confirmada de almacenamiento de contraseñas.",
+            "preconditions": [
+              "Confirmar uso para contraseñas",
+              "Obtener la política de KDF vigente"
+            ],
+            "steps": [
+              "Identificar las rutas de alta, cambio y recuperación afectadas.",
+              "Aplicar la biblioteca de credenciales aprobada y sus parámetros de referencia.",
+              "Preparar una migración controlada de registros anteriores y medir su avance."
+            ],
+            "acceptance": [
+              "Las rutas nuevas usan el formato aprobado",
+              "Se verifica la transición de registros anteriores si aplica"
+            ],
+            "required_evidence": [
+              "Referencia M04 de la revisión",
+              "Resultados sintéticos sin valores de credenciales"
+            ],
+            "test_refs": [
+              "M04.FAST_HASH.good",
+              "M04.FAST_HASH.bad",
+              "M04.FAST_HASH.missing"
+            ],
+            "dependencies": [],
+            "stack_variants": [],
+            "rollback": "Conservar compatibilidad de lectura durante la transición sin volver a escribir formatos débiles.",
+            "review_roles": [
+              "security"
+            ],
+            "limitations": [
+              "La observación estática aislada no acredita autenticación ni migración."
+            ]
+          }
+        }
+      ]
+    },
+    "changes": {
+      "schema_version": "rem/1.0",
+      "target_id": "credenciales-demo",
+      "scope_id": "demo",
+      "source_report_ids": [
+        "41135a98-0f7b-4afe-8f35-f07af9f4ac2a"
+      ],
+      "catalog_version": "0.3.0",
+      "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+      "status": "partial",
+      "blockers": [],
+      "limitations": [
+        "Propuesta para revisión humana. No se han modificado archivos.",
+        "NO_BOUND_SOURCE",
+        "No hay una variante verificable para esta ocurrencia.",
+        "La observación estática aislada no acredita autenticación ni migración."
+      ],
+      "human_review_status": "pending",
+      "legal_conclusion": "not_determined",
+      "technology": {
+        "level": "L0",
+        "platform": null,
+        "language": null,
+        "component": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "file_digest": null,
+        "framework": null,
+        "framework_version": null,
+        "version_status": "unknown",
+        "test_runner": null,
+        "manifests": [],
+        "warnings": [
+          "NO_BOUND_SOURCE"
+        ]
+      },
+      "capability": "credentials",
+      "item_id": "ri_cbac07ddf1692de170f9103b3874c030e4b4239bbd76d708e56e4ef85695311d",
+      "rule_id": "M04.FAST_HASH",
+      "level": "general",
+      "stack_id": null,
+      "steps": [
+        "Identificar las rutas de alta, cambio y recuperación afectadas.",
+        "Aplicar la biblioteca de credenciales aprobada y sus parámetros de referencia.",
+        "Preparar una migración controlada de registros anteriores y medir su avance."
+      ],
+      "acceptance": [
+        "Las rutas nuevas usan el formato aprobado",
+        "Se verifica la transición de registros anteriores si aplica"
+      ],
+      "rollback": "Conservar compatibilidad de lectura durante la transición sin volver a escribir formatos débiles."
+    },
+    "tests": {
+      "schema_version": "rem/1.0",
+      "target_id": "credenciales-demo",
+      "scope_id": "demo",
+      "source_report_ids": [
+        "41135a98-0f7b-4afe-8f35-f07af9f4ac2a"
+      ],
+      "catalog_version": "0.3.0",
+      "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+      "status": "partial",
+      "blockers": [],
+      "limitations": [
+        "Diseños sin ejecutar. Conectar fixtures y oráculos independientes del detector.",
+        "No atribuir un resultado a la revisión mientras existan bloqueos."
+      ],
+      "human_review_status": "pending",
+      "legal_conclusion": "not_determined",
+      "technology": {
+        "level": "L0",
+        "platform": null,
+        "language": null,
+        "component": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "file_digest": null,
+        "framework": null,
+        "framework_version": null,
+        "version_status": "unknown",
+        "test_runner": null,
+        "manifests": [],
+        "warnings": [
+          "NO_BOUND_SOURCE"
+        ]
+      },
+      "runner": null,
+      "outline": null,
+      "item_id": "ri_cbac07ddf1692de170f9103b3874c030e4b4239bbd76d708e56e4ef85695311d",
+      "rule_id": "M04.FAST_HASH",
+      "scenarios": [
+        {
+          "test_ref": "M04.FAST_HASH.good",
+          "setup": "Aportar credencial sintética con KDF reconocida, escenario estable y parámetros de referencia completos.",
+          "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+          "oracle": "Acreditar con evidencia positiva: No se usa hash rápido genérico para contraseñas.",
+          "evidence": [
+            "Referencia M04 de la revisión",
+            "Resultados sintéticos sin valores de credenciales"
+          ],
+          "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+        },
+        {
+          "test_ref": "M04.FAST_HASH.bad",
+          "setup": "Cambiar únicamente el formato sintético por el fixture de hash rápido.",
+          "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+          "oracle": "No aprobar el criterio. Exigir fallo confirmado o revisión si la señal es ambigua.",
+          "evidence": [
+            "Referencia M04 de la revisión",
+            "Resultados sintéticos sin valores de credenciales"
+          ],
+          "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+        },
+        {
+          "test_ref": "M04.FAST_HASH.missing",
+          "setup": "Retirar la evidencia indispensable sin cambiar la política.",
+          "action": "Evaluar M04.FAST_HASH en un entorno de prueba aislado.",
+          "oracle": "No afirmar el cumplimiento del criterio sin evidencia suficiente.",
+          "evidence": [
+            "Referencia M04 de la revisión",
+            "Resultados sintéticos sin valores de credenciales"
+          ],
+          "cleanup": "Retirar datos sintéticos y conservar resultados saneados."
+        }
+      ],
+      "pytest_outline": null
+    },
+    "comparison": {
+      "schema_version": "rem/1.0",
+      "target_id": "credenciales-demo",
+      "scope_id": "demo",
+      "source_report_ids": [
+        "41135a98-0f7b-4afe-8f35-f07af9f4ac2a",
+        "fbe5ef13-c0a3-42b8-ba80-c6289fcaaaf2"
+      ],
+      "catalog_version": "0.3.0",
+      "catalog_digest": "sha256:6528a9ac6926ff99c563357d88d89424e0e04d9e90d854b03e16542b3923eb8d",
+      "status": "partial",
+      "blockers": [],
+      "limitations": [
+        "Se comparan escenarios M04.FAST_HASH identificados y hallazgos estáticos con símbolo Python inequívoco. La desaparición de código no acredita cierre.",
+        "La mejora observada se limita al formato aportado. No acredita autenticación, migración ni cierre.",
+        "El orden A/B lo declara el operador. Otros casos permanecen visibles sin emparejamiento."
+      ],
+      "human_review_status": "pending",
+      "legal_conclusion": "not_determined",
+      "automatic_closure": false,
+      "counts": {
+        "improvement_observed": 1,
+        "indeterminate": 10
+      },
+      "differences": [
+        {
+          "rule_id": "M04.FAST_HASH",
+          "before_item_id": "ri_cbac07ddf1692de170f9103b3874c030e4b4239bbd76d708e56e4ef85695311d",
+          "after_item_id": "ri_cf8e9982af79c7d4f7a5d247da6e0245956a3c1303b0c3cd925e07909656cbb6",
+          "state": "improvement_observed",
+          "reason": "POSITIVE_OBSERVATION_ONLY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.PARAMETERS_BELOW_BASELINE",
+          "before_item_id": null,
+          "after_item_id": "ri_2bf0fff5985037aed5beed83d8692cbf53ac7a151d49cd8e801651c9d07f7ef8",
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.PARAMETERS_BELOW_BASELINE",
+          "before_item_id": null,
+          "after_item_id": "ri_202f72bd2eebebdc365eacc615032b299a05b6c11e856012b41c033b19e3af47",
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.PARAMETERS_BELOW_BASELINE",
+          "before_item_id": "ri_36b41a3145683f1d246080949586530cfaadbf1b69986652d0c624127984dccc",
+          "after_item_id": null,
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.PARAMETERS_BELOW_BASELINE",
+          "before_item_id": null,
+          "after_item_id": "ri_79097690629e98275aaeb961c4f94d1ffae084943ec27b0ae4338e16cc01f3a3",
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.PLAINTEXT_PASSWORD",
+          "before_item_id": null,
+          "after_item_id": "ri_62f492e2ebadaf52eb95eeeba118a2b33d1b85f21ee1d35b790dca1a1a6212bf",
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.PLAINTEXT_PASSWORD",
+          "before_item_id": "ri_c95157f4712e9f08547fd8e2504aa110d37e93a7d2590b6c86d68baec963dbde",
+          "after_item_id": null,
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.REVERSIBLE_PASSWORD",
+          "before_item_id": null,
+          "after_item_id": "ri_26259f5fc0c439ecab796507be491b740d4f2e7f6ea7c6c42c127f3021bdfb22",
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.REVERSIBLE_PASSWORD",
+          "before_item_id": "ri_b84fc6a403d9a8a59b61e8d0607903f4abb7509d71747fc345718981d46136dd",
+          "after_item_id": null,
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.UNKNOWN_CREDENTIAL_FORMAT",
+          "before_item_id": null,
+          "after_item_id": "ri_866c28e06798abc007cdacbc4d7ff4a5728638867b27f86c97852bd4f22801e1",
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        },
+        {
+          "rule_id": "M04.UNKNOWN_CREDENTIAL_FORMAT",
+          "before_item_id": "ri_a7124dd01dde9bf411cae7040887708e533ef8ee9be9b24edb6f00b8c09d7213",
+          "after_item_id": null,
+          "state": "indeterminate",
+          "reason": "NO_STABLE_KEY",
+          "selected": true
+        }
+      ]
+    }
+  }
+}

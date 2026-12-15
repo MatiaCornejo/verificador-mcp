@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "report_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Report Ids",
+      "type": "array"
+    },
+    "include_optional": {
+      "default": false,
+      "title": "Include Optional",
+      "type": "boolean"
+    },
+    "page_size": {
+      "default": 50,
+      "title": "Page Size",
+      "type": "integer"
+    },
+    "cursor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cursor"
+    }
+  },
+  "required": [
+    "target_id",
+    "scope_id",
+    "report_ids"
+  ],
+  "title": "generate_remediation_planArguments"
+}

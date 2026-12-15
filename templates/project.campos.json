@@ -1,0 +1,615 @@
+[
+  {
+    "check": "M01",
+    "path": "inventory",
+    "kind": "list",
+    "required": true,
+    "description": "Campos de datos personales de la app: component, operation, direction, field_path, type, classification, purpose, owner.",
+    "rules": [
+      "M01.UNCLASSIFIED_FIELD",
+      "M01.MISSING_PURPOSE",
+      "M01.MISSING_OWNER",
+      "M01.FIELD_REMOVED",
+      "M01.FIELD_TYPE_CHANGED"
+    ]
+  },
+  {
+    "check": "M01",
+    "path": "destinations",
+    "kind": "list",
+    "required": true,
+    "description": "Destinos de datos conocidos: destination_key, purpose, owner.",
+    "rules": [
+      "M01.UNREGISTERED_DESTINATION"
+    ]
+  },
+  {
+    "check": "M01",
+    "path": "ignore_hosts",
+    "kind": "list",
+    "required": false,
+    "description": "Hosts que no son destinos de datos (p. ej. localhost).",
+    "rules": [
+      "M01.UNREGISTERED_DESTINATION"
+    ]
+  },
+  {
+    "check": "M01",
+    "path": "allowed_permissions",
+    "kind": "list",
+    "required": false,
+    "description": "Permisos nativos aprobados (móvil/escritorio).",
+    "rules": [
+      "M01.UNREGISTERED_PERMISSION"
+    ]
+  },
+  {
+    "check": "M01",
+    "path": "data_sources",
+    "kind": "list",
+    "required": false,
+    "description": "Exportaciones/datasets a explorar en busca de PII (CSV, JSON, JSONL, SQL), en el conjunto de evidencia: source_id, path.",
+    "rules": [
+      "M01.PII_UNCATALOGED"
+    ]
+  },
+  {
+    "check": "M02",
+    "path": "canaries",
+    "kind": "list",
+    "required": true,
+    "description": "Valores canario sintéticos (patrón SYNTH_...) sembrados en la prueba.",
+    "rules": [
+      "M02.CANARY_LEAK",
+      "M02.AMBIGUOUS_PATTERN"
+    ]
+  },
+  {
+    "check": "M02",
+    "path": "sinks",
+    "kind": "list",
+    "required": true,
+    "description": "Destinos de logs/telemetría a revisar: sink_id, path, allowed y window opcional {from, to} ISO-8601 (ventana de ingestión).",
+    "rules": [
+      "M02.CANARY_LEAK",
+      "M02.SINK_UNAVAILABLE",
+      "M02.AUDIT_TAMPERING"
+    ]
+  },
+  {
+    "check": "M03",
+    "path": "datasets",
+    "kind": "list",
+    "required": true,
+    "description": "Datasets de prueba: dataset_id, path.",
+    "rules": [
+      "M03.MANIFEST_HASH_MISMATCH",
+      "M03.PROVENANCE_UNKNOWN",
+      "M03.IDENTIFIERS_IN_SYNTHETIC"
+    ]
+  },
+  {
+    "check": "M04",
+    "path": "delegated_idp",
+    "kind": "string",
+    "required": false,
+    "description": "IdP al que se delega la autenticación, si aplica.",
+    "rules": [
+      "M04.PLAINTEXT_PASSWORD"
+    ]
+  },
+  {
+    "check": "M04",
+    "path": "synthetic_passwords",
+    "kind": "object",
+    "required": false,
+    "description": "Contraseñas sintéticas de prueba y su identificador.",
+    "rules": [
+      "M04.PLAINTEXT_PASSWORD",
+      "M04.REVERSIBLE_PASSWORD",
+      "M04.SALT_REUSE"
+    ]
+  },
+  {
+    "check": "M04",
+    "path": "exports",
+    "kind": "list",
+    "required": false,
+    "description": "Exportaciones de cuentas (CSV, JSON, JSONL, SQL) en la evidencia: export_id, path y fields opcional (rutas de campos de credencial; por defecto se infieren por nombre).",
+    "rules": [
+      "M04.PLAINTEXT_PASSWORD",
+      "M04.FAST_HASH",
+      "M04.PARAMETERS_BELOW_BASELINE",
+      "M04.UNKNOWN_CREDENTIAL_FORMAT"
+    ]
+  },
+  {
+    "check": "M02",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda (`seed-canary-routes`, `audit-probe`): case_id, probe, kind, steps, observe, vars. El verificador los ejecuta contra `probe_target` (ver GUIA §9).",
+    "rules": [
+      "M02.CANARY_LEAK",
+      "M02.AUDIT_TAMPERING"
+    ]
+  },
+  {
+    "check": "M02",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": [
+      "M02.CANARY_LEAK"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda HTTP: case_id, probe, kind, steps, observe, vars opcional. El verificador los ejecuta contra `probe_target` en modo isolated_test (ver GUIA §9).",
+    "rules": []
+  },
+  {
+    "check": "M05",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": []
+  },
+  {
+    "check": "M05",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos {db_writes, queue_messages, external_calls, exports}: {path, as?}. Sin él los efectos no se observan.",
+    "rules": []
+  },
+  {
+    "check": "M06",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda HTTP: case_id, probe, kind, steps, observe, vars opcional. El verificador los ejecuta contra `probe_target` en modo isolated_test (ver GUIA §9).",
+    "rules": []
+  },
+  {
+    "check": "M06",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": []
+  },
+  {
+    "check": "M06",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos {db_writes, queue_messages, external_calls, exports}: {path, as?}. Sin él los efectos no se observan.",
+    "rules": []
+  },
+  {
+    "check": "M07",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda HTTP: case_id, probe, kind, steps, observe, vars opcional. El verificador los ejecuta contra `probe_target` en modo isolated_test (ver GUIA §9).",
+    "rules": []
+  },
+  {
+    "check": "M07",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": []
+  },
+  {
+    "check": "M07",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos {db_writes, queue_messages, external_calls, exports}: {path, as?}. Sin él los efectos no se observan.",
+    "rules": []
+  },
+  {
+    "check": "M08",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda HTTP: case_id, probe, kind, steps, observe, vars opcional. El verificador los ejecuta contra `probe_target` en modo isolated_test (ver GUIA §9).",
+    "rules": []
+  },
+  {
+    "check": "M08",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": []
+  },
+  {
+    "check": "M08",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos {db_writes, queue_messages, external_calls, exports}: {path, as?}. Sin él los efectos no se observan.",
+    "rules": []
+  },
+  {
+    "check": "M09",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda HTTP: case_id, probe, kind, steps, observe, vars opcional. El verificador los ejecuta contra `probe_target` en modo isolated_test (ver GUIA §9).",
+    "rules": []
+  },
+  {
+    "check": "M09",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": []
+  },
+  {
+    "check": "M09",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos {db_writes, queue_messages, external_calls, exports}: {path, as?}. Sin él los efectos no se observan.",
+    "rules": []
+  },
+  {
+    "check": "M10",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda HTTP: case_id, probe, kind, steps, observe, vars opcional. El verificador los ejecuta contra `probe_target` en modo isolated_test (ver GUIA §9).",
+    "rules": []
+  },
+  {
+    "check": "M10",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": []
+  },
+  {
+    "check": "M10",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos {db_writes, queue_messages, external_calls, exports}: {path, as?}. Sin él los efectos no se observan.",
+    "rules": []
+  },
+  {
+    "check": "M11",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda HTTP: case_id, probe, kind, steps, observe, vars opcional. El verificador los ejecuta contra `probe_target` en modo isolated_test (ver GUIA §9).",
+    "rules": []
+  },
+  {
+    "check": "M11",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": []
+  },
+  {
+    "check": "M11",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos {db_writes, queue_messages, external_calls, exports}: {path, as?}. Sin él los efectos no se observan.",
+    "rules": []
+  },
+  {
+    "check": "M12",
+    "path": "probe_cases",
+    "kind": "list",
+    "required": false,
+    "description": "Casos de sonda HTTP: case_id, probe, kind, steps, observe, vars opcional. El verificador los ejecuta contra `probe_target` en modo isolated_test (ver GUIA §9).",
+    "rules": []
+  },
+  {
+    "check": "M12",
+    "path": "probe_target",
+    "kind": "string",
+    "required": false,
+    "description": "Id del objetivo de ensayo (`test_targets` del perfil) al que apuntan los casos de sonda.",
+    "rules": []
+  },
+  {
+    "check": "M12",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos {db_writes, queue_messages, external_calls, exports}: {path, as?}. Sin él los efectos no se observan.",
+    "rules": []
+  },
+  {
+    "check": "M02",
+    "path": "probe_observer",
+    "kind": "object",
+    "required": false,
+    "description": "GET que devuelve los contadores de efectos; opcional para los casos de siembra.",
+    "rules": []
+  },
+  {
+    "check": "M06",
+    "path": "restore_runner",
+    "kind": "object",
+    "required": false,
+    "description": "Procedimiento de restauración de prueba fijado por el operador: {executable (nombre en runners_dir), args [textos], timeout_s?}. Sonda restore-test.",
+    "rules": [
+      "M06.DELETED_DATA_RESTORED",
+      "M06.RECOVERY_OBJECTIVE_MISSED"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "deny_codes",
+    "kind": "object",
+    "required": false,
+    "description": "Código HTTP esperado por acción y clase de denegación.",
+    "rules": []
+  },
+  {
+    "check": "M05",
+    "path": "field_allowlist",
+    "kind": "object",
+    "required": true,
+    "description": "Campos permitidos por recurso/rol: {recurso: [campos]}.",
+    "rules": [
+      "M05.FIELD_OVEREXPOSURE"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "public_routes",
+    "kind": "list",
+    "required": false,
+    "description": "Expresiones regulares de rutas públicas por diseño (p. ej. salud, documentación) que no se reportan sin autenticación.",
+    "rules": [
+      "M05.NO_SECURITY_DECLARED"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "schema_sources",
+    "kind": "list",
+    "required": false,
+    "description": "Archivos SQL (esquema/migraciones) en la evidencia, en orden de aplicación: source_id, path y dialect opcional (postgresql|mysql|sqlite|sqlserver). Sin él se usan los .sql de M01.data_sources.",
+    "rules": [
+      "M05.NO_ROW_LEVEL_SECURITY",
+      "M05.PERMISSIVE_POLICY",
+      "M05.UNAUTHENTICATED_GRANT_ON_PERSONAL_TABLE",
+      "M05.PUBLIC_OBJECT_STORAGE"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "unauthenticated_roles",
+    "kind": "list",
+    "required": false,
+    "description": "Roles de base de datos sin autenticación, además de PUBLIC (los fija su plataforma de datos para accesos anónimos).",
+    "rules": [
+      "M05.UNAUTHENTICATED_GRANT_ON_PERSONAL_TABLE"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "privileged_roles",
+    "kind": "list",
+    "required": false,
+    "description": "Roles privilegiados que deben exigir MFA (los fija el operador). Cada uno necesita un caso `mfa_config` en authz-cases.json: role, mfa_required.",
+    "rules": [
+      "M05.PRIVILEGED_MFA_NOT_EVIDENCED"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "matrix",
+    "kind": "list",
+    "required": false,
+    "description": "Combinaciones a cubrir: matrix_id y dimensiones actor/action/resource/field/tenant/purpose.",
+    "rules": [
+      "M05.MATRIX_NOT_COVERED"
+    ]
+  },
+  {
+    "check": "M05",
+    "path": "privacy_defaults",
+    "kind": "object",
+    "required": false,
+    "description": "Valores por defecto de privacidad esperados.",
+    "rules": [
+      "M05.DEFAULTS_PERMISSIVE"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "policy.allowed_principals",
+    "kind": "list",
+    "required": true,
+    "description": "Principales autorizados a acceder a backups.",
+    "rules": [
+      "M06.EXCESSIVE_BACKUP_ACCESS"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "policy.kms_key_required",
+    "kind": "string",
+    "required": false,
+    "description": "Clave KMS/identificador de clave que deben usar las copias; el caso `backup_policy` la informa en `kms_key`.",
+    "rules": [
+      "M06.BACKUP_POLICY_MISMATCH"
+    ]
+  },
+  {
+    "check": "M06",
+    "path": "device_backup_allowed",
+    "kind": "bool",
+    "required": false,
+    "description": "Si el respaldo en el dispositivo está permitido.",
+    "rules": [
+      "M06.DEVICE_BACKUP_ENABLED"
+    ]
+  },
+  {
+    "check": "M07",
+    "path": "sources",
+    "kind": "list",
+    "required": true,
+    "description": "Fuentes de datos dentro del alcance de los derechos.",
+    "rules": [
+      "M07.INCOMPLETE_RIGHT_EXECUTION"
+    ]
+  },
+  {
+    "check": "M07",
+    "path": "right_routes",
+    "kind": "list",
+    "required": false,
+    "description": "Derechos que la aplicación debe atender por una ruta: {right, method opcional, path_regex}. Qué derechos y qué rutas los fija el operador.",
+    "rules": [
+      "M07.RIGHT_CAPABILITY_NOT_FOUND"
+    ]
+  },
+  {
+    "check": "M07",
+    "path": "export_fields",
+    "kind": "list",
+    "required": false,
+    "description": "Campos que debe contener una exportación/portabilidad.",
+    "rules": [
+      "M07.PORTABILITY_INCOMPLETE"
+    ]
+  },
+  {
+    "check": "M08",
+    "path": "treatments",
+    "kind": "list",
+    "required": true,
+    "description": "Tratamientos y su finalidad.",
+    "rules": [
+      "M08.PURPOSE_REFERENCE_MISSING",
+      "M08.REQUIRED_DECISION_MISSING",
+      "M08.DECISION_SCOPE_MISMATCH"
+    ]
+  },
+  {
+    "check": "M08",
+    "path": "consent_history_editors",
+    "kind": "list",
+    "required": false,
+    "description": "Roles autorizados a editar el historial de consentimiento.",
+    "rules": [
+      "M08.CONSENT_EVENT_FIELDS"
+    ]
+  },
+  {
+    "check": "M09",
+    "path": "copy_map",
+    "kind": "list",
+    "required": true,
+    "description": "Copias del dato (BD, caché, índice, backup): copy_id y ubicación.",
+    "rules": [
+      "M09.UNACCOUNTED_COPY",
+      "M09.ACCESSIBLE_RESIDUAL"
+    ]
+  },
+  {
+    "check": "M09",
+    "path": "schema_sources",
+    "kind": "list",
+    "required": false,
+    "description": "Archivos SQL (esquema/migraciones) en la evidencia, en orden de aplicación: source_id, path y dialect opcional. Sin él se usan los .sql de M01.data_sources.",
+    "rules": [
+      "M09.ERASURE_ORPHAN_RISK"
+    ]
+  },
+  {
+    "check": "M09",
+    "path": "subject_tables",
+    "kind": "list",
+    "required": false,
+    "description": "Tablas que representan al titular (p. ej. la de usuarios): al borrarlas se calcula qué datos personales sobreviven por claves foráneas.",
+    "rules": [
+      "M09.ERASURE_ORPHAN_RISK"
+    ]
+  },
+  {
+    "check": "M10",
+    "path": "approved",
+    "kind": "list",
+    "required": true,
+    "description": "Destinos de procesamiento aprobados.",
+    "rules": [
+      "M10.UNREGISTERED_DESTINATION",
+      "M10.DESTINATION_SCOPE_MISMATCH",
+      "M10.UNAPPROVED_DESTINATION_NOT_BLOCKED"
+    ]
+  },
+  {
+    "check": "M10",
+    "path": "ignore_hosts",
+    "kind": "list",
+    "required": false,
+    "description": "Hosts excluidos del análisis de destinos.",
+    "rules": [
+      "M10.UNREGISTERED_DESTINATION"
+    ]
+  },
+  {
+    "check": "M11",
+    "path": "endpoints",
+    "kind": "list",
+    "required": false,
+    "description": "Endpoints a los que se aplica la sonda tls-handshake.",
+    "rules": [
+      "M11.TLS_BASELINE_FAILED",
+      "M11.CERTIFICATE_INVALID"
+    ]
+  },
+  {
+    "check": "M11",
+    "path": "ca_bundle",
+    "kind": "string",
+    "required": false,
+    "description": "Ruta relativa a reference_root de la CA propia, si aplica.",
+    "rules": [
+      "M11.CERTIFICATE_INVALID"
+    ]
+  },
+  {
+    "check": "M12",
+    "path": "assumptions",
+    "kind": "list",
+    "required": true,
+    "description": "Supuestos/evaluaciones exigidas para el proyecto.",
+    "rules": [
+      "M12.REQUIRED_ASSESSMENT_MISSING"
+    ]
+  },
+  {
+    "check": "M12",
+    "path": "expected_artifact_digest",
+    "kind": "string",
+    "required": false,
+    "description": "Digest del artefacto de build examinado (sha256). Para el snapshot completo, el `repository_digest` de context.json de cualquier reporte.",
+    "rules": [
+      "M12.BUILD_ARTIFACT_MISMATCH"
+    ]
+  }
+]

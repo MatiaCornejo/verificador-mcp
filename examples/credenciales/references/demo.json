@@ -1,0 +1,13 @@
+{
+  "artifact_revision": "demo-1",
+  "artifact_digest": "8af301030c56b2698946809d3cef212e7608a14b7eef0b9df8c6967a1cb79b65",
+  "M04": {
+    "baseline": {
+      "argon2": {
+        "m_min": 19456,
+        "t_min": 2,
+        "p_min": 1
+      }
+    }
+  }
+}

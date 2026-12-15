@@ -1,0 +1,51 @@
+{
+ "platforms": [
+  "web",
+  "api"
+ ],
+ "reference": {
+  "PII": {
+   "field_keywords": [
+    {
+     "keyword": "email",
+     "pii_type": "EMAIL",
+     "confidence": "media"
+    }
+   ],
+   "patterns": {},
+   "allowlist": {}
+  },
+  "M01": {
+   "inventory": [],
+   "destinations": [],
+   "data_sources": [
+    {
+     "source_id": "schema",
+     "path": "schema.sql",
+     "dialect": "sqlserver"
+    }
+   ]
+  },
+  "M09": {
+   "copy_map": [
+    {
+     "copy_id": "sqlserver:patients"
+    }
+   ],
+   "subject_tables": [
+    "dbo.users"
+   ]
+  }
+ },
+ "defects": [
+  "M09.ERASURE_ORPHAN_RISK",
+  "M11.EMBEDDED_SECRET"
+ ],
+ "unanalyzed": [
+  ".cs"
+ ],
+ "variants": [
+  "correct",
+  "defective"
+ ]
+}

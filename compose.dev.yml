@@ -1,0 +1,49 @@
+services:
+  mantenimiento:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: development
+      args:
+        UID: ${HOST_UID:-10001}
+        GID: ${HOST_GID:-10001}
+    image: verificador-mcp-dev:1.0
+    init: true
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:mode=1777,exec"]
+    volumes:
+      - ./src:/input/src:ro
+      - ./catalogs:/input/catalogs:ro
+      - ./tests:/input/tests:ro
+      - ./templates:/input/templates:ro
+      - ./examples:/input/examples:ro
+      - ./schemas:/input/schemas:ro
+      - ./scripts:/input/scripts:ro
+      - ./docs:/input/docs:ro
+      - ./compliance-security:/input/compliance-security:ro
+      - ./packaging:/input/packaging:ro
+      - ./docker/Dockerfile:/input/docker/Dockerfile:ro
+      - ./docker/entrypoint.sh:/input/docker/entrypoint.sh:ro
+      - ./docker/clientes:/input/docker/clientes:ro
+      - ./docker/demo.env:/input/docker/demo.env:ro
+      - ./requirements.lock:/input/requirements.lock:ro
+      - ./requirements-dev.lock:/input/requirements-dev.lock:ro
+      - ./pyproject.toml:/input/pyproject.toml:ro
+      - ./README.md:/input/README.md:ro
+      - ./SPEC_AUTOMATIZACIONES.md:/input/SPEC_AUTOMATIZACIONES.md:ro
+      - ./Manual_explicativo_verificaciones_MCP.md:/input/Manual_explicativo_verificaciones_MCP.md:ro
+      - ./.dockerignore:/input/.dockerignore:ro
+      - ./docker-compose.yml:/input/docker-compose.yml:ro
+      - ./docker-compose.offline.yml:/input/docker-compose.offline.yml:ro
+      - ./compose.dev.yml:/input/compose.dev.yml:ro
+      - ./compose.lab.yml:/input/compose.lab.yml:ro
+      - ./AGENTS.md:/input/AGENTS.md:ro
+      - ./GEMINI.md:/input/GEMINI.md:ro
+      - ./CHATGPT.md:/input/CHATGPT.md:ro
+      - ./CLAUDE.md:/input/CLAUDE.md:ro
+      - ./LICENSE:/input/LICENSE:ro
+      - ./NOTICE:/input/NOTICE:ro
+      - ${ARTIFACT_DIR:-./artifacts}:/out:rw

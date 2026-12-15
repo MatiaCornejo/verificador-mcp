@@ -1,0 +1,15 @@
+target_id = "credenciales-demo"
+repository_root = "./application"
+reference_root = "./references"
+evidence_input_root = "./evidence"
+reports_root = "./reports"
+environment = "isolated_test"
+active_tests_enabled = false
+allowed_checks = ["M04"]
+remediation_enabled = true
+require_bound_evidence = true
+
+[surface_assertions.API02.isolation]
+"M05.CROSS_SUBJECT_ACCESS" = ["a"]
+[surface_assertions.WEB02.isolation]
+"M05.CROSS_SUBJECT_ACCESS" = ["a-web"]

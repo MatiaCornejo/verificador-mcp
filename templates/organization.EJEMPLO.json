@@ -1,0 +1,71 @@
+{
+  "M03": {
+    "required_safeguards": [
+      "encrypted"
+    ]
+  },
+  "M04": {
+    "baseline": {
+      "argon2": {
+        "m_min": 19456,
+        "t_min": 2,
+        "p_min": 1
+      },
+      "bcrypt": {
+        "cost_min": 10
+      }
+    }
+  },
+  "M05": {
+    "special_profiles": [
+      "minor"
+    ],
+    "age_rule": {
+      "min_age": 14,
+      "exceptions": []
+    }
+  },
+  "M06": {
+    "policy": {
+      "encrypted_required": true,
+      "retention_days_max": 30,
+      "rto_s": 3600
+    }
+  },
+  "M07": {
+    "deadline_rule": {
+      "amount": 30,
+      "unit": "calendar_days",
+      "holidays": []
+    },
+    "temporal_cases": [
+      {
+        "case_id": "t1",
+        "expected_due": "2026-11-10"
+      }
+    ]
+  },
+  "M08": {
+    "geolocation": {
+      "max_precision_m": 100,
+      "min_interval_s": 60
+    }
+  },
+  "M09": {
+    "retention": {
+      "days": 30
+    }
+  },
+  "M11": {
+    "tls_baseline": {
+      "min_version": "TLSv1.2"
+    }
+  },
+  "M12": {
+    "max_advisory_age_days": 7,
+    "blocking_severities": [
+      "critical",
+      "high"
+    ]
+  }
+}

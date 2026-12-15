@@ -1,0 +1,60 @@
+{
+ "platforms": [
+  "web",
+  "api"
+ ],
+ "reference": {
+  "PII": {
+   "field_keywords": [
+    {
+     "keyword": "email",
+     "pii_type": "EMAIL",
+     "confidence": "media"
+    }
+   ],
+   "patterns": {},
+   "allowlist": {}
+  },
+  "M01": {
+   "inventory": [],
+   "destinations": [],
+   "data_sources": [
+    {
+     "source_id": "001",
+     "path": "migrations/001_schema.sql"
+    }
+   ]
+  },
+  "M05": {
+   "unauthenticated_roles": [
+    "anon"
+   ],
+   "public_routes": [
+    "/health$"
+   ]
+  },
+  "M09": {
+   "copy_map": [
+    {
+     "copy_id": "postgres:patients"
+    }
+   ],
+   "subject_tables": [
+    "auth.users"
+   ]
+  }
+ },
+ "defects": [
+  "M05.NO_ROW_LEVEL_SECURITY",
+  "M05.UNAUTHENTICATED_GRANT_ON_PERSONAL_TABLE",
+  "M05.NO_SECURITY_DECLARED",
+  "M02.PERSONAL_DATA_IN_LOG_CALL",
+  "M09.ERASURE_ORPHAN_RISK",
+  "M11.EMBEDDED_SECRET"
+ ],
+ "unanalyzed": [],
+ "variants": [
+  "correct",
+  "defective"
+ ]
+}

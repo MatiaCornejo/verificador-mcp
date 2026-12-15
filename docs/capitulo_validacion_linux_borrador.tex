@@ -1,0 +1,374 @@
+% ============================================================================
+% BORRADOR para revisión humana. No sustituye a docs/capitulo_validacion.tex.
+% Preparado el 15-12-2026 a partir de la campaña Linux. Requiere decisión de
+% la autora en los puntos marcados con \textbf{[REVISAR]}.
+% Usa solo los entornos y paquetes del capítulo original (booktabs, enumitem,
+% amsmath): \toprule/\midrule/\bottomrule, description[style=nextline],
+% itemize[leftmargin=*].
+% Convención de fuentes: cada cifra lleva un comentario "% fuente: ...".
+%   CONSOLIDADO  = docs/validacion/CONSOLIDADO.md (566 escenarios, regenerado 15-12-2026)
+%   M0x.md       = docs/validacion/M0x.md (expedientes por módulo)
+%   CAMPANA      = docs/validacion/CAMPANA_LINUX.md
+%   LINEA_BASE   = docs/validacion/LINEA_BASE.md
+%   DECISIONES   = docs/decisiones/README.md
+%   BRECHAS      = docs/validacion/BRECHAS_SPEC.md
+%   MAPEOS       = docs/validacion/REVISION_MAPEOS.md
+%   DATOS-15-12  = datos finales de la campaña comunicados por el responsable
+%                  de la ejecución (Docker linux/amd64, 27.2.0 / Compose 2.26.1)
+%   CAP-ANT      = docs/capitulo_validacion.tex (versión anterior, Windows)
+% ============================================================================
+
+\chapter{Validación de la solución}
+\label{chap:5}
+\label{chap:validacion}
+
+\section{Objetivo, alcance y pregunta de validación}
+
+Este capítulo valida el componente de verificación técnica de la propuesta: un servidor basado en Model Context Protocol (MCP) que examina una aplicación externa y emite, por módulo, un resultado técnico sobre controles de protección de datos personales relacionados con la Ley 21.719. Se validan doce módulos (M01 a M12) y su relación con los controles C01 a C27 y las fichas F01 a F10. La validación no evalúa la aplicación organizacional de ISO/IEC 27034, de un sistema de gestión según ISO/IEC 27001 ni la totalidad de ISO/IEC 27002 u OWASP; esas referencias sustentan la propuesta, y las pruebas contrastan el software con los requisitos técnicos definidos para él (SPEC v2.2).
+
+La pregunta de validación es: \emph{ante un requisito de la especificación, ¿el módulo (i) detecta la entrada con un defecto, (ii) acepta la entrada correcta y (iii) declara la falta de evidencia o de capacidad cuando no puede comprobar?} La tercera condición es central, porque una aprobación emitida sin observaciones suficientes puede interpretarse como control verificado cuando no fue examinado. Por ello se adoptan como invariantes que la falta de evidencia, capacidad, referencia o acceso nunca produce \texttt{pass}, que cero casos evaluados nunca aprueba, que el campo \texttt{legal\_conclusion} permanece en \texttt{not\_determined} y que el resultado técnico se mantiene separado de la revisión humana.
+
+\textbf{Entorno.} Las pruebas usan archivos, registros y aplicaciones sintéticas: una aplicación HTTP local con modos correcto y defectuoso, y un servidor TLS local. No se aplicó el verificador a una aplicación real ni se consultó a especialistas; las conclusiones se limitan a un entorno controlado.
+
+\subsection{Dos mediciones: histórica en Windows y campaña Linux}
+\label{sec:val-mediciones}
+
+Este capítulo distingue dos mediciones que no se suman ni se promedian:
+
+\begin{description}[style=nextline]
+\item[Medición histórica (Windows).] Ejecución anterior del árbol de mantenimiento en Windows: 1.246 casos automáticos, 1.245 aprobados y uno omitido por falta de privilegios para crear un enlace simbólico; 457 escenarios de validación y 59 de 136 reglas con par favorable/adverso. Se cita solo como contraste y no se volvió a ejecutar.
+% fuente: LINEA_BASE (1.246 casos, 1.245 aprobados, 1 omitido; 59/136 pares; 27/112 puntos)
+% fuente: CAP-ANT l. 59 (457 escenarios)
+\item[Campaña Linux (medición vigente).] Ejecución completa en Docker, plataforma linux/amd64 (Docker 27.2.0, Compose 2.26.1), el 15 de diciembre de 2026. Todas las cifras de resultados de este capítulo, salvo indicación expresa, provienen de esta campaña.
+% fuente: CAMPANA, tabla «Entorno»; DATOS-15-12
+\end{description}
+
+\textbf{[REVISAR]} La versión anterior del capítulo informaba 934 pruebas automáticas y siete brechas abiertas (cinco aprobaciones indebidas), mientras que la línea base de mantenimiento en Windows registra 1.246 casos. Los documentos leídos no explican esa diferencia ni en qué ejecución se cerraron las brechas M01-V07, V10, V11, V13, V14 y M04-V31. La autora debe decidir si las cifras de la versión anterior (934 pruebas, 7 brechas) se conservan como una tercera medición, más antigua, o se sustituyen por la línea base de 1.246 casos.
+% fuente: CAP-ANT l. 17 (934 pruebas), l. 59 y tabla tab:val-brechas (7 brechas); LINEA_BASE (1.246)
+
+\section{Metodología}
+
+\subsection{Niveles de prueba}
+
+Se aplicaron cinco niveles complementarios: (1)~\emph{unitario}, con al menos un par de aserciones por regla (Sección~\ref{sec:val-pares}); (2)~\emph{integración}, con un cliente MCP real sobre el protocolo STDIO; (3)~\emph{aceptación}, que verifica propiedades comunes (contrato estricto de entradas, ausencia de operaciones de negocio, prohibición de ejecución con intérprete de comandos y de desactivar la verificación de certificados); (4)~\emph{por módulo contra la especificación}, evidencia principal de este capítulo; y (5)~\emph{laboratorio}, que ejecuta el servidor empaquetado de extremo a extremo con repeticiones y comprobación de persistencia (Sección~\ref{sec:val-lab}).
+
+Los casos automáticos (nivel 1 a 3, 1.405 en la campaña Linux) y los escenarios del nivel~4 (566) son unidades distintas y no se suman. Que todos los casos automáticos aprueben no implica ausencia de brechas, como se explica en la Sección~\ref{sec:val-regresion}.
+% fuente: DATOS-15-12 (1.405 casos; artifacts/dev-vn218HkX/junit.xml: tests="1405" skipped="1" failures="0" errors="0")
+% fuente: CONSOLIDADO, encabezado (566 escenarios)
+
+\subsection{Pares por regla}
+\label{sec:val-pares}
+
+Una regla se considera probada cuando tiene un \emph{par}: al menos una aserción que obtiene el resultado favorable y otra que obtiene \texttt{fail} o \texttt{review\_required} sobre la misma regla. El manifiesto de construcción (\texttt{build-manifest.json}) calcula el par por regla y, a partir de él, qué puntos de ficha tienen todas sus reglas probadas. Un par demuestra que la regla discrimina entre ambos casos; no sustituye un análisis de cobertura de código.
+% fuente: LINEA_BASE, párrafo final (definición de par)
+
+Una regla se trata como excepción declarada: \texttt{M02.SINK\_UNAVAILABLE} mide la cobertura de un destino de registros, y según el SPEC (§11, párrafo~3) la falta de respuesta de un destino significa cobertura incompleta. Su resultado adverso aceptado es \texttt{inconclusive}, no un fallo técnico, y el manifiesto la registra como \emph{regla de cobertura}.
+% fuente: artifacts/dev-vn218HkX/build-manifest.json, campo coverage_rules (adverse_outcome_accepted = inconclusive)
+
+\subsection{Escenarios por clase}
+
+Cada escenario especifica el módulo, el requisito, una entrada sintética, el resultado esperado según la especificación, el observado, las reglas implicadas, el origen de la evidencia y su conformidad. Hay cuatro clases:
+
+\begin{description}[style=nextline]
+\item[Correcto.] Entrada sin defectos; el módulo debe aprobar dentro de su alcance.
+\item[Defectuoso.] Entrada con un defecto plantado a propósito (por ejemplo, \texttt{md5} aplicado a la contraseña, o una respuesta 403 acompañada de una escritura en base de datos); el módulo debe producir \texttt{fail} o \texttt{review\_required}. El defecto pertenece a la entrada, no al verificador: si lo detecta, el escenario es conforme.
+\item[Ausente.] Falta material necesario; debe producir \texttt{inconclusive} y no aprobar por omisión.
+\item[Límite.] La situación excede lo que el módulo sabe analizar (lenguaje sin patrones, código dinámico, ensayo no disponible); debe declarar la limitación.
+\end{description}
+
+\subsection{Laboratorio, repetibilidad y persistencia}
+
+El laboratorio construye la imagen de distribución, la ejecuta con un usuario sin privilegios y la conecta por STDIO como lo haría un cliente MCP. Cada escenario se repite tres veces. Se considera repetible si las tres ejecuciones producen el mismo resultado técnico, y persistente e íntegro si cada informe queda escrito con un UUID propio y su manifiesto de evidencia coincide con el contenido.
+\textbf{[REVISAR]} Confirmar con \texttt{scripts/lab.sh} la definición exacta de «íntegro» (comparación de huellas del \texttt{evidence-manifest.json}) antes de fijar esta redacción.
+
+\subsection{Regresión y brechas}
+\label{sec:val-regresion}
+
+El marco fija el comportamiento observado como referencia de regresión y registra aparte la conformidad con la especificación. Una prueba puede aprobar porque el software reproduce un comportamiento deficiente conocido; por eso la campaña informa a la vez casos aprobados y brechas abiertas. Una brecha se cierra solo si cambia el comportamiento del verificador y el escenario se repite; modificar únicamente el resultado esperado no demuestra la reparación.
+
+\section{Indicadores}
+
+\paragraph{Conformidad de requisitos.} Cada módulo $m$ se descompone en $n_m$ requisitos derivados de su sección del SPEC (110 en total). El requisito $i$ recibe $s_i=1$ si todos sus escenarios son conformes, $s_i=0{,}5$ si solo algunos lo son y $s_i=0$ si ninguno:
+% fuente: M01.md–M12.md, sección 1 (9+9+8+8+11+7+11+9+11+8+8+11 = 110 exigencias)
+\begin{equation}
+E_m=\frac{1}{n_m}\sum_{i=1}^{n_m}s_i\times 100,\qquad s_i\in\{0;\,0{,}5;\,1\}.
+\end{equation}
+El umbral de campaña es $E_m\ge 75\,\%$ por módulo; es un criterio interno de aceptación, no uno fijado por la ley ni por una norma. Un valor de 100\,\% expresa conformidad de los escenarios incluidos, no cobertura total de la materia regulada.
+
+\paragraph{Reglas con evaluación propia.} Con $r_m^{\mathrm{obs}}$ reglas que el verificador observa en artefactos y $r_m^{\mathrm{ej}}$ reglas que ejecuta con una sonda, sobre $r_m$ reglas del módulo:
+\begin{equation}
+R_m=\frac{r_m^{\mathrm{obs}}+r_m^{\mathrm{ej}}}{r_m}\times 100.
+\end{equation}
+Las demás reglas dependen de reportes aportados por el operador, que nunca se cuentan como prueba ejecutada por el verificador (campo \texttt{evidence\_origin}: \texttt{static\_inspection}, \texttt{provided\_report} o \texttt{executed\_by\_verifier}). $E_m$ y $R_m$ miden aspectos distintos y no se comparan entre sí.
+
+\paragraph{Índice ponderado.} Con $c_m$ escenarios conformes y $b_m^{c}$, $b_m^{M}$, $b_m^{m}$ brechas críticas, mayores y menores:
+\begin{equation}
+I_m=\frac{c_m}{c_m+5\,b_m^{c}+3\,b_m^{M}+b_m^{m}}\times 100.
+\end{equation}
+Los pesos 5, 3 y 1 son convenciones de la campaña; el índice no estima riesgo jurídico ni probabilidad de incidentes.
+
+\paragraph{Métricas de cierre.} Se cuentan tres errores sobre denominadores explícitos de escenarios:
+\begin{itemize}[leftmargin=*]
+\item \emph{falso favorable}: un escenario defectuoso o ausente cuyo resultado es \texttt{pass} (denominador: defectuosos + ausentes);
+\item \emph{falso positivo}: un escenario correcto cuyo resultado es \texttt{fail} o \texttt{review\_required} (denominador: correctos);
+\item \emph{omisión}: un escenario defectuoso en que la regla del defecto no aparece como hallazgo (denominador: defectuosos).
+\end{itemize}
+Se registran también los \emph{pases indebidos}: escenarios con brecha cuyo resultado es \texttt{pass} cuando debía detectarse una condición o declararse un límite. Estas métricas describen la batería sintética construida a partir del SPEC; no son tasas de error en aplicaciones reales ni estimaciones de sensibilidad o especificidad.
+\textbf{[REVISAR]} Las definiciones de las tres métricas se redactaron a partir de los nombres comunicados; contrastarlas con el código que las calcula antes de publicarlas.
+
+\section{Resultados de la campaña Linux}
+
+\subsection{Suite automática y entorno}
+
+La suite completa ejecutó 1.405 casos: 1.404 aprobados, 0 fallidos, 0 errores y 1 omitido. El caso omitido prueba un \emph{junction} de Windows y no aplica en Linux; a la inversa, la prueba de enlace simbólico omitida en Windows se ejecutó y aprobó en Linux. La ejecución se repitió en el ensayo de liberación con el mismo resultado.
+% fuente: DATOS-15-12; artifacts/dev-vn218HkX/junit.xml (tests=1405, failures=0, errors=0, skipped=1)
+% fuente: artifacts/dev-cmZGCbPt/junit.xml (ensayo de release: tests=1405, failures=0, skipped=1)
+% fuente: CAMPANA, «Contraste con la línea base» (enlace simbólico / junction)
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Medición histórica y campaña Linux. Las cifras no se suman. Fuente: elaboración propia.}
+\label{tab:val-historico-linux}
+\begin{tabular}{lrr}
+\toprule
+Indicador & Histórico (Windows) & Linux (15-12-2026) \\
+\midrule
+Casos automáticos & 1.246 & 1.405 \\
+Aprobados / omitidos & 1.245 / 1 & 1.404 / 1 \\
+Fallidos / errores & --- & 0 / 0 \\
+Escenarios de validación & 457 & 566 \\
+Reglas con par favorable/adverso & 59/136 & 136/136 \\
+Puntos con todas sus reglas probadas & 27/112 & 112/112 \\
+Brechas abiertas frente al SPEC & \textbf{[REVISAR]} & 1 (mayor) \\
+Pases indebidos & \textbf{[REVISAR]} & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% fuente: LINEA_BASE (1.246 / 1.245 / 1; 59/136; 27/112); CAP-ANT (457)
+% fuente: DATOS-15-12; build-manifest.json de dev-vn218HkX, summary: rules_tested=136, points_rules_tested=112
+% fuente: CONSOLIDADO, tabla 1 (566; brechas 0/1/0; pass indebido 0)
+% Nota: LINEA_BASE no registra fallidos/errores de forma separada; CAP-ANT da 7 brechas y 5 pases
+% indebidos, pero la línea base de mantenimiento puede no coincidir con esa medición (ver [REVISAR] de §1).
+
+Durante la campaña la suite pasó por mediciones intermedias (1.266, 1.290 y 1.362 casos) a medida que se incorporaron pruebas de contratos, del generador de liberación y nuevos escenarios; solo se reporta como resultado la medición final.
+% fuente: CAMPANA (dev-97RA9GoB: 1.266; dev-GQs9efib: 1.290; dev-SdisM9Vr: 1.362)
+
+\subsection{Correcciones aplicadas durante la campaña}
+
+La ejecución inicial en Linux falló en doce casos. Las correcciones se agrupan así:
+% fuente: CAMPANA, «Resultados ejecutados» (test inicial: 12 fallidas) y «Correcciones aplicadas»; DATOS-15-12
+\begin{itemize}[leftmargin=*]
+\item \textbf{Entorno.} El sistema de archivos temporal del contenedor de pruebas se montaba sin permiso de ejecución, lo que impedía ejecutar las sondas sintéticas de componentes y el procedimiento de restauración. Se habilitó la ejecución solo en ese contenedor, conservando el resto del confinamiento; el laboratorio y el servicio de usuario no cambiaron.
+\item \textbf{Una ruta de prueba} apuntaba a un directorio de catálogos inexistente; se corrigió la ruta sin cambiar las aserciones.
+\item \textbf{Plantillas.} Las plantillas de proyecto no incluían la clave \texttt{M05.deny\_codes} que el código ya leía; se regeneraron.
+\item \textbf{Pases vacuos.} Diez reglas aprobaban sin la observación necesaria. Se corrigieron para devolver \texttt{inconclusive}: M02, M05 (dos), M06, M07, M08 (dos), M09 (dos), M10, M11 y la aplicabilidad de M12. Es el criterio de cierre aprobado: una regla sin observación devuelve \texttt{inconclusive} y nunca \texttt{passed}; si observa un defecto devuelve \texttt{failed} aunque falte otra observación.
+% fuente: DECISIONES, «Criterios de cierre de la v1.0» (ausencia de observación; defecto observado)
+\textbf{[REVISAR]} El recuento indicado suma doce menciones de módulo (incluida la aplicabilidad de M12) para «diez pases vacuos»; confirmar el número exacto de reglas corregidas y sus identificadores.
+\item \textbf{Estados por regla.} Se ajustaron los estados de \texttt{M01.FIELD\_REMOVED} y \texttt{M01.FIELD\_TYPE\_CHANGED}, de \texttt{M05.MATRIX\_NOT\_COVERED} (\texttt{review\_required}) y de \texttt{M12.BUILD\_TOOL\_METADATA\_MISSING} (\texttt{review\_required}), que antes no podían emitir uno de los dos estados del par.
+% fuente: CAMPANA, «Ampliación de pares» (5 reglas que no podían emitir uno de los dos estados); DATOS-15-12
+El estado de \texttt{M05.MATRIX\_NOT\_COVERED} es una excepción deliberada al SPEC §8.3, que indica \texttt{inconclusive}: qué combinaciones deben probarse lo fija el operador, y una combinación sin cubrir exige revisión humana; la matriz vacía o ambigua sigue en \texttt{inconclusive}.
+% fuente: DECISIONES, «M05.MATRIX_NOT_COVERED»
+\item \textbf{Evidencia aportada.} Cinco reglas cuya sonda registrada no produce el tipo de observación que necesitan (\texttt{M07.RECTIFICATION\_OVERWRITTEN}, \texttt{M07.PORTABILITY\_INCOMPLETE}, \texttt{M08.GEOLOCATION\_EXCEEDS\_PURPOSE}, \texttt{M09.DEFERRED\_RESTRICTION} y \texttt{M10.REDIRECT\_TO\_FOREIGN\_DESTINATION}) pasan a evaluarse sobre evidencia aportada hasta la versión 1.1.
+% fuente: DECISIONES, «Sondas sin el kind de su regla»
+\item \textbf{Versiones de detector.} Cada módulo con comportamiento modificado sube su versión de detector; \texttt{verify\_remediation} considera no comparables informes de versiones distintas. El producto se mantiene en 1.0.
+% fuente: DECISIONES, «Versiones de detector»
+\end{itemize}
+Además se añadieron escenarios sintéticos para completar los pares por regla; no se modificaron escenarios existentes ni sus expectativas.
+% fuente: CAMPANA, «Ampliación de pares (P1 y P2)» (72 escenarios añadidos, 457 -> 529)
+\textbf{[REVISAR]} Los documentos leídos registran el paso de 457 a 529 escenarios (P1 y P2); el paso de 529 a 566 no está descrito en \texttt{CAMPANA\_LINUX.md}. Conviene actualizar ese archivo antes de citar el origen de los 37 escenarios restantes.
+
+\subsection{Pares por regla y puntos de ficha}
+
+Las 136 reglas tienen par favorable/adverso (frente a 59 antes de la campaña) y los 112 puntos de ficha tienen todas sus reglas probadas (frente a 27). \texttt{M02.SINK\_UNAVAILABLE} se cuenta como probada en su condición de regla de cobertura.
+% fuente: DATOS-15-12; build-manifest.json de dev-vn218HkX (summary.rules_tested=136, points_rules_tested=112; coverage_rules)
+% fuente: LINEA_BASE (59/136; 27/112)
+
+\subsection{Resumen global de escenarios}
+
+La campaña comprende 566 escenarios y 136 reglas. Hay 565 escenarios conformes y uno con brecha: $565/566=99{,}8\,\%$ de conformidad por escenario. Esta cifra describe la batería construida, no una tasa de detección en aplicaciones reales. Los doce módulos superan el umbral; once obtienen $E_m=100\,\%$ y M04 obtiene $93{,}8\,\%$. En el agregado se cubren 109,5 de las 110 exigencias. La única brecha es mayor, no hay brechas críticas ni menores, y no hay pases indebidos. En evaluación propia, $73/136=53{,}7\,\%$ de las reglas son observadas o ejecutadas (29 observadas y 44 ejecutadas); las 63 restantes dependen de evidencia aportada.
+% fuente: CONSOLIDADO, tabla 1 (566; total 0/1/0; pass indebido 0; R 73/136)
+% fuente: M04.md, sección 1 (R4 parcial -> 7,5/8 = 93,75 %)
+% fuente: CONSOLIDADO, sección 3, columna «Clase»: observa 29, ejecuta 44, aportada 59, aportada con sonda disponible 4
+% Nota: CONSOLIDADO redondea E_M04 a 94 %; aquí se usa 93,8 % (7,5/8). [REVISAR] elegir una sola convención de redondeo.
+
+Por clase, los 566 escenarios se reparten así: 231 defectuosos (40,8\,\%), 150 ausentes (26,5\,\%), 104 correctos (18,4\,\%) y 81 límite (14,3\,\%). Frente a la medición histórica crecen sobre todo los correctos (de 43 a 104) y los ausentes (de 111 a 150), porque completar los pares exige un caso favorable por regla y porque los pases vacuos corregidos se fijaron con escenarios de ausencia. Los 231 «defectuosos» no son fallos del verificador: los fallos son las brechas.
+% fuente: DATOS-15-12 (150/104/231/81); coincide con la suma de M01.md–M12.md, línea «Escenarios»
+% fuente: CAP-ANT l. 96 (histórico: 222 def., 111 aus., 81 lím., 43 cor.)
+% [REVISAR] la explicación causal del aumento es una inferencia del borrador; confirmar.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[ht]
+\centering
+\caption{Resultados por módulo, campaña Linux. Req.: exigencias del SPEC; Aus.: ausente; Cor.: correcto; Def.: defectuoso; Lím.: límite; Pr.: reglas con evaluación propia; Br.: brechas (mayores/menores). Fuente: elaboración propia a partir de los expedientes de validación.}
+\label{tab:val-modulos}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Mód. & Req. & Reglas & Esc. & Aus. & Cor. & Def. & Lím. & $E_m$ & Pr. & $R_m$ & Br. & $I_m$ \\
+\midrule
+M01 & 9  & 10 & 40 & 6  & 8  & 19 & 7  & 100  & 10/10 & 100 & 0/0 & 100 \\
+M02 & 9  & 6  & 40 & 12 & 8  & 10 & 10 & 100  & 5/6   & 83  & 0/0 & 100 \\
+M03 & 8  & 5  & 28 & 6  & 4  & 11 & 7  & 100  & 0/5   & 0   & 0/0 & 100 \\
+M04 & 8  & 6  & 41 & 7  & 4  & 20 & 10 & 93,8 & 5/6   & 83  & 1/0 & 93 \\
+M05 & 11 & 19 & 73 & 25 & 13 & 28 & 7  & 100  & 9/19  & 47  & 0/0 & 100 \\
+M06 & 7  & 7  & 40 & 15 & 5  & 13 & 7  & 100  & 3/7   & 43  & 0/0 & 100 \\
+M07 & 11 & 12 & 46 & 14 & 9  & 18 & 5  & 100  & 8/12  & 67  & 0/0 & 100 \\
+M08 & 9  & 15 & 51 & 13 & 10 & 25 & 3  & 100  & 9/15  & 60  & 0/0 & 100 \\
+M09 & 11 & 12 & 46 & 13 & 6  & 22 & 5  & 100  & 7/12  & 58  & 0/0 & 100 \\
+M10 & 8  & 9  & 41 & 12 & 8  & 15 & 6  & 100  & 7/9   & 78  & 0/0 & 100 \\
+M11 & 8  & 10 & 50 & 13 & 9  & 20 & 8  & 100  & 8/10  & 80  & 0/0 & 100 \\
+M12 & 11 & 25 & 70 & 14 & 20 & 30 & 6  & 100  & 2/25  & 8   & 0/0 & 100 \\
+\midrule
+\textbf{Total} & 110 & 136 & 566 & 150 & 104 & 231 & 81 & --- & 73/136 & 54 & 1/0 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\endgroup
+% fuente: CONSOLIDADO, tabla 1 (Reglas, E%, R%, Índice, Escenarios, Brechas)
+% fuente: M01.md–M12.md, línea «Escenarios» (desglose por clase) y sección 1 (número de exigencias)
+
+Los valores de M04 se pueden recalcular. De sus ocho requisitos, uno es parcial (R4: en ensayo, dos usuarios con la misma contraseña sintética usan sales distintas y autentican según lo previsto): $E_{\mathrm{M04}}=(7+0{,}5)/8=93{,}75\,\%$. Para el índice, $I_{\mathrm{M04}}=40/(40+3\cdot1)=93{,}0\,\%$. La media simple de $E_m$ es $(11\cdot100+93{,}75)/12=99{,}5\,\%$ (misma ponderación por módulo).
+% fuente: M04.md, sección 1 (R4 parcial; 40 conformes de 41)
+% [REVISAR] la media simple se calcula aquí a partir de la tabla; CONSOLIDADO no la publica.
+
+\subsection{Métricas de cierre}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Métricas de cierre sobre la batería sintética del SPEC (campaña Linux). Fuente: elaboración propia.}
+\label{tab:val-cierre}
+\begin{tabular}{lrl}
+\toprule
+Métrica & Casos & Denominador \\
+\midrule
+Falsos favorables & 0 & 381 escenarios (231 defectuosos + 150 ausentes) \\
+Falsos positivos & 0 & 104 escenarios correctos \\
+Omisiones & 0 & 231 escenarios defectuosos \\
+Pases indebidos & 0 & 566 escenarios \\
+\bottomrule
+\end{tabular}
+\end{table}
+% fuente: DATOS-15-12 (0/231+150; 0/104; 0/231); CONSOLIDADO, tabla 1 (pass indebido: 0)
+
+Que estas métricas sean cero significa que, en los escenarios construidos, ningún módulo aprobó un defecto ni una ausencia de evidencia, ninguno objetó una entrada correcta y ninguno dejó de nombrar la regla del defecto plantado. No son tasas medidas en aplicaciones reales: los escenarios derivan del mismo SPEC que la implementación (Sección~\ref{sec:val-amenazas}).
+
+\subsection{Resultados por módulo}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{M01, inventario de datos y destinos (40 escenarios, $E=100\,\%$).} Extrae campos y destinos y los compara con el inventario aprobado. Un campo nuevo en OpenAPI produce \texttt{review\_required} con localizador, sin clasificarlo por su nombre. Todas sus reglas son de evaluación propia.
+\item \textbf{M02, observabilidad (40, 100\,\%).} Un marcador sintético exacto en un destino prohibido es fallo; una coincidencia ambigua exige revisión; una exportación vacía no demuestra ausencia de fuga, y un destino sin respuesta se declara como cobertura incompleta.
+\item \textbf{M03, datos en pruebas (28, 100\,\%).} La falta de coincidencias no vuelve sintético un conjunto, y reemplazar un identificador por un hash no lo vuelve anónimo. Ninguna de sus cinco reglas es de evaluación propia ($R=0\,\%$).
+\item \textbf{M04, contraseñas (41, 93,8\,\%).} Compara algoritmos y parámetros con la referencia del operador, detecta formatos inseguros y declara los lenguajes no examinados. Mantiene la brecha M04-V30 (Sección~\ref{sec:val-brechas}).
+\item \textbf{M05, autorización (73, 100\,\%).} Es el módulo con más escenarios. Una respuesta 403 con una escritura no autorizada es fallo; un sistema que rechaza todo no aprueba, por lo que se incluyen controles positivos. Una combinación de la matriz sin caso exige revisión humana.
+\item \textbf{M06, respaldos (40, 100\,\%).} Compara la configuración con la referencia y detecta una restauración que reexpone datos suprimidos. Si el operador exige retención o clave KMS y el caso no las declara, el resultado se mantiene en \texttt{failed} como criterio conservador.
+% fuente: DECISIONES, «M06 retención y clave KMS» (fijado en M06-V14)
+\item \textbf{M07, derechos (46, 100\,\%).} Comprueba identidad, alcance por fuente, canal seguro, idempotencia y plazos solo con regla aprobada por el operador; no se infieren plazos universales.
+\item \textbf{M08, finalidad y condiciones previas (51, 100\,\%).} Verifica vínculos tratamiento--finalidad--fundamento y distingue documento hallado de autenticidad comprobada; un fundamento declarado no prueba licitud.
+\item \textbf{M09, supresión (46, 100\,\%).} Distingue eliminado, restringido, conservado por excepción, pendiente y fallido; un recibo de éxito con una copia accesible es fallo.
+\item \textbf{M10, destinos (41, 100\,\%).} Compara destinos y campos enviados con la lista permitida; la ubicación del tratamiento debe documentarse y no deducirse de DNS o IP.
+\item \textbf{M11, criptografía y secretos (50, 100\,\%).} Verifica certificado, nombre y versión TLS, y busca secretos con redacción previa a la salida.
+\item \textbf{M12, evaluaciones especiales (70, 100\,\%).} Verifica existencia, metadatos y referencias de evaluaciones exigibles; con 25 reglas, solo 2 son de evaluación propia ($R=8\,\%$). Una coherencia documental correcta no acredita la suficiencia de una evaluación de impacto.
+\end{itemize}
+% fuente: CONSOLIDADO, tabla 1 y sección 4 (ejemplos por módulo); descripciones funcionales heredadas de CAP-ANT l. 100–113
+% [REVISAR] las descripciones funcionales se heredan del capítulo anterior; confirmar que siguen vigentes tras las correcciones de pases vacuos.
+
+\subsection{Laboratorio y repetibilidad}
+\label{sec:val-lab}
+
+El laboratorio ejecutó 4 escenarios con 3 repeticiones cada uno sobre la imagen de distribución, con usuario sin privilegios (UID 10001). Las 12 ejecuciones aprobaron, y se generaron 300 informes con UUID distintos, persistentes e íntegros. La conexión se realizó por STDIO con la versión de protocolo MCP 2025-11-25.
+% fuente: DATOS-15-12; artefacto artifacts/lab-c46b38dc-4907-43d9-8665-3e0f5d3c23e3 (directorios con nombre UUID)
+
+\subsection{Demostración de uso y remediación completa}
+
+La demostración de usuario expone 28 herramientas por STDIO. El análisis agregado del proyecto sintético resulta \texttt{blocked} con \texttt{legal\_conclusion = not\_determined}.
+% fuente: DATOS-15-12; CAMPANA, fila «Demo de usuario» (28 herramientas; blocked; not_determined)
+
+Se recorrió además el ciclo completo de remediación sobre M02:
+\begin{enumerate}
+\item \emph{Antes}: M02 resulta \texttt{fail} por \texttt{M02.CANARY\_LEAK}.
+\item \emph{Corrección autorizada}: se reemplaza el dato registrado por un identificador opaco y se genera una nueva exportación de registros.
+\item \emph{Después}: M02 resulta \texttt{pass}.
+\item \emph{Contraste}: \texttt{verify\_remediation} informa \texttt{improvement\_observed} para \texttt{M02.CANARY\_LEAK}, con \texttt{automatic\_closure = false} y revisión humana pendiente. \texttt{M02.PERSONAL\_DATA\_IN\_LOG\_CALL} queda \texttt{indeterminate} porque el hallazgo no tiene una clave estable que permita emparejarlo entre ambos informes.
+\end{enumerate}
+% fuente: DATOS-15-12
+El verificador no cierra hallazgos por sí mismo: una mejora observada es insumo para la persona responsable, y un hallazgo no comparable permanece pendiente.
+\textbf{[REVISAR]} En una ejecución previa de la demo, \texttt{CAMPANA\_LINUX.md} registra \texttt{verify\_remediation = persists}, que corresponde a no haber aplicado la corrección. Decidir si se menciona ese contraste o solo el ciclo completo.
+
+\subsection{Brecha abierta}
+\label{sec:val-brechas}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Brecha abierta en la medición Linux. Fuente: elaboración propia.}
+\label{tab:val-brechas}
+\begin{tabular}{llp{0.62\textwidth}}
+\toprule
+Escenario & Severidad & Descripción \\
+\midrule
+M04-V30 & Mayor & Clase límite, exigencia R4. En modo \texttt{isolated\_test} no se ejecuta una autenticación real con dos usuarios sintéticos. El resultado es \texttt{inconclusive} (12 casos planificados, 11 ejecutados, 1 no ejecutado): el informe bloquea la aprobación y muestra la prueba pendiente. \\
+\bottomrule
+\end{tabular}
+\end{table}
+% fuente: M04.md, «M04-V30» (tipo límite; inconclusive; planned=12 executed=11 not_executed=1); CONSOLIDADO §7
+
+Como el resultado es \texttt{inconclusive} y no \texttt{pass}, no se cuenta como pase indebido. Se acepta como límite de la versión 1.0 (Sección~\ref{sec:val-limites}); cerrarla requiere una sonda de autenticación, que es una ampliación funcional.
+
+\section{Trazabilidad con controles y fichas}
+
+Las reglas se relacionan con 27 controles y 112 puntos de ficha mediante mapeos control$\to$regla y punto$\to$regla marcados como propuestos (\texttt{agent\_proposed}). Siguen pendientes de la revisión humana exigida por el criterio Y05 del SPEC, por lo que el manifiesto mantiene \texttt{complete\_delivery = false}. Todas las reglas mapeadas existen (136 de 136, sin referencias huérfanas) y ninguna sale de los módulos que el catálogo asigna al control o punto.
+% fuente: build-manifest.json de dev-vn218HkX, complete_delivery=false y complete_delivery_reason («mapeo ... propuesto (agent_proposed, Y05)»)
+% fuente: MAPEOS §1, hallazgo 1
+
+Se preparó una hoja de revisión fila por fila (139 filas): 61 aprobables en bloque, 57 en que el catálogo asigna un módulo que ninguna regla mapeada usa y 21 que requieren decisión individual, entre ellas los controles C03 y C20, que tienen módulos del catálogo sin ninguna regla. La hoja no es una aprobación.
+% fuente: MAPEOS §1, tabla «Resumen» (27+112=139; B 61, M 57, A 21) y §3.1–3.2
+\textbf{[REVISAR]} Registrar el resultado de la revisión Y05 (fecha, filas aprobadas y corregidas) si se completa antes de entregar la memoria; en caso contrario, mantener este párrafo como pendiente.
+
+De los 112 puntos, 87 tienen al menos una regla de evaluación propia ($87/112=77{,}7\,\%$) y 25 dependen únicamente de evidencia aportada; esto último se concentra en F07 (8 de 11) y F10 (7 de 13). Que un punto tenga todas sus reglas probadas o una regla propia describe presencia, no automatización completa. Los controles C16 y C26 no tienen reglas de evaluación propia. El catálogo incorpora M03 al control C12, decisión aprobada por la autora el 15 de diciembre de 2026.
+% fuente: CONSOLIDADO §6 (F01–F10: 87 con regla propia, 25 solo aportadas) y §5 (C16 y C26: 0 propias)
+% fuente: DECISIONES, «C12 y M03»
+
+El consolidado marca 23 reglas como extensiones no incluidas en SPEC v2.2, que requieren aprobación jurídica.
+% fuente: CONSOLIDADO §3, columna «Ext.» = sí (23 reglas); BRECHAS §0 cita PROPUESTA_SPEC_2_3.md (23 reglas de extensión pendientes de Legal)
+\textbf{[REVISAR]} La versión anterior del capítulo citaba tres reglas de extensión. Confirmar el criterio de la columna «Ext.» del consolidado y qué cifra corresponde informar.
+
+\section{Amenazas a la validez y límites aceptados}
+\label{sec:val-amenazas}
+
+\textbf{Interna.} Requisitos, escenarios e implementación pertenecen al mismo proyecto, lo que introduce circularidad: una interpretación incompleta del SPEC puede quedar fuera de la batería y no aparecer como brecha. Durante la campaña se corrigieron diez pases vacuos y se ajustaron estados de regla; los escenarios añadidos para completar los pares se redactaron después de conocer el comportamiento del código. La descomposición en 110 requisitos, la regla $\{0;0{,}5;1\}$, el umbral de 75\,\% y los pesos 5, 3 y 1 son decisiones metodológicas. Los porcentajes y las métricas de cierre se calculan sobre escenarios construidos, no sobre una muestra aleatoria; por eso no se estiman sensibilidad, especificidad ni intervalos de confianza.
+
+\textbf{De la ejecución.} La campaña se ejecutó en un único equipo Linux con Docker. Al inicio, la red del motor no tenía salida y las primeras imágenes se construyeron con la red del anfitrión, con el mismo Dockerfile y argumentos; tras reiniciar el motor se usaron los scripts oficiales. El contenedor de pruebas requiere ejecución en el directorio temporal, a diferencia del laboratorio y del servicio de usuario.
+% fuente: CAMPANA, «Entorno» (incidencia de red) y «Correcciones aplicadas» (tmpfs)
+
+\textbf{Externa.} Los datos y la aplicación son sintéticos, y el análisis de código es por patrones, por lo que el código dinámico o los formatos no reconocidos pueden quedar sin detectar. La declaración de revisión (\texttt{artifact\_revision}) no se contrasta con un resumen criptográfico del contenido. Las sondas solo ejecutan algo si el operador autoriza un objetivo de ensayo y declara los casos; sin ellos el ensayo queda \texttt{not\_executed}.
+% fuente: CONSOLIDADO §8; M01.md encabezado (artifact_revision sin artifact_digest)
+
+\textbf{Del objeto evaluado.} Se validó el componente técnico, no el procedimiento organizacional completo: no se midió la reducción de esfuerzo frente a una revisión manual ni la utilidad percibida por especialistas. Una aprobación técnica significa solo ausencia de hallazgos en lo examinado, no licitud ni suficiencia de una evaluación de impacto.
+
+\subsection{Límites aceptados de la versión 1.0}
+\label{sec:val-limites}
+
+La autora aprobó el 15 de diciembre de 2026 los siguientes límites, que se declaran como límites y no como cobertura:
+% fuente: DECISIONES, «Límites aceptados de la v1.0»
+\begin{itemize}[leftmargin=*]
+\item \textbf{Móvil y escritorio:} las 22 superficies no tienen conector de dispositivo y se evalúan con manifiestos y evidencia aportada.
+\item \textbf{M04-V30:} el modo \texttt{isolated\_test} no ejecuta una autenticación real con usuarios sintéticos; el informe bloquea la aprobación y muestra la prueba pendiente.
+\item \textbf{Subcriterios sin cubrir:} 21 subcriterios de propiedades I quedan \texttt{unsupported} y 22 subcriterios de escenarios P quedan \texttt{not\_covered}.
+\item \textbf{C25:} se cubre con reglas genéricas, sin un predicado propio de elegibilidad de datos económicos.
+\item \textbf{Sondas sin el tipo de observación de su regla:} las cinco reglas indicadas en las correcciones se evalúan sobre evidencia aportada hasta la versión 1.1.
+\end{itemize}
+Junto con la revisión pendiente de los mapeos, estos límites explican que el manifiesto mantenga \texttt{complete\_delivery = false}.
+
+\section{Conclusión}
+
+Dentro del entorno controlado y en la campaña Linux, el verificador cumple el umbral interno en los doce módulos ($E_m\ge 93{,}8\,\%$; once módulos en 100\,\%), con 565 de 566 escenarios conformes, una sola brecha (mayor, aceptada como límite) y sin pases indebidos. Las 136 reglas tienen par favorable/adverso y los 112 puntos de ficha tienen todas sus reglas probadas, frente a 59 y 27 en la medición histórica. Sobre la batería sintética no hubo falsos favorables (0 de 381), falsos positivos (0 de 104) ni omisiones (0 de 231). La suite automática aprobó 1.404 de 1.405 casos, con uno omitido por no aplicar a Linux, y el laboratorio reprodujo 12 de 12 ejecuciones con 300 informes persistentes e íntegros.
+
+Las reservas son concretas: M04-V30 sigue abierta; 63 de 136 reglas ($46{,}3\,\%$) dependen de evidencia aportada; no hay verificación dinámica en dispositivos móviles ni de escritorio; los mapeos a controles y fichas siguen en \texttt{agent\_proposed} pendientes de la revisión Y05, y \texttt{complete\_delivery = false}. La remediación de prueba muestra que el verificador informa una mejora sin cerrar el hallazgo, y la decisión de cierre y la valoración jurídica corresponden a la persona responsable. Los resultados no bastan para declarar completa la solución ni válida en el entorno organizacional definitivo.
+% fuente: secciones anteriores de este borrador (todas las cifras ya citadas)
+
+La siguiente etapa consiste en completar la revisión humana de los mapeos (Y05), aplicar el verificador a un proyecto real con referencias aprobadas y contrastarlo con una revisión independiente registrando hallazgos confirmados y descartados, incorporar una sonda de autenticación para M04, revisar con especialistas las reglas de extensión y evaluar la utilidad del procedimiento con usuarios.
+\textbf{[REVISAR]} Orden y alcance de la siguiente etapa (trabajo futuro) según el plan de la autora y \texttt{PLAN\_DE\_TRABAJO.md}.

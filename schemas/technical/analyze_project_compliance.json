@@ -1,0 +1,227 @@
+{
+  "name": "analyze_project_compliance",
+  "title": null,
+  "description": "Inspecciona código, esquemas, exportaciones y logs del perfil. No certifica cumplimiento jurídico.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "target_id": {
+        "title": "Target Id",
+        "type": "string"
+      },
+      "scope_id": {
+        "title": "Scope Id",
+        "type": "string"
+      },
+      "reference_set_id": {
+        "title": "Reference Set Id",
+        "type": "string"
+      },
+      "evidence_set_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Evidence Set Id"
+      }
+    },
+    "required": [
+      "target_id",
+      "scope_id",
+      "reference_set_id"
+    ],
+    "title": "analyze_project_complianceArguments"
+  },
+  "execution": null,
+  "outputSchema": {
+    "$defs": {
+      "Observation": {
+        "additionalProperties": false,
+        "properties": {
+          "check_id": {
+            "title": "Check Id",
+            "type": "string"
+          },
+          "rule_id": {
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "string"
+          },
+          "locations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Locations",
+            "type": "array"
+          },
+          "controls": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Controls",
+            "type": "array"
+          },
+          "points": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "observed": {
+            "title": "Observed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "check_id",
+          "rule_id",
+          "case_id",
+          "status",
+          "origin",
+          "locations",
+          "controls",
+          "points",
+          "action",
+          "observed"
+        ],
+        "title": "Observation",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "report_id": {
+        "title": "Report Id",
+        "type": "string"
+      },
+      "scope_id": {
+        "title": "Scope Id",
+        "type": "string"
+      },
+      "target_id": {
+        "title": "Target Id",
+        "type": "string"
+      },
+      "technical_result": {
+        "title": "Technical Result",
+        "type": "string"
+      },
+      "decision": {
+        "enum": [
+          "blocked",
+          "ready_for_review"
+        ],
+        "title": "Decision",
+        "type": "string"
+      },
+      "legal_conclusion": {
+        "const": "not_determined",
+        "default": "not_determined",
+        "title": "Legal Conclusion",
+        "type": "string"
+      },
+      "automatic_closure": {
+        "const": false,
+        "default": false,
+        "title": "Automatic Closure",
+        "type": "boolean"
+      },
+      "blockers": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Blockers",
+        "type": "array"
+      },
+      "reports": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Reports",
+        "type": "object"
+      },
+      "modules": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Modules",
+        "type": "object"
+      },
+      "code_files_analyzed": {
+        "title": "Code Files Analyzed",
+        "type": "integer"
+      },
+      "unsupported_extensions": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Unsupported Extensions",
+        "type": "array"
+      },
+      "cases_by_status": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "title": "Cases By Status",
+        "type": "object"
+      },
+      "findings": {
+        "items": {
+          "$ref": "#/$defs/Observation"
+        },
+        "title": "Findings",
+        "type": "array"
+      },
+      "total_findings": {
+        "title": "Total Findings",
+        "type": "integer"
+      },
+      "truncated": {
+        "title": "Truncated",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "report_id",
+      "scope_id",
+      "target_id",
+      "technical_result",
+      "decision",
+      "blockers",
+      "reports",
+      "modules",
+      "code_files_analyzed",
+      "unsupported_extensions",
+      "cases_by_status",
+      "findings",
+      "total_findings",
+      "truncated"
+    ],
+    "title": "ProjectResult",
+    "type": "object"
+  },
+  "icons": null,
+  "annotations": null,
+  "_meta": null
+}

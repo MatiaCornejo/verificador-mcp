@@ -1,0 +1,41 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M11",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "k",
+      "kind": "key_rotation",
+      "observations": {
+        "old_data_readable": true,
+        "new_data_readable": true
+      }
+    },
+    {
+      "case_id": "d",
+      "kind": "decrypt_permission",
+      "observations": {
+        "unauthorized_decrypt_denied": true
+      }
+    },
+    {
+      "case_id": "t",
+      "kind": "tamper",
+      "observations": {
+        "authenticated_encryption": true,
+        "profile_authorizes_tamper": true,
+        "tampered_rejected": true
+      }
+    },
+    {
+      "case_id": "s",
+      "kind": "tls_report",
+      "observations": {
+        "version": "TLSv1.3",
+        "certificate_valid": true
+      }
+    }
+  ]
+}

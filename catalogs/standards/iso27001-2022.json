@@ -1,0 +1,41 @@
+{
+ "standard": "ISO_27001",
+ "edition": "2022",
+ "origin": "compliance-security",
+ "license": "Documento del proyecto (resumen; no es el texto de la norma ISO)",
+ "note": "Solo los numerales que los documentos del proyecto desarrollan; un numeral ausente aquí no significa que no exista en la norma.",
+ "sources": [
+  {
+   "path": "ISO/27001.md",
+   "sha256": "15e91afe9df3c697876b30086e66fd37c662b36379997cfd68c49798efd003c6"
+  }
+ ],
+ "count": 5,
+ "entries": [
+  {
+   "id": "4.1",
+   "title": "Comprensión de la Organización y su Contexto",
+   "source_locator": "ISO/27001.md"
+  },
+  {
+   "id": "4.2",
+   "title": "Alcance del SGSI para Software e Infraestructura",
+   "source_locator": "ISO/27001.md"
+  },
+  {
+   "id": "5.1",
+   "title": "Liderazgo y Compromiso",
+   "source_locator": "ISO/27001.md"
+  },
+  {
+   "id": "6.1",
+   "title": "Tratamiento de Riesgos en Software e Infraestructura",
+   "source_locator": "ISO/27001.md"
+  },
+  {
+   "id": "8.1",
+   "title": "Planificación y Control Operativo",
+   "source_locator": "ISO/27001.md"
+  }
+ ]
+}

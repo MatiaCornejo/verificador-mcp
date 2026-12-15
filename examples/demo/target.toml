@@ -1,0 +1,12 @@
+target_id = "demo"
+repository_root = "./app"
+reference_root = "./references"
+evidence_input_root = "./evidence"
+reports_root = "./reports"
+platforms = ["web", "api"]
+environment = "isolated_test"
+project_analysis_enabled = true
+remediation_enabled = true
+report_scopes = ["qa"]
+active_tests_enabled = false
+test_profile_ids = []

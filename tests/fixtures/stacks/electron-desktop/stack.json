@@ -1,0 +1,35 @@
+{
+ "platforms": [
+  "desktop"
+ ],
+ "reference": {
+  "PII": {
+   "field_keywords": [
+    {
+     "keyword": "email",
+     "pii_type": "EMAIL",
+     "confidence": "media"
+    },
+    {
+     "keyword": "full_name",
+     "pii_type": "NAME",
+     "confidence": "media"
+    }
+   ],
+   "patterns": {},
+   "allowlist": {}
+  },
+  "M01": {
+   "inventory": [],
+   "destinations": []
+  }
+ },
+ "defects": [
+  "M11.CLEARTEXT_OR_INSECURE_CLIENT"
+ ],
+ "unanalyzed": [],
+ "variants": [
+  "correct",
+  "defective"
+ ]
+}

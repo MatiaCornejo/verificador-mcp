@@ -1,0 +1,32 @@
+services:
+  laboratorio:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: runtime
+      args:
+        # IMAGE_UID/IMAGE_GID permiten ensayar la imagen de distribución (10001) ejecutándola con el usuario anfitrión.
+        UID: ${IMAGE_UID:-${HOST_UID:-10001}}
+        GID: ${IMAGE_GID:-${HOST_GID:-10001}}
+    image: verificador-mcp:1.0
+    user: "${HOST_UID:-10001}:${HOST_GID:-10001}"
+    init: true
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:mode=1777"]
+    environment:
+      TOOLS_DIR: /tmp/tools
+      GRYPE_DB_CACHE_DIR: /tmp/grype-db
+      INSTALL_SCANNERS: "false"
+      GRYPE_DB_UPDATE: "false"
+    volumes:
+      - ./tests/lab/fixtures:/lab:ro
+      - ./tests/lab/campaign.py:/runner/campaign.py:ro
+      - ${ARTIFACT_DIR:-./artifacts}:/resultados:rw
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

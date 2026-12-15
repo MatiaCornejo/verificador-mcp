@@ -1,0 +1,413 @@
+{
+  "$defs": {
+    "CaseReview": {
+      "additionalProperties": false,
+      "description": "Decisión humana aportada sobre un caso (triage). No valida contenido jurídico ni autoría.",
+      "properties": {
+        "decision": {
+          "enum": [
+            "false_positive",
+            "accepted_exception",
+            "not_applicable",
+            "confirmed"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reviewer": {
+          "default": "",
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "date": {
+          "default": "",
+          "title": "Date",
+          "type": "string"
+        },
+        "expires_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires On"
+        },
+        "decision_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision Ref"
+        },
+        "justification": {
+          "default": "",
+          "title": "Justification",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "valid",
+            "expired",
+            "invalid"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "problems": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        },
+        "human_review_status": {
+          "const": "provided_review_unverified",
+          "default": "provided_review_unverified",
+          "title": "Human Review Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "status"
+      ],
+      "title": "CaseReview",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "planned": {
+          "default": 0,
+          "title": "Planned",
+          "type": "integer"
+        },
+        "executed": {
+          "default": 0,
+          "title": "Executed",
+          "type": "integer"
+        },
+        "passed": {
+          "default": 0,
+          "title": "Passed",
+          "type": "integer"
+        },
+        "failed": {
+          "default": 0,
+          "title": "Failed",
+          "type": "integer"
+        },
+        "review_required": {
+          "default": 0,
+          "title": "Review Required",
+          "type": "integer"
+        },
+        "inconclusive": {
+          "default": 0,
+          "title": "Inconclusive",
+          "type": "integer"
+        },
+        "not_executed": {
+          "default": 0,
+          "title": "Not Executed",
+          "type": "integer"
+        }
+      },
+      "title": "Coverage",
+      "type": "object"
+    },
+    "EvidenceOrigin": {
+      "enum": [
+        "executed_by_verifier",
+        "provided_report",
+        "static_inspection",
+        "mixed"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
+    },
+    "ExecutionStatus": {
+      "enum": [
+        "completed",
+        "failed",
+        "cancelled",
+        "timed_out"
+      ],
+      "title": "ExecutionStatus",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "expected": {
+          "title": "Expected",
+          "type": "string"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "string"
+        },
+        "control_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Control Refs",
+          "type": "array"
+        },
+        "standard_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Standard Refs",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "review_owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Owner"
+        },
+        "recommendation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommendation"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReasonCode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CaseReview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rule_id",
+        "status",
+        "expected",
+        "observed"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "HumanReviewStatus": {
+      "enum": [
+        "not_required",
+        "pending",
+        "provided_review_unverified",
+        "provided_review_verified"
+      ],
+      "title": "HumanReviewStatus",
+      "type": "string"
+    },
+    "ReasonCode": {
+      "description": "Motivo estandarizado de un caso sin conclusión (SPEC §36.1). `reason` conserva el texto libre.",
+      "enum": [
+        "EVIDENCE_NOT_PROVIDED",
+        "REFERENCE_MISSING",
+        "TARGET_ACCESS_MISSING",
+        "CAPABILITY_NOT_IMPLEMENTED",
+        "EVIDENCE_SCOPE_MISMATCH",
+        "UNSPECIFIED"
+      ],
+      "title": "ReasonCode",
+      "type": "string"
+    },
+    "TechnicalResult": {
+      "enum": [
+        "pass",
+        "fail",
+        "review_required",
+        "inconclusive",
+        "unsupported",
+        "not_applicable_documented"
+      ],
+      "title": "TechnicalResult",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence_sufficient": {
+      "default": false,
+      "title": "Evidence Sufficient",
+      "type": "boolean"
+    },
+    "acceptance_blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Acceptance Blockers",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "2.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "check_id": {
+      "title": "Check Id",
+      "type": "string"
+    },
+    "check_version": {
+      "title": "Check Version",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "execution_status": {
+      "$ref": "#/$defs/ExecutionStatus"
+    },
+    "technical_result": {
+      "$ref": "#/$defs/TechnicalResult"
+    },
+    "human_review_status": {
+      "$ref": "#/$defs/HumanReviewStatus",
+      "default": "pending"
+    },
+    "legal_conclusion": {
+      "const": "not_determined",
+      "default": "not_determined",
+      "title": "Legal Conclusion",
+      "type": "string"
+    },
+    "reference_set_id": {
+      "title": "Reference Set Id",
+      "type": "string"
+    },
+    "artifact_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Revision"
+    },
+    "input_digest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Digest"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "evidence_origin": {
+      "$ref": "#/$defs/EvidenceOrigin"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "started_at": {
+      "title": "Started At",
+      "type": "string"
+    },
+    "completed_at": {
+      "title": "Completed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "check_id",
+    "check_version",
+    "target_id",
+    "scope_id",
+    "method",
+    "execution_status",
+    "technical_result",
+    "reference_set_id",
+    "coverage",
+    "evidence_origin",
+    "started_at",
+    "completed_at"
+  ],
+  "title": "CheckResult",
+  "type": "object"
+}

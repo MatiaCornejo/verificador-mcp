@@ -1,0 +1,118 @@
+{
+  "get_global_policy": [
+    "Política del verificador",
+    {
+      "target_id": "demo"
+    },
+    "Consulta la agregación y las condiciones que limitan una decisión. No cambia la configuración.",
+    "Distingue reglas fijas y opciones de perfil. El resultado no acredita una ejecución."
+  ],
+  "get_input_template": [
+    "Preparar criterios",
+    {
+      "target_id": "demo",
+      "level": "project",
+      "checks": [
+        "M02"
+      ]
+    },
+    "Devuelve la estructura de referencia y campos. Completa los valores y guarda el JSON en la carpeta references del anfitrión.",
+    "Usa organization o project. No uses una plantilla vacía como evidencia."
+  ],
+  "validate_input_file": [
+    "Validar criterios",
+    {
+      "target_id": "demo",
+      "level": "project",
+      "reference_set_id": "demo",
+      "checks": [
+        "M02"
+      ]
+    },
+    "Comprueba estructura y tipos de la referencia montada. Resuelve los campos pendientes antes de ejecutar.",
+    "El identificador corresponde al nombre sin extensión. Esta validación no demuestra la autenticidad del contenido."
+  ],
+  "plan_verification": [
+    "Planificar inspección",
+    {
+      "target_id": "demo",
+      "reference_set_id": "demo",
+      "evidence_set_id": "qa",
+      "checks": [
+        "M02"
+      ]
+    },
+    "Identifica entradas pendientes, sondas y comprobaciones disponibles. Aporta material faltante o documenta el límite.",
+    "No ejecuta módulos ni recibe scope_id. No traslades datos reales a los ejemplos."
+  ],
+  "analyze_project_compliance": [
+    "Inspección global",
+    {
+      "target_id": "demo",
+      "scope_id": "qa",
+      "reference_set_id": "demo",
+      "evidence_set_id": "qa"
+    },
+    "Devuelve modules, reports, blockers, decision, cases_by_status y findings. Usa reports.M02 para investigar el marcador.",
+    "Requiere project_analysis_enabled. Solo inspección. Revisa truncated y total_findings, la vista presenta como máximo 200 observaciones. La decisión humana queda pendiente."
+  ],
+  "get_remediation": [
+    "Consultar una ocurrencia",
+    {
+      "target_id": "demo",
+      "scope_id": "qa",
+      "report_id": "<UUID de M02>",
+      "rule_id": "M02.CANARY_LEAK"
+    },
+    "Lee items, item_id, action, instruction y bloqueos. Guarda el identificador de la ocurrencia.",
+    "Selecciona exactamente un rule_id o item_id. Usa un informe de módulo íntegro y generado con remediación habilitada."
+  ],
+  "generate_remediation_plan": [
+    "Ordenar tareas",
+    {
+      "target_id": "demo",
+      "scope_id": "qa",
+      "report_ids": [
+        "<UUID de M02>"
+      ],
+      "include_optional": false,
+      "page_size": 20
+    },
+    "Revisa tareas, dependencias, pendientes y paginación. Conserva la misma selección al continuar con cursor.",
+    "Usa UUID de módulos del mismo ámbito. No asigna responsables reales ni modifica el proyecto."
+  ],
+  "suggest_code_changes": [
+    "Revisar una propuesta",
+    {
+      "target_id": "demo",
+      "scope_id": "qa",
+      "report_id": "<UUID de M02>",
+      "item_id": "<item_id>"
+    },
+    "Revisa los pasos, aceptación, tecnología y reversión antes de autorizar una modificación.",
+    "La precisión depende del contexto capturado. Contrasta con la revisión actual. No aplica parches."
+  ],
+  "generate_remediation_tests": [
+    "Diseñar regresiones",
+    {
+      "target_id": "demo",
+      "scope_id": "qa",
+      "report_id": "<UUID de M02>",
+      "item_id": "<item_id>",
+      "format": "cases"
+    },
+    "Interpreta preparación, acción, resultado esperado, evidencia y limpieza de cada caso. Ejecuta las pruebas adaptadas en un entorno aislado.",
+    "El diseño no equivale a una prueba ejecutada. Los formatos alternativos dependen de la tecnología y del material disponible."
+  ],
+  "verify_remediation": [
+    "Comparar dos inspecciones",
+    {
+      "target_id": "demo",
+      "scope_id": "qa",
+      "before_report_id": "<UUID anterior>",
+      "after_report_id": "<UUID posterior>"
+    },
+    "Examina diferencias, bloqueos y regresiones. Verifica que se haya conservado la observabilidad y la cobertura.",
+    "Usa dos informes distintos del mismo módulo y alcance. No compara una regla arbitraria sin identidad estable. No ejecuta la corrección ni autoriza cierres."
+  ]
+}

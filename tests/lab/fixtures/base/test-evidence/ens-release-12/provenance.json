@@ -1,0 +1,11 @@
+{
+  "scope_id": "scope1",
+  "artifact_revision": "release-12",
+  "items": [
+    {
+      "dataset_id": "syn",
+      "sha256": "sha256:55bc42401ef62e7185c8d347cc6d83450f9d397d7cf6e45ecdf9862d170ec122",
+      "provenance": "synthetic"
+    }
+  ]
+}

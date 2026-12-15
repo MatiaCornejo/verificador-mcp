@@ -1,0 +1,63 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M09",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "1",
+      "kind": "copy_state",
+      "observations": {
+        "copy_id": "db",
+        "state": "deleted",
+        "residual_accessible": true
+      }
+    },
+    {
+      "case_id": "2",
+      "kind": "copy_state",
+      "observations": {
+        "copy_id": "cache",
+        "state": "deleted",
+        "residual_accessible": false
+      }
+    },
+    {
+      "case_id": "3",
+      "kind": "receipt",
+      "observations": {
+        "reported_status": "completed"
+      }
+    },
+    {
+      "case_id": "4",
+      "kind": "control_subject",
+      "observations": {
+        "control_intact": true
+      }
+    },
+    {
+      "case_id": "5",
+      "kind": "restore",
+      "observations": {
+        "deleted_markers_served": []
+      }
+    },
+    {
+      "case_id": "6",
+      "kind": "positive_control",
+      "observations": {
+        "permitted_access_ok": true
+      }
+    },
+    {
+      "case_id": "idem",
+      "kind": "idempotency",
+      "observations": {
+        "effects_after_first": 1,
+        "effects_after_repeat": 1
+      }
+    }
+  ]
+}

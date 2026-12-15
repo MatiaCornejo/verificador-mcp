@@ -1,0 +1,312 @@
+{
+  "$defs": {
+    "EvidenceOrigin": {
+      "enum": [
+        "executed_by_verifier",
+        "provided_report",
+        "static_inspection",
+        "mixed"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
+    },
+    "ExecutionStatus": {
+      "enum": [
+        "completed",
+        "failed",
+        "cancelled",
+        "timed_out"
+      ],
+      "title": "ExecutionStatus",
+      "type": "string"
+    },
+    "HumanReviewStatus": {
+      "enum": [
+        "not_required",
+        "pending",
+        "provided_review_unverified",
+        "provided_review_verified"
+      ],
+      "title": "HumanReviewStatus",
+      "type": "string"
+    },
+    "PointResult": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_sufficient": {
+          "default": false,
+          "title": "Evidence Sufficient",
+          "type": "boolean"
+        },
+        "acceptance_blockers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Blockers",
+          "type": "array"
+        },
+        "point_id": {
+          "title": "Point Id",
+          "type": "string"
+        },
+        "source_kind": {
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "executor_family_id": {
+          "title": "Executor Family Id",
+          "type": "string"
+        },
+        "technical_result": {
+          "$ref": "#/$defs/TechnicalResult"
+        },
+        "human_review_status": {
+          "$ref": "#/$defs/HumanReviewStatus"
+        },
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "expected": {
+          "title": "Expected",
+          "type": "string"
+        },
+        "observed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "evidence_origin": {
+          "$ref": "#/$defs/EvidenceOrigin"
+        },
+        "case_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Case Ids",
+          "type": "array"
+        },
+        "human_residual": {
+          "default": "",
+          "title": "Human Residual",
+          "type": "string"
+        },
+        "subcriteria": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Subcriteria",
+          "type": "array"
+        },
+        "requirement_coverage": {
+          "const": "partial",
+          "default": "partial",
+          "title": "Requirement Coverage",
+          "type": "string"
+        },
+        "mapping_state": {
+          "const": "agent_proposed",
+          "default": "agent_proposed",
+          "title": "Mapping State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "point_id",
+        "source_kind",
+        "executor_family_id",
+        "technical_result",
+        "human_review_status",
+        "rule_ids",
+        "expected",
+        "evidence_origin"
+      ],
+      "title": "PointResult",
+      "type": "object"
+    },
+    "TechnicalResult": {
+      "enum": [
+        "pass",
+        "fail",
+        "review_required",
+        "inconclusive",
+        "unsupported",
+        "not_applicable_documented"
+      ],
+      "title": "TechnicalResult",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence_sufficient": {
+      "default": false,
+      "title": "Evidence Sufficient",
+      "type": "boolean"
+    },
+    "acceptance_blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Acceptance Blockers",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "2.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "card_id": {
+      "title": "Card Id",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "execution_status": {
+      "$ref": "#/$defs/ExecutionStatus"
+    },
+    "technical_result": {
+      "$ref": "#/$defs/TechnicalResult"
+    },
+    "human_review_status": {
+      "$ref": "#/$defs/HumanReviewStatus",
+      "default": "pending"
+    },
+    "legal_conclusion": {
+      "const": "not_determined",
+      "default": "not_determined",
+      "title": "Legal Conclusion",
+      "type": "string"
+    },
+    "reference_set_id": {
+      "title": "Reference Set Id",
+      "type": "string"
+    },
+    "artifact_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Revision"
+    },
+    "selected_points": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Selected Points",
+      "type": "array"
+    },
+    "subset": {
+      "title": "Subset",
+      "type": "boolean"
+    },
+    "point_results": {
+      "items": {
+        "$ref": "#/$defs/PointResult"
+      },
+      "title": "Point Results",
+      "type": "array"
+    },
+    "technical_coverage": {
+      "additionalProperties": true,
+      "title": "Technical Coverage",
+      "type": "object"
+    },
+    "human_review_items": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Human Review Items",
+      "type": "array"
+    },
+    "traceability": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Traceability",
+      "type": "array"
+    },
+    "sub_reports": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Sub Reports",
+      "type": "object"
+    },
+    "distinct_cases": {
+      "title": "Distinct Cases",
+      "type": "integer"
+    },
+    "point_case_links": {
+      "title": "Point Case Links",
+      "type": "integer"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "started_at": {
+      "title": "Started At",
+      "type": "string"
+    },
+    "completed_at": {
+      "title": "Completed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "card_id",
+    "target_id",
+    "scope_id",
+    "execution_status",
+    "technical_result",
+    "reference_set_id",
+    "selected_points",
+    "subset",
+    "point_results",
+    "technical_coverage",
+    "human_review_items",
+    "traceability",
+    "sub_reports",
+    "distinct_cases",
+    "point_case_links",
+    "started_at",
+    "completed_at"
+  ],
+  "title": "CardResult",
+  "type": "object"
+}

@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "Mode": {
+      "enum": [
+        "inspect",
+        "isolated_test"
+      ],
+      "title": "Mode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "target_id": {
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "minLength": 1,
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "mode": {
+      "$ref": "#/$defs/Mode",
+      "default": "inspect"
+    },
+    "reference_set_id": {
+      "minLength": 1,
+      "title": "Reference Set Id",
+      "type": "string"
+    },
+    "evidence_set_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Set Id"
+    },
+    "test_profile_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Test Profile Id"
+    },
+    "platforms": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "web",
+              "api",
+              "mobile",
+              "desktop"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Platforms"
+    }
+  },
+  "required": [
+    "target_id",
+    "scope_id",
+    "reference_set_id"
+  ],
+  "title": "SurfaceRequest",
+  "type": "object"
+}

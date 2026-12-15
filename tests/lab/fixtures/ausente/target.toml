@@ -1,0 +1,16 @@
+target_id = "aplicacion-ejemplo"
+repository_root = "./application"
+reference_root = "./references"
+evidence_input_root = "./test-evidence"
+reports_root = "/resultados"
+environment = "isolated_test"
+platforms = ["web", "api"]
+active_tests_enabled = false
+test_profile_ids = []
+project_analysis_enabled = true
+report_scopes = ["scope1"]
+
+[surface_assertions.API02.isolation]
+"M05.CROSS_SUBJECT_ACCESS" = ["a"]
+[surface_assertions.WEB02.isolation]
+"M05.CROSS_SUBJECT_ACCESS" = ["a-web"]

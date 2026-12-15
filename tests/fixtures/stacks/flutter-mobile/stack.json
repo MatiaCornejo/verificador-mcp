@@ -1,0 +1,44 @@
+{
+ "platforms": [
+  "mobile"
+ ],
+ "reference": {
+  "PII": {
+   "field_keywords": [
+    {
+     "keyword": "email",
+     "pii_type": "EMAIL",
+     "confidence": "media"
+    },
+    {
+     "keyword": "full_name",
+     "pii_type": "NAME",
+     "confidence": "media"
+    }
+   ],
+   "patterns": {},
+   "allowlist": {}
+  },
+  "M01": {
+   "inventory": [],
+   "destinations": [],
+   "allowed_permissions": [
+    "android.permission.INTERNET"
+   ]
+  },
+  "M06": {
+   "device_backup_allowed": false
+  }
+ },
+ "defects": [
+  "M01.UNREGISTERED_PERMISSION",
+  "M02.PERSONAL_DATA_IN_LOG_CALL",
+  "M06.DEVICE_BACKUP_ENABLED",
+  "M11.EMBEDDED_SECRET"
+ ],
+ "unanalyzed": [],
+ "variants": [
+  "correct",
+  "defective"
+ ]
+}

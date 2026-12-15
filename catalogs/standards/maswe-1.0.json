@@ -1,0 +1,1297 @@
+{
+ "standard": "OWASP_MASWE",
+ "edition": "1.0",
+ "origin": "compliance-security",
+ "license": "CC BY-SA 4.0 (OWASP)",
+ "sources": [
+  {
+   "path": "MASWE 1.0/MASVS-AUTH/MASWE-0018.md",
+   "sha256": "f979239c06b8f49e0587afeaee8235e47e48850547cf7fd907955e625d01dfa0"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-AUTH/MASWE-0019.md",
+   "sha256": "cbd578537c66ae9d82c8a6bd06f225851ceeb0229545196b1c20203a0d296425"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-AUTH/MASWE-0020.md",
+   "sha256": "cf6bd3da583d59a115c90043516ed6b190f98cf399519ded5949cb4cb68e28dd"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-AUTH/MASWE-0021.md",
+   "sha256": "e1e2fed794366ad03ff12cedb344da8e7624f51f40b882ab070dafc3f82bd6bb"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-AUTH/MASWE-0022.md",
+   "sha256": "2f38bb736ae12d8598db9c21441d8972c26bed10b3bea44022c69fa0c5e09003"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-AUTH/MASWE-0023.md",
+   "sha256": "94ec47a8884bfd22eda8fd54ddd286fd1378eff9cf9c40ec6716f16d3b5f22c5"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-AUTH/MASWE-0024.md",
+   "sha256": "6de1da703a59e885b87219e22a1c69cde1e26b9d211cd7958a40b26285f09f30"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-AUTH/MASWE-0025.md",
+   "sha256": "4e4c0a8a5130149aa54b151e05d4978381da54b0e03f283444298567997ac3af"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0041.md",
+   "sha256": "890ab1598cbd178e8b85829c7ea436e577fc92478c14ffd185f5da0b554038c9"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0042.md",
+   "sha256": "d4b77314c2fa5511179d1fdf9cace38281a4ef91d8c1445e9b6c0e956f680333"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0043.md",
+   "sha256": "7a07e5e32ca1115460ef35a95ce87bf53d1a391ff92a5d1ee5b503184a7635a3"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0044.md",
+   "sha256": "526e740c2c5c1b1d980005690b7092b3799c6bad43a46c793b68568227da326f"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0045.md",
+   "sha256": "3b71ef9c99b80279af541e6ae3a70a775e8c778058fd10d7ae6333ed554435b8"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0046.md",
+   "sha256": "fd6ebdca3ded6286604e4e3ba4a154252891377e3608971fb077162094d6f622"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0047.md",
+   "sha256": "00a7b5dd6e0cb53949ab92c5d4cc320c2a998e27f6cd47ae6dbbaca86bc99dc0"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0048.md",
+   "sha256": "e708e0b30bf1f14d3940ffa1d3e1dfb317174ef15b6fcee78359eff2b3c7a331"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0049.md",
+   "sha256": "bface2b3e8eb9b64f37893f56aaee05011da245168b815f7735420260102190c"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CODE/MASWE-0050.md",
+   "sha256": "118e16a87fd6f32df8873ee497fe01139002091a6158783d0e8cef7387a551e2"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0007.md",
+   "sha256": "79de3a493da4bdc585c404779aeede8f9c0e5fe1b7dc09c14c7f3e2f31a23631"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0008.md",
+   "sha256": "b749c2db27058f8dcc40522c522b0098ebfdb235838a70786d9a50bf30ea62f2"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0009.md",
+   "sha256": "fc93eb6d5e4bee2a0ce7fc8d2749d47b8330cc4d49d54019988711e89be9966d"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0010.md",
+   "sha256": "a83509d87f0944df7e67b8e04c3d92805e34e8a97cc5ecbd2e067c090071e31a"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0011.md",
+   "sha256": "a2f24a82a0e5bd4b28c199c52455dc154df6bfdbc5c7af5eef3fb6c10e8e1713"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0012.md",
+   "sha256": "6294e1303212bbe6225a94de31f9b4f79c623473b6cd4384df00ef54ac130180"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0013.md",
+   "sha256": "c4a22a483cc56d5df66ae36ae8eae44e47f3d76116f33514a090570e8162d854"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0014.md",
+   "sha256": "4d96127080ec3b7e29074843f890ad8e2a473d61859e75018d13bb72729f8f0d"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0015.md",
+   "sha256": "9562bb32de4d5ea85cd620e8f0258138f40df2f0cad149913ca5f181ba61f337"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0016.md",
+   "sha256": "4e4b2d69901d397524f3daa972cdc5ddf4260618f9084084b7af934ee4a6fc80"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-CRYPTO/MASWE-0017.md",
+   "sha256": "97636be5d2c32fcc4b9c70242a9b2a600d78e996f84d871247190d1d51a95ad6"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-NETWORK/MASWE-0026.md",
+   "sha256": "99e5ed0827dcfc144efe8f410d4139e6bbfe5433deca19afa40d0de7bfb36a6d"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-NETWORK/MASWE-0027.md",
+   "sha256": "11afc394678202b63ed2b28a7bc5fc97e45dc5553b4c28219a0aa4411acb636e"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-NETWORK/MASWE-0028.md",
+   "sha256": "97a7b939610ff8ce76f17247d20f3dc707833982aca0501d177080c6f8cff330"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0029.md",
+   "sha256": "5e5dcbeba4543477a9031f207124a06bb28e7152039aa71d63ab1c42af5fcca0"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0030.md",
+   "sha256": "5329977a09b17e06d8d960eea4801294bc92f9ee292f04548efd5086cb97a9f1"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0031.md",
+   "sha256": "65c7c3b787e3ffa258d4d07cb5e72a1789abbb08441cc849c78adcb1bd58f181"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0032.md",
+   "sha256": "e60939c31543a8a04f3fe3981b2385a586ad5c0dec1f87853df4c6e7458f4652"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0033.md",
+   "sha256": "cd401522f15fde5988caa47e24d44069dfd59429cf665fe1cae067ba0eba69dc"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0034.md",
+   "sha256": "94f096e24a6c87eace0009e029d355f18c0391b378add9198ddb98eb13ac10ff"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0035.md",
+   "sha256": "6d0d5fba4a10219db0c5e7e22fee4e3998544b2058cccde43a80387e787e5f7f"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0036.md",
+   "sha256": "7ee4fef87d1b8d23e23d00e0bf47b4809b501b2d92444d4e105bda2d68242f9d"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0037.md",
+   "sha256": "d5a57f31ae0429fbd42f5ec13a5bc5e5041426c2422e037bd7d5a937b28241b7"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0038.md",
+   "sha256": "b2c12e8c07f671208dd04a5018362e8797483d905fd74502c116e44f7c675ebe"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0039.md",
+   "sha256": "60978832bc3c952371ece0ec3c56e795da0b112979880fa00deffa7406ad3b0c"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PLATFORM/MASWE-0040.md",
+   "sha256": "93d48a0d530ca3f594afe0958920d669119ef93397ca265dfcf2af107e5b7044"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0066.md",
+   "sha256": "2dbdd487ed11ddbed2aaf85c06cd2645b49785da4a7cc6d710728b9f58141a53"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0067.md",
+   "sha256": "f595b5d77c27d9d96021984b6192bcd0d7dc839f74b29fc4d2d712e30fe32bfd"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0068.md",
+   "sha256": "e605fcd7a6f01c1902fcd4fa0638f54e5edc5b529de01cf979228975fee93f28"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0069.md",
+   "sha256": "71217194474f2449190cdfe4e5fed8cd9c4ceab1c6f32ebe8e918b1d1f7d9b17"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0070.md",
+   "sha256": "b9d67faa12b64c2e37549c9a521d87af1e382304fd0908e6ce51d618892aa87d"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0071.md",
+   "sha256": "15fb84c4d0ca62c02327e0872ea588c8fd0d8a769f4452cf13022a27fa058517"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0072.md",
+   "sha256": "e340e7b99b65c3f37ac11cef6db26ce57fea5d54de8b44a9cf0fb8244be0d4ec"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0073.md",
+   "sha256": "de10233f6a2f476e7ca0a8c3539ce4d64e0dce54787e095dcb8937869b18d32d"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0074.md",
+   "sha256": "c16987e2a1e32c908af075debaa0a1e5c6f29138be6c12f1ffb91d6d537cb044"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0075.md",
+   "sha256": "4671de6a686ff47a0a1fe21618954115c5884f6cf6763804b4e037d531e64b79"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0076.md",
+   "sha256": "456d3e5aa5feddd644cde815517b0b841c89fcf35b330e46801de478bcc33559"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0077.md",
+   "sha256": "37e2406f7575d31bff457d1c3467dcbd5d7069eaa6285874afe8e66361074a14"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-PRIVACY/MASWE-0078.md",
+   "sha256": "525ceefa4dd48f4c04cd951faed37915d61dac7f907c80796bb9b367823df9de"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0051.md",
+   "sha256": "0d6164fe955ce377c2098ff825e9ec8c37d65e71747c271f0b9e9f2409f74541"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0052.md",
+   "sha256": "5dedbbf737b6f0fd0980a2b9b0d37f6723c59e2328c1fbf4334dc35461ab8af8"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0053.md",
+   "sha256": "42e383e89b7ecf38187696904195f15e2a6a6c0b8c9e64c3fce80a8fa8a39e11"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0054.md",
+   "sha256": "476a10bf9b8ac63df91352ae3289161389c5a63a0cde24191ae893a7992380f3"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0055.md",
+   "sha256": "66edaa6757d81a6e3b5aeaeb1b9709f60abe6f400ed76fdabd0346c0de686cfa"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0056.md",
+   "sha256": "e96066f0f062c38ffc679ab81287ff9cc29ea88c359f6336c6591a647bdecbf3"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0057.md",
+   "sha256": "9d67edb9d65ff23c6d2269b5e0e98ae06ff30011376fc58983810f0dcad52582"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0058.md",
+   "sha256": "822017f211bb62dc7424a924983456363ca22a8bf328bd84f139026ad451fdf2"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0059.md",
+   "sha256": "62861c802adf072e40bcac3dc613a04462d65334bf62af072ba5c1f2ad2e0321"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0060.md",
+   "sha256": "e4726f87af24108966286a00a386e42a56527373512842226a14fbd8d8a7f43b"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0061.md",
+   "sha256": "27504ef0bd034c53446d3564b70cc1756cb9a1f4eebcbcec59690a07c4f7abe5"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0062.md",
+   "sha256": "d760b2d432160572d9808528a15c840ef5c5ec0c2f212735683746beb00242c0"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0063.md",
+   "sha256": "3f16ebb7107916317e645141b1fc4f7d2ae7a1a8abc9d485896f875d3e71d899"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0064.md",
+   "sha256": "78789c386500b44f2334c10e2748771653bdb538dcf1f7d33b60fcbc53e2f6c7"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0065.md",
+   "sha256": "b6c6eae385ba6f4ae9c74f7370a5f51dd5da87db91b5583a9d6beec8a5200cb2"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-STORAGE/MASWE-0001.md",
+   "sha256": "7fce7e234b53272a742bb84b513a101e801ba31e4222b67e4b04d4d8683850e2"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-STORAGE/MASWE-0002.md",
+   "sha256": "6a51cee756b2fd7f5f02d19a9c72e4542529aef864edc48b9c2fe78a915f6890"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-STORAGE/MASWE-0003.md",
+   "sha256": "be1c96a113233ae8bd0c25a5fe38b829ab9122e8b323b3d2aa18d8428d98c461"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-STORAGE/MASWE-0004.md",
+   "sha256": "77cb279ed0e5ed00ba9b9111de53b0d18fcd667419d34e3bc7547db3f04bd5cd"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-STORAGE/MASWE-0005.md",
+   "sha256": "ff494ca12b37b89cd3ce7ff05940033be811d1cb0641b75a0ea1facd96a32bf4"
+  },
+  {
+   "path": "MASWE 1.0/MASVS-STORAGE/MASWE-0006.md",
+   "sha256": "1edf014fa3f697a9e27b7550beb1e2b144b078819b181e6befb468d1ea907d98"
+  }
+ ],
+ "count": 78,
+ "entries": [
+  {
+   "id": "MASWE-0018",
+   "title": "Lack of Authentication or Authorization on App Components",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-AUTH-1",
+    "MASVS-PLATFORM-1",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-AUTH/MASWE-0018.md"
+  },
+  {
+   "id": "MASWE-0019",
+   "title": "Lack of Auto-fill Support for Credential Providers",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-AUTH-1",
+    "MASVS-AUTH-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-AUTH/MASWE-0019.md"
+  },
+  {
+   "id": "MASWE-0020",
+   "title": "Local Authentication Can Be Bypassed",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-AUTH-2",
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-AUTH/MASWE-0020.md"
+  },
+  {
+   "id": "MASWE-0021",
+   "title": "Fallback to Non-biometric Credentials Allowed for Sensitive Transactions",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-AUTH-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-AUTH/MASWE-0021.md"
+  },
+  {
+   "id": "MASWE-0022",
+   "title": "Crypto Keys Not Invalidated on New Biometric Enrollment",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-AUTH-2",
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-AUTH/MASWE-0022.md"
+  },
+  {
+   "id": "MASWE-0023",
+   "title": "Step-Up Authentication Not Implemented for Sensitive Actions",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-AUTH-3",
+    "MASVS-PLATFORM-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-AUTH/MASWE-0023.md"
+  },
+  {
+   "id": "MASWE-0024",
+   "title": "Sensitive Data Accessible After Session Termination",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-AUTH-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-AUTH/MASWE-0024.md"
+  },
+  {
+   "id": "MASWE-0025",
+   "title": "Lack of Non-Repudiation for Critical Actions",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-AUTH-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-AUTH/MASWE-0025.md"
+  },
+  {
+   "id": "MASWE-0041",
+   "title": "Running on a Recent Platform Version Not Ensured",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0041.md"
+  },
+  {
+   "id": "MASWE-0042",
+   "title": "Latest Platform Version Not Targeted",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0042.md"
+  },
+  {
+   "id": "MASWE-0043",
+   "title": "Enforced Updating Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0043.md"
+  },
+  {
+   "id": "MASWE-0044",
+   "title": "Dependencies with Known Vulnerabilities",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0044.md"
+  },
+  {
+   "id": "MASWE-0045",
+   "title": "Compiler-Provided Security Features Not Used",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-3",
+    "MASVS-CODE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0045.md"
+  },
+  {
+   "id": "MASWE-0046",
+   "title": "Use of Deprecated APIs or Functionality",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-3",
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0046.md"
+  },
+  {
+   "id": "MASWE-0047",
+   "title": "Using Non-Standard APIs for Security-Critical Functionality",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-3",
+    "MASVS-AUTH-1",
+    "MASVS-CRYPTO-1",
+    "MASVS-NETWORK-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0047.md"
+  },
+  {
+   "id": "MASWE-0048",
+   "title": "Malicious Code Included in the App",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0048.md"
+  },
+  {
+   "id": "MASWE-0049",
+   "title": "Unsafe Dynamic Code Loading",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0049.md"
+  },
+  {
+   "id": "MASWE-0050",
+   "title": "Unsafe Handling of Untrusted Data",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CODE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CODE/MASWE-0050.md"
+  },
+  {
+   "id": "MASWE-0007",
+   "title": "Improper Encryption",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-1",
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0007.md"
+  },
+  {
+   "id": "MASWE-0008",
+   "title": "Improper Hashing",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0008.md"
+  },
+  {
+   "id": "MASWE-0009",
+   "title": "Improper Use of Message Authentication Code (MAC)",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-1",
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0009.md"
+  },
+  {
+   "id": "MASWE-0010",
+   "title": "Improper Generation of Cryptographic Signatures",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-1",
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0010.md"
+  },
+  {
+   "id": "MASWE-0011",
+   "title": "Improper Verification of Cryptographic Signature",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0011.md"
+  },
+  {
+   "id": "MASWE-0012",
+   "title": "Improper Random Number Generation",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0012.md"
+  },
+  {
+   "id": "MASWE-0013",
+   "title": "Improper Cryptographic Key Generation",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0013.md"
+  },
+  {
+   "id": "MASWE-0014",
+   "title": "Improper Cryptographic Key Derivation",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0014.md"
+  },
+  {
+   "id": "MASWE-0015",
+   "title": "Cryptographic Key Rotation Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0015.md"
+  },
+  {
+   "id": "MASWE-0016",
+   "title": "Cryptographic Key Access Not Restricted",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-2",
+    "MASVS-AUTH-2",
+    "MASVS-AUTH-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0016.md"
+  },
+  {
+   "id": "MASWE-0017",
+   "title": "Device Secure Lock Not Enforced",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-CRYPTO/MASWE-0017.md"
+  },
+  {
+   "id": "MASWE-0026",
+   "title": "Network Traffic Not Encrypted",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-NETWORK-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-NETWORK/MASWE-0026.md"
+  },
+  {
+   "id": "MASWE-0027",
+   "title": "Insecure Certificate Validation",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-NETWORK-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-NETWORK/MASWE-0027.md"
+  },
+  {
+   "id": "MASWE-0028",
+   "title": "Insecure Identity Pinning",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-NETWORK-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-NETWORK/MASWE-0028.md"
+  },
+  {
+   "id": "MASWE-0029",
+   "title": "Insecure Deep Links",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-1",
+    "MASVS-STORAGE-2",
+    "MASVS-CODE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0029.md"
+  },
+  {
+   "id": "MASWE-0030",
+   "title": "Improper Use of the Clipboard",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-1",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0030.md"
+  },
+  {
+   "id": "MASWE-0031",
+   "title": "Allowing Untrusted App Extensions",
+   "platform": [
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-1",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0031.md"
+  },
+  {
+   "id": "MASWE-0032",
+   "title": "Insecure Intents",
+   "platform": [
+    "android"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-1",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0032.md"
+  },
+  {
+   "id": "MASWE-0033",
+   "title": "Sensitive Native Functionality Exposed in WebViews",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-2",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0033.md"
+  },
+  {
+   "id": "MASWE-0034",
+   "title": "WebViews Allow Access to Local Resources with Untrusted Content",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-2",
+    "MASVS-STORAGE-2",
+    "MASVS-CODE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0034.md"
+  },
+  {
+   "id": "MASWE-0035",
+   "title": "WebViews Loading Untrusted Content",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-2",
+    "MASVS-CODE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0035.md"
+  },
+  {
+   "id": "MASWE-0036",
+   "title": "Unnecessary Exposure of Sensitive Data via the User Interface",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-3",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0036.md"
+  },
+  {
+   "id": "MASWE-0037",
+   "title": "Unnecessary Exposure of Sensitive Data via Notifications",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-3",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0037.md"
+  },
+  {
+   "id": "MASWE-0038",
+   "title": "Insufficient Protection of Sensitive Data from Screenshots or Screen Recordings",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-3",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0038.md"
+  },
+  {
+   "id": "MASWE-0039",
+   "title": "App Vulnerable to Overlay Attacks",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-3",
+    "MASVS-CODE-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0039.md"
+  },
+  {
+   "id": "MASWE-0040",
+   "title": "Sensitive Data Leaked via Accessibility Services",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PLATFORM-3",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PLATFORM/MASWE-0040.md"
+  },
+  {
+   "id": "MASWE-0066",
+   "title": "Inadequate Permission Management",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0066.md"
+  },
+  {
+   "id": "MASWE-0067",
+   "title": "Lack of Anonymization or Pseudonymisation Measures",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0067.md"
+  },
+  {
+   "id": "MASWE-0068",
+   "title": "Incorrect Use of Identifiers for User Tracking",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0068.md"
+  },
+  {
+   "id": "MASWE-0069",
+   "title": "Usage of Non-Privacy-Preserving Functionality",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0069.md"
+  },
+  {
+   "id": "MASWE-0070",
+   "title": "Inadequate Awareness for Privacy Relevant Actions",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0070.md"
+  },
+  {
+   "id": "MASWE-0071",
+   "title": "Inadequate Defaults for Privacy Relevant Actions",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0071.md"
+  },
+  {
+   "id": "MASWE-0072",
+   "title": "Inadequate Privacy Policy",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0072.md"
+  },
+  {
+   "id": "MASWE-0073",
+   "title": "Inadequate Data Collection Declarations",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-3",
+    "MASVS-PRIVACY-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0073.md"
+  },
+  {
+   "id": "MASWE-0074",
+   "title": "Inadequate Tracking Domains Declarations",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0074.md"
+  },
+  {
+   "id": "MASWE-0075",
+   "title": "Non-Reproducible Builds",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0075.md"
+  },
+  {
+   "id": "MASWE-0076",
+   "title": "Lack of Proper Data Management Controls",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0076.md"
+  },
+  {
+   "id": "MASWE-0077",
+   "title": "Inadequate Data Visibility Controls",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0077.md"
+  },
+  {
+   "id": "MASWE-0078",
+   "title": "Inadequate or Ambiguous User Consent Mechanisms",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-PRIVACY-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-PRIVACY/MASWE-0078.md"
+  },
+  {
+   "id": "MASWE-0051",
+   "title": "Root/Jailbreak Detection Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-1",
+    "MASVS-RESILIENCE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0051.md"
+  },
+  {
+   "id": "MASWE-0052",
+   "title": "App Virtualization Environment Detection Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0052.md"
+  },
+  {
+   "id": "MASWE-0053",
+   "title": "Emulated or Virtual Device Detection Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-1",
+    "MASVS-RESILIENCE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0053.md"
+  },
+  {
+   "id": "MASWE-0054",
+   "title": "Device Attestation Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0054.md"
+  },
+  {
+   "id": "MASWE-0055",
+   "title": "Malware Detection Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0055.md"
+  },
+  {
+   "id": "MASWE-0056",
+   "title": "App Attestation Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0056.md"
+  },
+  {
+   "id": "MASWE-0057",
+   "title": "App Resources Integrity Not Verified",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-2",
+    "MASVS-CODE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0057.md"
+  },
+  {
+   "id": "MASWE-0058",
+   "title": "Runtime Code Integrity Not Verified",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0058.md"
+  },
+  {
+   "id": "MASWE-0059",
+   "title": "Code Obfuscation Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0059.md"
+  },
+  {
+   "id": "MASWE-0060",
+   "title": "Resource Obfuscation Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0060.md"
+  },
+  {
+   "id": "MASWE-0061",
+   "title": "Debug Artifacts Not Removed",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-3"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0061.md"
+  },
+  {
+   "id": "MASWE-0062",
+   "title": "No Application-Level Payload Encryption",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-3",
+    "MASVS-NETWORK-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0062.md"
+  },
+  {
+   "id": "MASWE-0063",
+   "title": "Debug Mechanisms Not Disabled",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-4",
+    "MASVS-PLATFORM-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0063.md"
+  },
+  {
+   "id": "MASWE-0064",
+   "title": "Debugger Detection Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0064.md"
+  },
+  {
+   "id": "MASWE-0065",
+   "title": "Dynamic Analysis Tools Detection Not Implemented",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-RESILIENCE-4"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-RESILIENCE/MASWE-0065.md"
+  },
+  {
+   "id": "MASWE-0001",
+   "title": "Sensitive Data Stored Unencrypted in Private Storage",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-STORAGE-1",
+    "MASVS-STORAGE-2",
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-STORAGE/MASWE-0001.md"
+  },
+  {
+   "id": "MASWE-0002",
+   "title": "Sensitive Data Stored Unencrypted Outside of Private Storage",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-STORAGE-1",
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-STORAGE/MASWE-0002.md"
+  },
+  {
+   "id": "MASWE-0003",
+   "title": "Cryptographic Keys Stored Outside of Platform Keystore",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-STORAGE-1",
+    "MASVS-CRYPTO-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-STORAGE/MASWE-0003.md"
+  },
+  {
+   "id": "MASWE-0004",
+   "title": "Sensitive Data Hardcoded in the App Package",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-STORAGE-1"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-STORAGE/MASWE-0004.md"
+  },
+  {
+   "id": "MASWE-0005",
+   "title": "Insertion of Sensitive Data into Logs",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-STORAGE/MASWE-0005.md"
+  },
+  {
+   "id": "MASWE-0006",
+   "title": "Sensitive Data Not Excluded From Backup",
+   "platform": [
+    "android",
+    "ios"
+   ],
+   "masvs_v2": [
+    "MASVS-STORAGE-2"
+   ],
+   "source_locator": "MASWE 1.0/MASVS-STORAGE/MASWE-0006.md"
+  }
+ ]
+}

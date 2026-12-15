@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "privacidad": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "verificador-mcp",
+        "verificador-mcp",
+        "--profile",
+        "/work/target.toml"
+      ]
+    }
+  }
+}

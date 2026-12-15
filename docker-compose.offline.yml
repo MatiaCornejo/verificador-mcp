@@ -1,0 +1,6 @@
+services:
+  verificador:
+    network_mode: none
+    environment:
+      GRYPE_DB_UPDATE: "false"
+      INSTALL_SCANNERS: "false"

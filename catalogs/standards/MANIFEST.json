@@ -1,0 +1,62 @@
+{
+ "generated_at": "2026-10-25T23:36:12Z",
+ "note": "Catálogos incluidos en la imagen y verificados localmente.",
+ "catalogs": {
+  "asvs-5.0.0.json": {
+   "standard": "OWASP_ASVS",
+   "edition": "5.0.0",
+   "origin": "compliance-security",
+   "count": 345,
+   "sha256": "856decd1ee1db431bd09bbd6483a3bf3ff0617703bc7a9986818a41004581c21"
+  },
+  "iso27001-2022.json": {
+   "standard": "ISO_27001",
+   "edition": "2022",
+   "origin": "compliance-security",
+   "count": 5,
+   "sha256": "e33072c2e2d77dd19779014035aaaab1347ee586288298858d89861d5ca47de3"
+  },
+  "iso27002-2022.json": {
+   "standard": "ISO_27002",
+   "edition": "2022",
+   "origin": "compliance-security",
+   "count": 17,
+   "sha256": "bd066307fb2fedafa222d0674971f0fea3697ded54e1a4ef113bacde177232bf"
+  },
+  "iso27034.json": {
+   "standard": "ISO_27034",
+   "edition": "referencia-del-proyecto",
+   "origin": "compliance-security",
+   "count": 2,
+   "sha256": "03762e4a9aedbf4b179031296799cebc28ea47ff305d9c927a5ed48e3293333b"
+  },
+  "masvs-2.1.0.json": {
+   "standard": "OWASP_MASVS",
+   "edition": "2.1.0",
+   "origin": "external",
+   "count": 24,
+   "sha256": "1ae44c6f6a4de9d9b3874a89ca9aad8f4233d2673a4ec79f032264f0a44c5607"
+  },
+  "maswe-1.0.json": {
+   "standard": "OWASP_MASWE",
+   "edition": "1.0",
+   "origin": "compliance-security",
+   "count": 78,
+   "sha256": "14b5654c2c02269fa4015a028ecb15b0cb641050d40487dbc8f042ad6f832357"
+  },
+  "tcasvs-5.0.2.json": {
+   "standard": "OWASP_TCASVS",
+   "edition": "5.0.2",
+   "origin": "external",
+   "count": 132,
+   "sha256": "8694ffa3168b811e606486127837039d205120d5b1091deb9021a919cfe0fe72"
+  },
+  "top10-2025.json": {
+   "standard": "OWASP_TOP10",
+   "edition": "2025",
+   "origin": "compliance-security",
+   "count": 10,
+   "sha256": "ed4264891c13572954a9c9f4e096236f4892045c232a1774bfc1da622f4ecd6c"
+  }
+ }
+}

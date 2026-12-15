@@ -1,0 +1,765 @@
+\chapter{Propuesta de solución}
+\label{chap:3}
+
+\textbf{Propósito.} Definir arquitectura, controles y verificaciones técnicas para aplicaciones web/\allowbreak API, escritorio y móviles que tratan datos personales. Esta guía no es asesoría jurídica ni certifica cumplimiento. Las decisiones de licitud, rol, excepciones, EIPD, respuestas a titulares y notificaciones requieren responsables humanos con autoridad. El software debe poder aplicar y evidenciar esas decisiones.
+
+\section{Alcance, supuestos y convenciones}
+El alcance comprende diseño, adquisición, desarrollo, construcción, configuración, despliegue, operación, mantenimiento y retiro de software. Incluye código, esquemas, APIs, colas, telemetría, archivos, cachés, respaldos, herramientas de soporte e integraciones. La organización puede ser responsable o mandatario/\allowbreak encargado según cada operación. El rol se determina por el tratamiento real, no por la titularidad del producto.
+
+Supuesto inicial: operación y alojamiento en Chile, sin transferencia internacional. Hay que comprobar también soporte remoto, subencargados, analítica, replicación y respaldos. La aparición de un flujo internacional activa C24 y obliga a una nueva decisión antes de habilitarlo. Se incluyen requisitos condicionales para salud, biometría, menores, geolocalización, perfilamiento, datos económicos y sector público para que el software los pueda tratar cuando aplique. No se presumen universales.
+
+La Ley 21.719 fue publicada el 13-12-2024 y su régimen general entra en vigor el 01-12-2026. Este documento, fechado antes de esa fecha, prepara la aplicación de la Ley 21.719. Para tratamientos previos también debe verificarse la ley vigente durante ese período. La BCN reporta modificaciones y texto consolidado con vigencia diferida. Antes de aprobar se revisarán instrucciones de la Agencia y reglas sectoriales posteriores. \cite{ley21719,ley21806,decreto662}
+
+En este capítulo se utiliza la Ley 21.719 como referencia principal. Salvo indicación expresa, los números de artículos que aparecen en las matrices y fichas corresponden a la numeración del texto de protección de datos personales que su artículo primero modifica. Las referencias al régimen transitorio se identifican por separado~\cite[artículo primero]{ley21719}.
+
+\begin{itemize}
+\item \textbf{L:} obligación legal, aplicable según sujeto, vigencia y hechos.
+\item \textbf{LC:} obligación legal condicionada a un rol, categoría, actividad o supuesto.
+\item \textbf{T:} implementación, criterio o gate propuesto aquí. No se atribuye textualmente a ley o ISO.
+\item \textbf{I:} estándar técnico que apoya la selección. No prueba por sí solo cumplimiento legal.
+\item \textbf{Pendiente:} falta decisión/\allowbreak evidencia. No equivale a conforme ni a no aplicable.
+\end{itemize}
+
+Las ediciones de referencia son ISO/\allowbreak IEC 27001:2022 y 27002:2022. ISO/\allowbreak IEC 27034-1:2011, -2:2015, -3:2018 y -5:2017. OWASP ASVS 5.0.0, MASVS 2.1.0 y TCASVS 5.0.2. La publicación oficial v5.0.2 de TCASVS se fija como línea base. Los identificadores deben consultarse en esa edición. ISO está protegido por derechos de autor: se citan identificadores y síntesis propias, sin reproducir texto normativo. \cite{iso27001,iso27002,iso27034p1,iso27034p2,iso27034p3,iso27034p5,owaspASVS2025,owaspMASVS,owaspTCASVS}
+
+\section{Arquitectura ONF / ANF / ASC}
+La Ley 21.719 es la fuente regulatoria principal del ONF, pero no constituye por sí sola todo el ONF. El marco organizacional incluye contexto, tratamientos, roles, fuentes, tecnología, políticas, procesos y biblioteca de controles. Las referencias ISO y OWASP son marcos de soporte técnico. El ANF selecciona controles para una aplicación y operación de tratamiento concreta. Cada ASC define actividad, responsable, entradas, criterio, método de verificación y evidencia.
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex,every node/.style={font=\small,align=center},
+caja/.style={draw=navy,fill=lite,rounded corners=2mm,line width=.8pt,minimum height=1.35cm,text width=3.7cm,inner sep=5pt},
+destacado/.style={caja,draw=greenx,fill=greenx!10},
+titulo/.style={font=\small\bfseries,text=navy,anchor=west,align=left},
+marco/.style={draw=navy,dashed,rounded corners=2mm,line width=.8pt},
+vinculo/.style={->,thick,draw=teal},retorno/.style={<->,thick,draw=greenx}]
+\node[titulo] at (0,.5) {NIVEL ORGANIZACIONAL};
+\draw[marco] (0,0) rectangle (15,-4.5);
+\node[titulo] at (.4,-.45) {ONF: marco normativo organizacional};
+\node[caja] (law) at (2.7,-1.7) {Ley 21.719 y\\otras fuentes};
+\node[caja] (biz) at (7.5,-1.7) {Contexto, tratamientos,\\roles y riesgos};
+\node[caja] (tech) at (12.3,-1.7) {ISO 27034, ISO 27k,\\OWASP y plataformas};
+\node[destacado,text width=8.4cm,minimum height=1.05cm] (lib) at (7.5,-3.45) {Biblioteca ASC versionada\\controles reutilizables y verificaciones};
+\draw[vinculo] (law.south)--($(lib.north)+(-2.4,0)$);
+\draw[vinculo] (biz.south)--(lib.north);
+\draw[vinculo] (tech.south)--($(lib.north)+(2.4,0)$);
+\draw[vinculo,line width=1.2pt] (4,-4.5)--(4,-5.9);
+\node[font=\footnotesize,text=teal,text width=3cm] at (2.3,-5.15) {selección por tratamiento};
+\draw[retorno,line width=1.2pt] (11,-4.5)--(11,-5.9);
+\node[font=\footnotesize,text=greenx,text width=3.4cm] at (13,-5.15) {evidencia y mejora};
+\draw[marco] (0,-5.9) rectangle (15,-10);
+\node[titulo] at (.4,-6.35) {NIVEL DE APLICACIÓN / TRATAMIENTO};
+\node[destacado,text width=4.5cm,minimum height=1.6cm] (anf) at (4,-8.1) {ANF\\perfil, arquitectura,\\riesgo y aplicabilidad};
+\node[caja,fill=navy,text=white,text width=4.5cm,minimum height=1.6cm] (asmp) at (11,-8.1) {ISO 27034-3: A1 a A5\\seleccionar, implementar\\y verificar controles};
+\draw[vinculo,line width=1.2pt] (anf.east)--(asmp.west);
+\node[font=\footnotesize,text=navy] at (7.5,-9.45) {ASC: responsable + actividad + criterio + prueba + evidencia};
+\end{tikzpicture}}
+\captionsetup{hypcap=false}
+\captionof{figure}{Arquitectura propuesta del ONF y el ANF. Fuente: Elaboración propia.}
+\label{fig:onf_anf_propuesta}
+\end{center}
+
+\subsection{Fases y puntos de decisión}
+Las etiquetas A1 a A5 organizan las actividades de gestión por aplicación tomando como referencia ISO/\allowbreak IEC 27034-3. Gates y artefactos son propuestas internas, no requisitos textuales de la norma. Los procesos organizacionales de ISO/\allowbreak IEC 27034-2 establecen, implementan, siguen, mejoran y auditan el ONF. \cite{iso27034p2,iso27034p3}
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.08\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.2\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.44\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep\relax}}
+\caption{Actividades, salidas y puntos de decisión del procedimiento. Fuente: Elaboración propia.}\label{tab:fases_programa}\\
+\toprule Fase & Anclaje & Acción y salida & Gate interno\\
+\midrule\endfirsthead
+\toprule Fase & Anclaje & Acción y salida & Gate interno\\
+\midrule\endhead
+O0 & ONF & Mandato, fuentes, roles, inventario inicial y biblioteca ASC versionada. & G0: alcance y dueños asignados.\\
+A1 & 27034-3, requisitos & Datos, titulares, fin, rol, fuente, sistemas, destinos, retención, proveedor y plataforma. & G1: ningún flujo desconocido.\\
+A2 & 27034-3, riesgo & Riesgo a titulares y seguridad, filtro EIPD, confianza objetivo. & G2: evaluación previa si corresponde.\\
+A3 & 27034-3, ANF & Selección ASC, perfiles OWASP, criterios, responsables, pruebas y evidencia. & G3: trazabilidad por requisito.\\
+A4 & 27034-3, implementación & Adquirir, desarrollar, configurar, desplegar y operar controles. & G4: release y entorno identificados.\\
+A5 & 27034-3, verificación & Pruebas automáticas, asistidas y manuales, remediación y dictamen. & G5: alcance probado y límites expresos.\\
+O6 & ONF, mejora & Revisar cambios, incidentes, eficacia y nuevas fuentes. & Reabrir ANF por cambio material.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Proceso de aplicabilidad legal}
+La unidad de análisis es cada operación de tratamiento, no el nombre del sistema. Para cada obligación guardar fuente/\allowbreak artículo, sujeto, vigencia, supuesto, rol, finalidad, población, categoría de datos, decisión sí/\allowbreak no/\allowbreak pendiente, razón, aprobador, aplicación, control, prueba y evidencia.
+
+\begin{enumerate}
+\item Detectar información relativa a personas identificadas o identificables, incluidos identificadores de dispositivo, datos derivados, logs, telemetría, respaldo y datasets de prueba.
+\item Determinar rol por tratamiento y quién define fines/\allowbreak medios. Un software puede ejecutar distintos roles y propósitos.
+\item Comprobar alcance territorial/\allowbreak material, sector, tipos de datos, población, volumen, terceros, transferencias y decisiones automatizadas.
+\item Registrar las exclusiones con hechos comprobables. Duda legal es Pendiente, no No aplica.
+\item Enlazar obligación con controles técnicos, actividades organizativas o ambos. El código puede aplicar una decisión aprobada, pero no crear base legal ni validez contractual.
+\end{enumerate}
+
+\subsection{Mapa de obligaciones y controles C01 a C27}
+L/\allowbreak LC y los artículos son resumen inicial derivado del borrador. Deben validarse con texto legal vigente para el tratamiento real. El tipo de verificación describe el papel posible del MCP, no una conclusión jurídica. La matriz resume las obligaciones establecidas mediante la Ley 21.719 y su régimen transitorio: \cite{ley21719,decreto662}.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.075\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.245\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.105\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.415\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.16\textwidth-2\tabcolsep\relax}}
+\caption{Mapa de obligaciones y verificaciones técnicas C01 a C27. Fuente: Elaboración propia.}\label{tab:obligaciones}\\
+\toprule ID & Materia / artículos del texto modificado por la Ley 21.719 & Clase & Resultado técnico que se debe verificar & Modo / esfuerzo\\
+\midrule\endfirsthead
+\toprule ID & Materia / artículos del texto modificado por la Ley 21.719 & Clase & Resultado técnico que se debe verificar & Modo / esfuerzo\\
+\midrule\endhead
+C01 & Alcance, datos, roles y principios, arts. 1, 1 bis, 2, 3 & L & Flujos, campos, datos inferidos, titulares, fines, roles, sistemas, entornos y destinos inventariados, cambio no registrado genera hallazgo. & S / alta\\
+C02 & Licitud y finalidad, arts. 3, 12 a 14 & L/\allowbreak LC & Cada operación enlaza finalidad y fundamento aprobado, purpose desconocido, vencido o secundario sin aprobación se bloquea. & M+prueba / alta\\
+C03 & Consentimiento/\allowbreak revocación, arts. 12, 16 & LC & Evento versionado y granular, revocación corta tratamientos sustentados en consentimiento y se propaga sin reactivación por evento antiguo. & S / media a alta\\
+C04 & Transparencia, arts. 3(g), 14 ter & L & Aviso accesible y versionado coincide con datos, fines, destinatarios y tratamientos, enlaces y versión comprobables. & S / media\\
+C05 & Minimización y privacidad por diseño/\allowbreak defecto, arts. 3(c), 14 quáter & L & DTO/\allowbreak esquema/\allowbreak respuesta incluyen sólo campos justificados, opciones opcionales desactivadas según diseño aprobado. & A+S / media\\
+C06 & Conservación, supresión, anonimización, arts. 3(c), 7, 14(d), 2(k)-(l) & L/\allowbreak LC & Retención por finalidad, eliminación/\allowbreak restricción en stores, restore no revive usos prohibidos. Hash/\allowbreak seudónimo no se marca anónimo. & S / alta\\
+C07 & Calidad y rectificación, arts. 3(d), 6, 11 & L & Rectificación propagada, réplica atrasada o evento antiguo no repone valor incorrecto. & A+S / media a alta\\
+C08 & Acceso y derechos, arts. 4 a 5, 10 a 11 & L/\allowbreak LC & Flujo registra ingreso original, identidad proporcional, datos/\allowbreak categorías, plazos, respuesta y entrega segura. & S+M / alta\\
+C09 & Supresión, oposición y bloqueo, arts. 7, 8, 8 ter, 11 & L/\allowbreak LC & Restricción evaluada por API, worker, batch, exportación y analítica, acción prohibida se deniega. & A+M / alta\\
+C10 & Portabilidad, art. 9 & LC & Si aplica, exportación estructurada e interoperable, autenticada, completa y sin datos ajenos, transmisión directa cuando sea técnicamente posible. & A+M / media a alta\\
+C11 & Confidencialidad y acceso, arts. 3(h), 14 bis, 15 bis & L & Autorización servidor por sujeto/\allowbreak objeto/\allowbreak campo/\allowbreak tenant/\allowbreak finalidad, mínimo privilegio, accesos de soporte trazables. & A+S / media\\
+C12 & Seguridad y eficacia, arts. 14 quinquies, 14 septies & L & Medidas según riesgo, evaluación regular de eficacia, hallazgos y corrección con evidencia. & Mixta / alta\\
+C13 & Vulneraciones e informes, arts. 14 sexies, 15 bis & LC & Detección, contención, cronología, datos/\allowbreak titulares aproximados y evidencia disponibles, responsables deciden reporte/\allowbreak destinatarios. & S+M / alta\\
+C14 & Cesión entre responsables, art. 15 & LC & Destino/\allowbreak finalidad no aprobados se bloquean o escalan, instrumento y base previos se revisan. & S+M / alta\\
+C15 & Encargados/\allowbreak subencargados, art. 15 bis & LC & Proveedor, instrucciones, scopes, accesos, ubicación, salida y borrado contrastados con contrato y configuración real. & Mixta / alta\\
+C16 & EIPD, art. 15 ter & LC & Gate impide iniciar operación si la evaluación previa exigible falta, personas deciden procedencia y suficiencia. & M+gate / alta\\
+C17 & Datos sensibles, arts. 2(g), 16 & LC & Clasificación y restricciones alcanzan datos explícitos e inferidos, fundamento/\allowbreak excepción se aprueba por persona. & S+M / alta\\
+C18 & Salud/\allowbreak perfil biológico, art. 16 bis & LC & Acceso, finalidad, urgencia, conservación y publicación aplican restricciones revisadas sectorialmente. & M+test / alta\\
+C19 & Biometría, art. 16 ter y remisiones & LC & Plantillas protegidas/\allowbreak minimizadas, no filtradas a logs y eliminables, fundamento y aviso comprobados. & S+M / alta\\
+C20 & Niños, niñas y adolescentes, art. 16 quáter & LC & Reglas de edad/\allowbreak representación ensayables, fronteras y excepciones definidas por revisión legal. & Mixta / alta\\
+C21 & Investigación/\allowbreak estadística/\allowbreak interés público, art. 16 quinquies & LC & Datos/\allowbreak finalidad segregados, reutilización para marketing bloqueada sin decisión nueva. & S+M / alta\\
+C22 & Geolocalización, art. 16 sexies & LC & Permiso, precisión, frecuencia, segundo plano, finalidad y SDK bajo mínimo aprobado. & A+S / media a alta\\
+C23 & Perfiles/\allowbreak decisiones automatizadas, arts. 5(f), 8 bis, 14 ter(l) & LC & Versión/\allowbreak modelo/\allowbreak lógica recuperables, revisión humana accesible por persona con autoridad. & Mixta / alta\\
+C24 & Transferencia internacional, arts. 27 a 29, 14 ter(h) & LC, no supuesto actual & Destino o egress internacional no aprobado bloqueado/\allowbreak alertado, si se activa, mecanismo y garantías se verifican antes. & A+M / alta\\
+C25 & Datos de obligaciones económicas, arts. 17 a 19 & LC & Reglas de elegibilidad, plazos y actualización verificables si existe ese tratamiento. & Mixta / alta\\
+C26 & Sector público/\allowbreak regímenes especiales, arts. 20 a 26, 54 a 56 & LC, perfil aparte & Si aplica, competencia/\allowbreak finalidad/\allowbreak regla pública y consultas por función evaluadas en perfil separado. & M+test / alta\\
+C27 & Prevención, arts. 48 a 53 y DS 662 & L prevención, LC modelo voluntario & Evidencia técnica soporta inventario, protocolos y riesgos, programa, delegado, reportes y certificación tienen gestión organizativa. & Mixta / alta\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Arquitectura técnica}
+No se exige microservicios. La propiedad requerida es que toda ruta de tratamiento aplique las decisiones y pueda dejar evidencia verificable. La política puede residir en módulo dentro del monolito o servicio común. API, base de datos, workers, exportadores, analítica y soporte son puntos de aplicación.
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex,node distance=7mm,every node/.style={font=\footnotesize,align=center},
+box/.style={draw=navy,fill=lite,rounded corners=2mm,text width=2.45cm,minimum height=1.05cm},
+hi/.style={box,draw=greenx,fill=greenx!10}]
+\node[box] (client) {Web / móvil /\\escritorio};
+\node[box,right=of client] (api) {API / aplicación};
+\node[hi,right=of api] (pep) {Punto de decisión\\y aplicación};
+\node[box,right=of pep] (data) {Datos, colas,\\cachés, copias};
+\node[box,below=of pep] (policy) {Finalidad, base,\\consentimiento, bloqueos};
+\node[box,below=of api] (rights) {Derechos: localizar,\\corregir, borrar};
+\node[box,below=of data] (evidence) {Evidencia mínima,\\alerta y auditoría};
+\draw[->,teal,thick] (client)--(api);
+\draw[->,teal,thick] (api)--(pep);
+\draw[->,teal,thick] (pep)--(data);
+\draw[<->,greenx,thick] (pep)--(policy);
+\draw[->,teal] (rights.north) -- ++(0,4mm) -| (data.south);
+\draw[->,teal] (pep)--(evidence);
+\draw[->,teal] (rights.south) |- ($(policy.south)+(0,-.5)$) -| (evidence.south);
+\end{tikzpicture}}
+\captionsetup{hypcap=false}
+\captionof{figure}{Puntos de aplicación de políticas y evidencia. Fuente: Elaboración propia.}
+\label{fig:arquitectura_tecnica}
+\end{center}
+
+Cada solicitud técnica de política considera actor/\allowbreak servicio, titular o scope seudónimo, finalidad, tratamiento, acción, recurso/\allowbreak campos, destino y versión de regla. La respuesta registra permitir/\allowbreak denegar, motivo y campos permitidos. No copia el dato íntegro al log. Un token autenticado no implica permiso por finalidad ni anula un bloqueo. Ante falla del catálogo, operaciones opcionales/\allowbreak exportaciones fallan cerrado. Modo degradado de una función esencial requiere decisión organizativa previa.
+
+El borrado usa orden idempotente, lista de destinos y confirmación por sistema. Incluye base primaria, réplicas, índices, cachés, objetos, colas, exportaciones y encargados. Para restaurar un respaldo, aplicar bloqueos/\allowbreak supresiones antes de reabrir acceso. Se comunica el estado real. No se declara borrado físico si sólo queda una copia expirada en ciclo. La anonimización requiere evaluar reidentificación. El hash no la acredita.
+
+\subsection{Perfiles específicos}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.17\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.43\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.4\textwidth-2\tabcolsep\relax}}
+\caption{Superficies y ensayos por plataforma. Fuente: Elaboración propia.}\label{tab:perfiles}\\
+\toprule Plataforma & Sitios a revisar & Ensayo mínimo\\
+\midrule\endfirsthead
+\toprule Plataforma & Sitios a revisar & Ensayo mínimo\\
+\midrule\endhead
+Web/\allowbreak API & Autorización por objeto/\allowbreak campo/\allowbreak tenant/\allowbreak finalidad, DTO, logs/\allowbreak tracing, APIs admin, exportación, workers, caché/\allowbreak CDN, TLS, SDK/\allowbreak analytics. & BOLA/\allowbreak IDOR y mass assignment, campos no autorizados, revocación/\allowbreak bloqueo durante worker, canarios PII en logs y errores.\\
+Desktop/\allowbreak thick client & Archivos/\allowbreak SQLite, cachés, crash dumps, clipboard, capturas, backups, IPC, permisos OS, secretos en binario, actualización y TLS. & Buscar PII/\allowbreak secretos en paquete/\allowbreak disco/\allowbreak log, manipular ID/\allowbreak rol local, validar certificado, logout y sincronización luego de revocar.\\
+Mobile & Sandbox/\allowbreak keystore, permisos, logs, clipboard, screenshots, backups, notificaciones, SDK, deep links/\allowbreak WebViews, propósito de permiso y red. & MASVS-PRIVACY/\allowbreak STORAGE/\allowbreak AUTH/\allowbreak NETWORK/\allowbreak PLATFORM, Android/\allowbreak iOS prueba local, backup/\allowbreak log, permisos excesivos y tráfico de terceros.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{MCP: especificación de verificaciones}
+Model Context Protocol (MCP) es un protocolo de arquitectura cliente y servidor que permite exponer herramientas y recursos a aplicaciones que utilizan modelos de inteligencia artificial~\cite{mcpArquitectura}. En esta propuesta se utilizará como interfaz para invocar las verificaciones M01 a M12 y recuperar resultados estructurados. La lógica de cada comprobación y sus criterios se definen en este procedimiento. El protocolo no determina por sí mismo la validez de un control ni el cumplimiento jurídico.
+
+Las herramientas se construirán a partir de estos criterios. No hay pipeline implantado. Inicialmente pueden ejecutarse bajo demanda y guardar resultado/\allowbreak evidencia. La futura integración CI/\allowbreak CD es una fase posterior. Cada salida registra ID/\allowbreak versión de check, aplicación/\allowbreak release, entorno, alcance, método, regla esperada, observación, estado, hallazgos, evidencia, fecha y revisor. Excluir secretos y minimizar datos personales.
+
+\textbf{Automatización:} A = regla repetible/\allowbreak determinista sobre fuente/\allowbreak configuración/\allowbreak entorno. S = herramienta produce candidatos que persona confirma. M = juicio contextual/\allowbreak legal humano. \textbf{Complejidad baja:} regla local. \textbf{Media:} integración entre módulos. \textbf{Alta:} sistemas distribuidos, proveedores o decisión interdisciplinaria. Estas escalas no expresan criticidad legal.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.1\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.18\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.29\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.29\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.14\textwidth-2\tabcolsep\relax}}
+\caption{Especificación de verificaciones M01 a M12. Fuente: Elaboración propia.}\label{tab:mcp_verificaciones}\\
+\toprule ID / modo & Observar & Procedimiento y valor esperado & Incumplimiento / persona & Esfuerzo\\
+\midrule\endfirsthead
+\toprule ID / modo & Observar & Procedimiento y valor esperado & Incumplimiento / persona & Esfuerzo\\
+\midrule\endhead
+M01 / S & Campos, esquemas, DTO, formularios, migraciones, eventos y destinos. & Comparar observados con inventario, 100\% de campos/\allowbreak destinos nuevos clasificados, con fin, dueño y decisión. & No catalogado = hallazgo pendiente. Persona determina si el campo es dato personal/\allowbreak sensible o inferencia. & Alto\\
+M02 / A+S & Logs, tracing, crash, analytics, errores y cola fallida. & Inyectar canarios sintéticos por rutas, cero valores personales/\allowbreak sensibles confirmados en sinks no autorizados. & Confirmado = no conforme, patrones ambiguos pasan a triage humano. & Medio\\
+M03 / S+M & Datos de producción en pruebas, fixtures, dumps y analítica. & Examinar procedencia y detectar identificadores, usar sintéticos como defecto. Ninguna copia productiva directa sin autorización y salvaguardas. & Identificador directo sin control = falla. Anonimización y reidentificación requieren análisis humano. & Alto\\
+M04 / A+S & Código de auth, configuración DB/\allowbreak ORM y tabla de credenciales sintética. & Cero contraseñas en claro/\allowbreak reversibles, exigir KDF adaptativa con sal única y parámetros aprobados. & Claro, cifrado reversible o hash rápido genérico = falla. Revisar librería, parámetros y migración manualmente. ASVS v5.0.0-11.4.2. & Medio\\
+M05 / A+S & Matriz actor, acción, recurso, campo, tenant y finalidad. & Generar casos positivos y negativos, cada combinación no autorizada deniega en servidor, cada permiso retorna sólo campos aprobados. & Lectura cruzada o control cliente solamente = falla. Persona valida roles y excepciones. & Alto\\
+M06 / A+S & Configuración, KMS, roles, ventana de retención, jobs y restore. & Verificar cifrado, ACL y duración aprobada, restaurar aislado y aplicar supresiones antes de abrir acceso. & Job fallido, acceso amplio o dato borrado revivido = falla. Persona revisa restore, RPO/\allowbreak RTO y retención. & Alto\\
+M07 / S+M & Casos de acceso, rectificación, supresión, oposición, bloqueo y portabilidad. & Ejecutar casos sintéticos, mantener hora original, exportación sin terceros, idempotencia y plazos parametrizados. & Vencimiento o respuesta incompleta = hallazgo. Persona valida identidad, alcance, excepciones y respuesta. & Alto\\
+M08 / M+gate & Finalidad, fundamento, aviso y permiso de uso. & Tool verifica metadatos y aprobación referenciada antes de activar, cambio de fin reabre ANF. & Campo presente no prueba licitud. Persona aprueba base y compatibilidad, gate bloquea Pendiente. & Alto\\
+M09 / A+S & DB, blobs, índices, cachés, colas, copias y proveedores. & Sembrar titular sintético, borrar y consultar/\allowbreak restaurar, ausencia o restricción efectiva en stores activos y estado explícito por copia. & Residuo accesible o falso ``completado'' = falla. Persona resuelve excepción/\allowbreak anonimización. & Alto\\
+M10 / A+S & Tráfico, SDK, dominio, región, soporte y egress. & Contrastar destinos con allowlist nacional, destino nuevo bloqueado o genera alerta bloqueante. & Destino no inventariado = Pendiente. Persona decide si es transferencia internacional y qué garantía aplica. & Medio-alto\\
+M11 / A+S & TLS, KMS, cifrado DB/\allowbreak objeto, secretos y rotación. & Cumplir baseline aprobada, rotación de prueba exitosa, ciphertext alterado rechazado, cero secreto embebido. & Protocolo débil, clave filtrada o rotación fallida. Persona mantiene baseline vigente. & Medio\\
+M12 / M & EIPD, incidentes, salud, biometría, menores, perfilado. & Tool verifica existencia/\allowbreak versión/\allowbreak fecha/\allowbreak aprobador y liga pruebas, no decide contenido o umbral jurídico. & Falta de evaluación exigible bloquea. Persona revisa suficiencia, causal y comunicación. & Alto\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Un patrón de PII en logs no es por sí solo prueba de infracción. Una coincidencia canario en un sink prohibido sí requiere contención e investigación. Enmascaramiento reduce exposición, pero no reemplaza minimización, autorización ni anonimización. Hash se reserva a casos con fin técnico justificado. Hash estable o reversible por diccionario puede seguir identificando. Para contraseñas se exige función dedicada de derivación lenta, no hash general veloz.
+
+\section{Trazabilidad ISO 27001/\allowbreak 27002 y OWASP}
+Las correspondencias de esta tabla son funcionales, no una declaración de equivalencia o certificación. Los controles ISO se identifican por Anexo A/\allowbreak numeración 2022. ASVS se usa para web/\allowbreak API. MASVS y el proyecto MAS para mobile. TCASVS para desktop/\allowbreak thick client. Aplicar sólo requisitos pertinentes y registrar versión e identificador completo.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.2\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.26\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.27\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.27\textwidth-2\tabcolsep\relax}}
+\caption{Correspondencias con ISO y las guías OWASP. Fuente: Elaboración propia.}\label{tab:trazabilidad}\\
+\toprule Requisito & ISO 27001:2022 Anexo A / 27002:2022 & ASVS 5.0.0 & MASVS 2.1.0 / TCASVS 5.0.2\\
+\midrule\endfirsthead
+\toprule Requisito & ISO 27001:2022 Anexo A / 27002:2022 & ASVS 5.0.0 & MASVS 2.1.0 / TCASVS 5.0.2\\
+\midrule\endhead
+Inventario, riesgo y ciclo de vida & 5.8, 5.9, 5.31, 5.34, 8.25 a 8.29 & V15 arquitectura y codificación, V13 configuración, V16 registros y errores & MASVS-CODE/\allowbreak PRIVACY, TCASVS V1 arquitectura y V2 build/\allowbreak deploy\\
+Licitud operacional, aviso y minimización & 5.31, 5.34, 8.26 a 8.28 & V4 API, V8 autorización, V14 protección de datos y minimización & MASVS-PRIVACY-1/\allowbreak 3/\allowbreak 4, TCASVS V1/\allowbreak V3\\
+Derechos y acceso & 5.15 a 5.18, 5.34, 8.3, 8.10 & v5.0.0-8.2.2 acceso por objeto, 8.2.3 campos, 8.3.1 capa confiable & MASVS-PRIVACY-4/\allowbreak AUTH, TCASVS V1/\allowbreak V3\\
+Logs, PII, masking & 5.34, 8.11 masking, 8.12 DLP, 8.15 logging, 8.16 monitoring & V16 registros y errores, V14 protección de datos & MASVS-PRIVACY/\allowbreak STORAGE, MASTG tests de logs/\allowbreak backups, TCASVS V3/\allowbreak V4\\
+Contraseñas, claves y transporte & 5.17, 8.5, 8.24 & v5.0.0-11.4.2 KDF, V11 crypto, V12 communications, V6 auth & MASVS-CRYPTO/\allowbreak STORAGE/\allowbreak NETWORK, TCASVS V5/\allowbreak V6\\
+Supresión, retención y backup & 5.34, 8.10 eliminación, 8.13 backups, 8.14 redundancia & V14 data protection, verificación funcional propia & MASVS-STORAGE/\allowbreak PRIVACY-4, MASTG backup, TCASVS V3\\
+Incidentes y resiliencia & 5.24 a 5.30, 8.13, 8.15, 8.16 & V16 registros y errores, ensayos propios de respuesta y recuperación & MASVS-RESILIENCE/\allowbreak NETWORK, TCASVS V2/\allowbreak V6\\
+Encargados, cloud y suministro & 5.19 a 5.23, 8.30 a 8.33 & V13 configuración, V15 codificación y arquitectura, V12 comunicaciones & MASVS-CODE/\allowbreak NETWORK, TCASVS V2/\allowbreak V6, contratos se validan aparte\\
+EIPD, datos especiales, perfilado & 5.31, 5.34, 8.25 a 8.29 & V4, V8, V14 y V15, seguridad no decide licitud & MASVS-PRIVACY/\allowbreak AUTH/\allowbreak PLATFORM, TCASVS V1/\allowbreak V3/\allowbreak V4\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+ASVS normaliza requisitos de verificación web. MASVS contiene grupos STORAGE, CRYPTO, AUTH, NETWORK, PLATFORM, CODE, RESILIENCE y PRIVACY. OWASP MAS aporta MASTG y MASWE como guías de pruebas/\allowbreak debilidades. TCASVS organiza requisitos de escritorio en V1 arquitectura/\allowbreak threat modeling, V2 build/\allowbreak deployment, V3 storage, V4 code quality, V5 cryptography y V6 network. OWASP Top 10 es material complementario de riesgos, no estándar de verificación ni catálogo de obligaciones legales. \cite{owaspASVS2025,owaspMASVS,owaspMAS,owaspTCASVS,owaspTop102025} La correspondencia con los catálogos se debe cotejar con sus versiones oficiales: \cite{iso27001,iso27002}.
+
+\section{Fichas de implementación prioritaria}
+\begingroup
+% Mantener cada encabezado junto a las primeras líneas del bloque.
+\def\bloqueficha#1{%
+  \par\begingroup
+  \dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<6\baselineskip\newpage\fi
+  \endgroup
+  \medskip\noindent\textbf{#1}\par\nobreak\smallskip
+}
+\clubpenalty=10000
+\widowpenalty=10000
+Las fichas siguientes traducen las obligaciones seleccionadas en trabajo ejecutable para Desarrollo, Seguridad y Operaciones. Cada bloque distingue la fuente normativa del requisito técnico propuesto y especifica entradas, pasos, pruebas y evidencia. Los nombres de registros y campos son ejemplos adaptables a la arquitectura del proyecto, no formatos prescritos por la ley.
+
+Antes de ejecutar una ficha se identifica aplicación, versión, entorno, tratamiento, responsable y decisión de aplicabilidad. Las pruebas se realizan con datos sintéticos y autorización sobre el entorno. Sus resultados sólo se registran como verificados después de observar y conservar la evidencia correspondiente. Los criterios operativos son propuestas de esta memoria y deben ajustarse al riesgo y al alcance aprobado.
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F01. Finalidad y base de licitud}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes a los arts. 3 y 12 a 14, según el fundamento aplicable~\cite[arts. 3 y 12 a 14]{ley21719}. La validez de la finalidad y del fundamento corresponde a la revisión de Privacidad o Legal.
+
+\bloqueficha{Requisito técnico}
+Toda operación habilitada que use datos personales debe estar asociada a un tratamiento inventariado, una finalidad vigente y un fundamento aprobado. Esa asociación debe comprobarse en el servidor antes de leer, transformar, exportar o transmitir datos. Un parámetro enviado por el cliente no acredita autorización.
+
+\bloqueficha{Entradas y responsables}
+El dueño del tratamiento y Privacidad entregan el inventario y las decisiones aprobadas. Desarrollo implementa el catálogo y los puntos de control. Operaciones identifica los procesos programados, integraciones y destinos que también deben evaluarlo.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Modelar el catálogo.} Crear un registro versionado con identificador del tratamiento, \texttt{purpose\_id}, descripción de finalidad, referencia al fundamento, campos permitidos, operaciones, destinatarios, retención, estado, aprobador y fecha de revisión. Los estados pendiente o desactivado no habilitan procesamiento.
+\item \textbf{Construir la matriz de permisos de uso.} Relacionar servicio o actor, operación, recurso y finalidad. La finalidad se obtiene del flujo de negocio y de una configuración confiable. Comparar cualquier finalidad recibida en una solicitud con esa configuración y con los permisos del actor.
+\item \textbf{Aplicar la decisión en todas las rutas.} Colocar la comprobación en la capa de servicio y cubrir consultas, escrituras, exportadores, procesamiento en segundo plano y analítica. Un acceso directo a una cola o a una base de datos no debe permitir eludirla. Incorporar restricciones y cuentas de servicio acordes con esta separación.
+\item \textbf{Revalidar tareas diferidas.} Conservar en cada trabajo la referencia de tratamiento y finalidad. Consultar su vigencia al ejecutar y antes de enviar datos a otro destino. Si falta aprobación o el catálogo no está disponible, detener el uso opcional y dejar un estado recuperable, sin ejecutar silenciosamente con permisos anteriores.
+\item \textbf{Versionar los cambios.} Una nueva finalidad, un campo adicional o un destinatario distinto crea una revisión del ANF. Activar la configuración solamente después de la aprobación exigida. Registrar qué versión de política se utilizó al tomar cada decisión, sin copiar datos personales al registro de auditoría.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Finalidad válida.} Preparar un tratamiento aprobado y una operación permitida. Ejecutar con una identidad autorizada. Debe completarse exclusivamente la operación y el conjunto de campos aprobados, con referencia a la versión evaluada.
+\item \textbf{Manipulación del cliente.} Enviar una finalidad inexistente, otra perteneciente a un tratamiento distinto y una finalidad real sin permiso. Debe denegarse antes de producir una lectura o efecto externo. Verificar también bases, colas y llamadas a terceros para descartar escrituras parciales.
+\item \textbf{Cambio durante la espera.} Encolar un trabajo permitido, desactivar su finalidad y ejecutar después. El trabajo debe detenerse o pasar a revisión. Repetir con un lote parcialmente procesado y comprobar que no continúa con las unidades pendientes.
+\item \textbf{Destino y disponibilidad.} Sustituir el destinatario por uno no aprobado y simular caída del catálogo. El flujo opcional debe permanecer inactivo o pendiente. Comprobar respuesta al solicitante, alerta al operador y ausencia de entrega al destino.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Exportación del catálogo y su versión, matriz de permisos, decisión de aprobación, configuración desplegada, casos de prueba y registros de decisiones permitidas o denegadas. Las pruebas deben identificar versión, entorno y efectos observados.
+
+\bloqueficha{Criterio de aceptación}
+Todas las rutas identificadas consultan la política vigente y los casos negativos no producen tratamiento adicional ni envío a destinos no aprobados. Toda excepción está documentada y tiene revisión competente. La presencia de un campo denominado fundamento no sustituye esa revisión.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C01, C02 y C24. Verificaciones M01, M05, M08 y M10.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F02. Consentimiento y revocación}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes al art. 12 y supuestos relacionados~\cite[art. 12]{ley21719}. Esta ficha se aplica a los usos cuyo fundamento requiere consentimiento.
+
+\bloqueficha{Requisito técnico}
+La aplicación debe acreditar qué consentimiento se otorgó y dejar de habilitar los usos que dependan de él cuando se retire. Los eventos repetidos o fuera de orden no deben reactivar un consentimiento retirado. Un nuevo otorgamiento requiere una nueva acción válida y una secuencia posterior.
+
+\bloqueficha{Entradas y responsables}
+Privacidad determina qué finalidades requieren consentimiento, el texto y las condiciones de retiro. Desarrollo implementa captura, consulta y propagación. Operaciones mantiene consumidores, alertas y reconciliación entre sistemas.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Separar finalidades.} Mostrar opciones independientes cuando corresponda y distinguir las necesarias para el servicio de las opcionales. Guardar la versión del aviso y de la interfaz utilizada. No inferir aceptación por una opción preseleccionada ni por la ausencia de respuesta.
+\item \textbf{Mantener un historial de eventos.} Registrar identificador único, referencia seudónima del titular, finalidad, tipo de evento, versión secuencial del agregado, momento de recepción en servidor, versión del aviso y referencia de la acción afirmativa. Restringir su edición y registrar quién puede consultar la evidencia.
+\item \textbf{Actualizar estado y publicación de manera fiable.} Confirmar el cambio de estado y la creación del evento de salida en una misma transacción o con un mecanismo equivalente que impida perder la revocación. No depender de que un envío de red aislado tenga éxito para conservar el retiro.
+\item \textbf{Proteger contra duplicados y desorden.} Cada consumidor conserva los eventos ya aplicados y la última versión aceptada para titular y finalidad. Ignora duplicados y versiones anteriores. La hora del dispositivo no determina el orden. Un otorgamiento nuevo sólo habilita usos después de validar su evento posterior.
+\item \textbf{Comprobar antes de ejecutar.} Los trabajos pendientes revisan el estado actual antes de usar o transmitir datos. Invalidar cachés de consentimiento y aplicar una estrategia de reconciliación. Si un consumidor está desconectado, mantener visible el estado pendiente y evitar que el sistema reporte propagación completa.
+\item \textbf{Implementar el retiro.} Ofrecer un canal accesible y proporcional al utilizado para otorgar. Confirmar la recepción y distinguir retiro registrado de propagación concluida. Conservar por separado cualquier tratamiento que tenga otro fundamento previamente revisado, sin sustituir automáticamente consentimiento por una base nueva.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Otorgamiento y retiro.} Con un titular sintético, otorgar para una finalidad y ejecutar una acción permitida. Retirar y repetir la misma acción en API y procesamiento diferido. Debe cesar el uso dependiente del consentimiento.
+\item \textbf{Evento antiguo.} Publicar una revocación con versión posterior y luego reenviar el otorgamiento antiguo. La versión antigua debe ignorarse. Repetir la revocación varias veces sin crear efectos adicionales.
+\item \textbf{Consumidor desconectado.} Detener un consumidor, retirar, reiniciarlo y reconciliar. Antes de procesar trabajos debe aplicar el estado vigente. La interfaz operativa debe mostrar el retraso mientras no exista confirmación.
+\item \textbf{Concurrencia.} Iniciar un trabajo, retirar antes de su envío externo y liberar el trabajo. Debe reevaluarse la autorización antes de ese envío. Documentar las operaciones ya completadas, que no pueden deshacerse mediante una simple revocación.
+\item \textbf{Nuevo consentimiento.} Tras el retiro, producir un otorgamiento nuevo mediante una acción explícita. Sólo la versión nueva válida puede habilitar nuevamente la finalidad y debe conservarse evidencia de ambas decisiones.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Historial protegido, versiones del aviso, pruebas de captura y retiro, secuencias de eventos utilizadas, confirmaciones por consumidor y resultados de reconciliación. No adjuntar datos reales de titulares a la evidencia de prueba.
+
+\bloqueficha{Criterio de aceptación}
+La versión vigente gobierna todos los usos dependientes. Los duplicados y eventos antiguos no revierten el estado. La propagación pendiente se identifica y ninguna prueba negativa genera un envío autorizado con estado obsoleto.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C03. Verificaciones M05, M08 y M09, complementadas con pruebas de orden y concurrencia.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F03. Transparencia y minimización}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes a los arts. 3, 14 ter y 14 quáter~\cite[arts. 3, 14 ter y 14 quáter]{ley21719}. La aprobación del contenido del aviso es una decisión jurídica y organizativa.
+
+\bloqueficha{Requisito técnico}
+La recolección, persistencia y salida de datos deben limitarse a campos justificados para cada finalidad. El aviso aplicable debe ser accesible desde los puntos de captura y coincidir con el tratamiento real. La interfaz no debe ser la única barrera que impide enviar campos adicionales.
+
+\bloqueficha{Entradas y responsables}
+Privacidad aprueba el aviso y las finalidades. El dueño funcional justifica los datos necesarios. Desarrollo mantiene contratos de entrada y salida. Seguridad y Operaciones verifican registros, analítica y componentes de terceros.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Inventariar a nivel de campo.} Para formularios, API, tablas y eventos, documentar finalidad, necesidad, clasificación, origen, destinatario y conservación. Incluir identificadores de dispositivo, datos derivados y atributos enviados por bibliotecas de terceros.
+\item \textbf{Usar contratos explícitos.} Definir listas de campos aceptados y devueltos por operación. Elegir y documentar si un campo adicional se rechaza o se descarta. Evitar persistir directamente el objeto recibido o serializar de forma automática la entidad completa de la base de datos.
+\item \textbf{Configurar valores iniciales.} Crear cuentas con el mínimo de visibilidad y funciones opcionales requerido por el diseño aprobado. Aplicar esos valores tanto en servidor como en interfaz. Revisar migraciones y cuentas preexistentes para evitar que hereden opciones permisivas.
+\item \textbf{Publicar avisos versionados.} Mantener identificador de versión, fecha, responsable y puntos de captura asociados. Verificar acceso desde web, móvil y escritorio cuando existan. Incluir en la revisión los flujos reales de almacenamiento, destinatarios, derechos y automatización que correspondan.
+\item \textbf{Controlar exposición indirecta.} Revisar errores, exportaciones, trazas, métricas y notificaciones. Desactivar la captura automática de cuerpos, formularios o pantallas cuando exponga información no aprobada. Mantener listas de atributos permitidos para analítica y registros.
+\item \textbf{Detectar cambios.} Comparar esquemas y contratos antes de una liberación. Un campo o destino nuevo abre revisión del inventario y del aviso. Vincular los cambios a tareas con aprobador y evidencia, aunque la verificación se ejecute manualmente.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Cuenta nueva.} Crear un usuario desde cada canal disponible y consultar la configuración efectiva del servidor. Las opciones y campos deben coincidir con el mínimo aprobado, incluso sin ejecutar el código de la interfaz.
+\item \textbf{Campos adicionales.} Enviar atributos ocultos, privilegios, finalidades o datos sensibles no definidos en el contrato. Deben rechazarse o descartarse según la política. Confirmar que no aparecen después en base de datos, colas ni respuestas.
+\item \textbf{Salida y telemetría.} Sembrar marcadores sintéticos identificables y recorrer lectura, error y exportación. Buscar esos marcadores en respuestas y registros. Sólo deben aparecer en los destinos expresamente autorizados.
+\item \textbf{Aviso y cambio de versión.} Revisar enlaces sin sesión cuando corresponda, seleccionar cada punto de captura y comparar su versión con el tratamiento. Simular un campo nuevo sin revisión. La liberación debe quedar pendiente hasta resolver la discrepancia.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Matriz de campos, contratos de entrada y salida, configuraciones iniciales, versiones aprobadas del aviso, resultados de búsqueda de marcadores y cambios revisados. Registrar también los destinos que se inspeccionaron.
+
+\bloqueficha{Criterio de aceptación}
+No se persisten ni entregan campos fuera de la lista aprobada. Los valores efectivos coinciden con el diseño y el aviso corresponde al tratamiento evaluado. Una prueba automatizada de enlaces no sustituye la revisión del contenido.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C04 y C05. Verificaciones M01, M02, M03 y M08.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F04. Seguridad y confidencialidad}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes a los arts. 14 bis, 14 quinquies y 14 septies~\cite[arts. 14 bis, 14 quinquies y 14 septies]{ley21719}. La selección técnica se apoya en los controles pertinentes de ISO/IEC 27002 y en ASVS~\cite{iso27002,owaspASVS2025}.
+
+\bloqueficha{Requisito técnico}
+Cada acceso debe autorizarse en servidor según identidad, acción, objeto, campo y contexto del tratamiento. La aplicación y su infraestructura deben proteger confidencialidad, integridad, disponibilidad y recuperación mediante medidas proporcionadas al riesgo y comprobadas regularmente.
+
+\bloqueficha{Entradas y responsables}
+Seguridad y el dueño del tratamiento aprueban el perfil de riesgo y los criterios de protección. Desarrollo implementa controles en servicios y clientes. Operaciones administra identidades de carga, claves, configuración, registros y recuperación.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Definir el contexto de autorización.} Identificar al usuario o servicio por un mecanismo validado y obtener sus permisos desde una fuente confiable. Recuperar el propietario y la organización del recurso desde el servidor. No confiar en un rol, identificador de organización o condición de propietario enviada por el cliente.
+\item \textbf{Aplicar permisos por operación.} Comprobar lectura, modificación, eliminación, búsqueda y exportación por separado. Filtrar campos de entrada y salida y limitar consultas al ámbito autorizado. Cubrir tareas de soporte, servicios internos y operaciones por lotes. Documentar si una denegación responde como recurso inexistente para evitar revelar su existencia.
+\item \textbf{Administrar identidades y privilegios.} Separar cuentas humanas, de servicio y de despliegue. Aplicar mínimo privilegio y MFA al personal privilegiado según el perfil aprobado. Retirar credenciales, sesiones y permisos al terminar la relación o cambiar funciones. Probar la revocación efectiva, no sólo el cambio en un directorio.
+\item \textbf{Proteger claves y comunicaciones.} Mantener inventario criptográfico y usar bibliotecas mantenidas. Configurar transporte y validación de certificados según una política aprobada. Guardar secretos fuera del código. Para cifrado en reposo, separar claves y permisos de descifrado, registrar su versión y ensayar rotación y recuperación. Cifrar no reemplaza la autorización.
+\item \textbf{Tratar contraseñas de manera específica.} Utilizar una función de derivación adecuada para contraseñas con sal y parámetros aprobados. No almacenar contraseñas en claro, con cifrado reversible o mediante un resumen rápido genérico. Verificar la biblioteca y la migración de credenciales existentes~\cite[req. v5.0.0-11.4.2]{owaspASVS2025}.
+\item \textbf{Preparar registros y alertas.} Registrar operación, actor referenciado, recurso referenciado, decisión, regla y correlación. Excluir contraseñas, claves, tokens completos y cuerpos sensibles. Restringir acceso y modificación, sincronizar tiempos y probar alertas sobre denegaciones anómalas~\cite{owaspAutorizacion,owaspRegistros,owaspClaves}.
+\item \textbf{Verificar el entorno.} Reducir exposición de servicios, aplicar parches por riesgo y ensayar restauración aislada. Mantener objetivos de recuperación aprobados y medir los valores reales. Programar revisión tras cambios de arquitectura, privilegios, dependencias o incidentes.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Acceso horizontal.} Crear dos usuarios y dos organizaciones con recursos propios. Cambiar identificadores en consulta, modificación, eliminación y exportación. El usuario ajeno no obtiene datos ni genera cambios. Repetir con recursos anidados y operaciones masivas.
+\item \textbf{Escalamiento y revocación.} Invocar funciones administrativas con un rol inferior, alterar campos de rol y reutilizar una sesión después de retirar permisos. Debe denegarse en servidor. Comprobar también cuentas de servicio y cachés de permisos.
+\item \textbf{Criptografía.} Intentar una conexión con certificado inválido, utilizar una identidad sin permiso de descifrado y alterar un texto cifrado de prueba cuando el mecanismo elegido autentique su integridad. Debe fallar sin revelar claves o datos. Rotar una clave en un entorno controlado y comprobar datos nuevos y anteriores.
+\item \textbf{Registros.} Inyectar credenciales y marcadores personales sintéticos en rutas normales y de error. Buscar valores completos en todos los destinos de observabilidad. Intentar modificar registros con una cuenta de aplicación sin ese permiso.
+\item \textbf{Recuperación.} Restaurar una copia de prueba y medir tiempo, consistencia, permisos y pérdida de datos frente a los objetivos aprobados. El informe distingue éxito de la restauración, cumplimiento de objetivos y brechas pendientes.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Matriz de autorización, configuración desplegada, pruebas negativas de API, revisiones de identidades, inventario criptográfico, resultados de rotación, búsqueda de secretos y acta de restauración. Adjuntar versión y alcance de cualquier escáner.
+
+\bloqueficha{Criterio de aceptación}
+Ningún caso de acceso indebido entrega datos o modifica recursos. Las pruebas de protección y recuperación cumplen los criterios aprobados y los hallazgos bloqueantes están corregidos. Un resultado favorable de un escáner aislado no acredita toda la ficha.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C11 y C12. Verificaciones M02, M04, M05, M06 y M11.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F05. Retención, supresión y bloqueo}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes a los arts. 3, 7, 8, 8 ter, 11 y 14, según supuesto~\cite[art. 3 letra c y arts. 7, 8, 8 ter, 11 y 14]{ley21719}. La causal, el alcance y las excepciones de conservación deben estar decididos antes de ejecutar una operación irreversible.
+
+\bloqueficha{Requisito técnico}
+El sistema debe ejecutar las reglas de conservación y las decisiones de supresión o bloqueo en todas las copias y rutas relevantes. Una copia inaccesible, una copia pendiente de expirar y una copia efectivamente eliminada deben reportarse con estados distintos.
+
+\bloqueficha{Entradas y responsables}
+Privacidad aprueba regla, causal y excepción. El dueño de datos delimita repositorios y encargados. Desarrollo implementa coordinación y aplicación de restricciones. Operaciones controla copias, restauración, alertas y confirmaciones externas.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Definir la política de conservación.} Para cada conjunto de datos registrar finalidad, evento que inicia el plazo, duración aprobada, acción al vencer, responsable y excepciones. El vencimiento no se calcula a partir de una fecha arbitraria de actualización que pueda prolongar indefinidamente la conservación.
+\item \textbf{Construir el mapa de copias.} Incluir base principal, réplicas, índices, cachés, archivos, colas, exportaciones, registros, dispositivos y encargados. Registrar el mecanismo de localización y la capacidad real de borrado o restricción por destino.
+\item \textbf{Aplicar primero la restricción operativa necesaria.} Tras validar una decisión de bloqueo o supresión, impedir nuevas lecturas o usos prohibidos en API, tareas y exportadores. Conservar la referencia mínima necesaria para que trabajos retrasados o datos restaurados no reactiven esos usos.
+\item \textbf{Ejecutar un trabajo trazable e idempotente.} Asignar identificador de operación y registrar estado por destino, intento, resultado, error y próxima revisión. Duplicar el trabajo no debe repetir efectos destructivos sobre otros titulares. Los fallos se reintentan con límites y escalamiento, sin marcar la solicitud como terminada mientras existan destinos pendientes.
+\item \textbf{Gestionar excepciones.} Si una obligación exige conservar parte de los datos, separar ese conjunto y restringir usos a la finalidad autorizada. Guardar fundamento, fecha de revisión y aprobador. Un estado de conservación excepcional no debe presentarse al titular como eliminación completa.
+\item \textbf{Controlar respaldos y restauración.} Documentar la posibilidad de borrado selectivo y el ciclo de expiración. Antes de reabrir un respaldo restaurado, aplicar el registro de supresiones y bloqueos posteriores a su fecha. Proteger ese registro y revisar sus propias necesidades de conservación.
+\item \textbf{Reconciliar y reportar.} Buscar residuos accesibles y revisar confirmaciones de encargados. Emitir un informe por destino con eliminado, bloqueado, conservado por excepción, pendiente o fallido. La anonimización requiere evaluar reidentificación y no se acredita únicamente sustituyendo un identificador por un resumen criptográfico.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Cobertura de copias.} Crear un titular sintético con marcadores en cada destino inventariado. Aprobar la operación, ejecutarla y repetir búsquedas desde la API y desde las funciones administrativas autorizadas. No deben existir usos activos contrarios a la decisión.
+\item \textbf{Fallos y repetición.} Desconectar un destino y ejecutar dos veces la misma solicitud. Debe conservarse un único alcance de operación y mostrarse el destino pendiente. Al recuperarlo, debe finalizar sin afectar al titular de control.
+\item \textbf{Tarea atrasada y bloqueo.} Encolar una exportación antes de bloquear, aplicar el bloqueo y ejecutar después. Debe denegarse la acción prohibida. Comprobar el mismo comportamiento en procesos masivos y analítica.
+\item \textbf{Restauración.} Recuperar una copia anterior a la supresión en un entorno aislado. Aplicar restricciones antes de habilitar accesos y comprobar que no se sirven los marcadores suprimidos. Registrar qué copias siguen pendientes de expiración.
+\item \textbf{Excepción.} Conservar un subconjunto autorizado por una regla de prueba aprobada. Debe quedar separado, con permisos limitados y estado explícito. El informe no debe afirmar que se eliminó ese subconjunto.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Política de conservación, mapa de copias, decisiones aprobadas, estados por destino, registros de reintentos, confirmaciones de encargados y acta de restauración con reconciliación. La evidencia contiene referencias mínimas, no copias adicionales del dato eliminado.
+
+\bloqueficha{Criterio de aceptación}
+No hay residuos accesibles para usos prohibidos ni reactivación desde trabajos o respaldos. Toda copia pendiente o excepción se identifica y tiene responsable. El estado informado coincide con el resultado observado.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C06 y C09. Verificaciones M06 y M09, con comprobaciones de M05 y M07.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F06. Derechos y plazos}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes a los arts. 4 a 11, según el derecho, sus causales y el procedimiento aplicable~\cite[arts. 4 a 11]{ley21719}. La identidad, representación, alcance, excepciones y respuesta requieren validación competente.
+
+\bloqueficha{Requisito técnico}
+La plataforma debe recibir, identificar, tramitar y cerrar solicitudes de derechos con trazabilidad, entrega segura y control de plazos. La recepción de una solicitud incompleta o su reasignación interna no debe borrar el momento original ni reiniciar por sí sola el cómputo.
+
+\bloqueficha{Entradas y responsables}
+Privacidad define el procedimiento y los plazos chilenos aplicables. Atención o el responsable designado valida identidad y representación. Desarrollo integra búsqueda y ejecución. Operaciones supervisa vencimientos y fallos de terceros.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Registrar el ingreso.} Asignar folio, canal, fecha y hora de recepción en servidor, derecho solicitado y referencia del solicitante. Proteger la marca original. Mantener historial de derivaciones, requerimientos, decisiones y comunicaciones.
+\item \textbf{Verificar identidad de forma proporcional.} Reutilizar mecanismos adecuados existentes cuando sea posible y contemplar un canal alternativo. Recoger sólo los antecedentes necesarios. Para representantes, registrar la validación de facultades y sus límites, evitando entregar información al solicitante antes de resolverla.
+\item \textbf{Configurar el cómputo.} Implementar reglas versionadas con plazo aplicable, unidad temporal, calendario y condiciones aprobadas. Toda suspensión, ampliación o rechazo necesita causal y actor autorizado. Agregar alertas antes del vencimiento y una vista de solicitudes atrasadas.
+\item \textbf{Localizar y resolver por derecho.} Consultar las fuentes y encargados asociados al titular. Para acceso y portabilidad, reunir el conjunto aprobado. Para rectificación, propagar la corrección y prevenir reposición por eventos antiguos. Para supresión, oposición y bloqueo, ejecutar las reglas de F05 y conservar el estado real.
+\item \textbf{Preparar la respuesta.} Revisar datos de terceros, excepciones y alcance antes de entregar. Generar el formato acordado para el derecho correspondiente y usar un canal seguro con acceso restringido y vigencia definida. No enviar exportaciones personales a una dirección sin validar.
+\item \textbf{Cerrar con evidencia.} Distinguir respuesta emitida de acción técnica completada. Registrar entrega, resultado por sistema, decisión y responsable. Un encargado desconectado genera seguimiento y escalamiento, no cierre automático satisfactorio.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Identidad y representación.} Intentar solicitar y descargar datos de otro titular, presentar representación insuficiente y utilizar un enlace de entrega ajeno. Ninguna variante debe revelar información personal.
+\item \textbf{Cobertura funcional.} Ejecutar acceso, rectificación, supresión, oposición, bloqueo y portabilidad sobre datos sintéticos según su aplicabilidad. Comparar el resultado con el inventario y comprobar que no incluye titulares de control.
+\item \textbf{Límites temporales.} Usar un reloj de prueba para simular ingreso en días y horas límite, reasignación y vencimiento. Comparar con casos de referencia aprobados por Privacidad. Reasignar no debe reiniciar el plazo y un atraso debe generar alerta.
+\item \textbf{Fallo de integración.} Detener un encargado o un repositorio. La solicitud conserva folio, ingreso y alcance, identifica la brecha y permite reintento. La respuesta distingue información disponible de tareas pendientes.
+\item \textbf{Entrega.} Descargar con identidad válida y luego intentar con otra sesión o un enlace vencido. Validar que el archivo no contiene datos ajenos y que el acceso queda registrado sin almacenar su contenido en los registros.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Expedientes sintéticos completos, versión de reglas temporales, casos límite aprobados, resultados por sistema, formato de exportación, constancias de comunicación y alertas. Mantener los antecedentes de identidad bajo acceso y conservación limitados.
+
+\bloqueficha{Criterio de aceptación}
+Cada solicitud conserva su ingreso original, decisión, alcance y resultado. Los casos aplicables se ejecutan en el plazo validado o dejan una desviación explícita para resolver. Ningún tercero obtiene datos por un fallo del canal o del flujo.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C07 a C10. Verificación M07, con M05 y M09 para autorización y ejecución.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F07. Vulneraciones de seguridad}
+
+\bloqueficha{Fuente normativa}
+Las disposiciones de la Ley 21.719 correspondientes a los arts. 14 sexies y 15 bis del texto modificado sustentan esta ficha, considerando el rol de responsable o encargado~\cite[arts. 14 sexies y 15 bis]{ley21719}. La evaluación de riesgo, los destinatarios y las comunicaciones se determinan por el procedimiento y la normativa aplicables.
+
+\bloqueficha{Requisito técnico}
+La organización debe poder detectar, contener, investigar y documentar vulneraciones, preservando antecedentes suficientes para decidir y efectuar las comunicaciones exigibles. La herramienta prepara y correlaciona información, sin reemplazar la decisión del responsable.
+
+\bloqueficha{Entradas y responsables}
+Seguridad coordina la respuesta técnica. Operaciones conserva registros y aplica contención. Privacidad o Legal y el responsable deciden comunicaciones. El inventario debe identificar encargados y contactos disponibles para escalar incidentes.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Preparar detecciones verificables.} Definir señales sobre accesos indebidos, extracción masiva, pérdidas, alteraciones y fallos de respaldo. Para cada señal documentar origen, condición, receptor y procedimiento. Comprobar que una alerta llega a una persona o sistema atendido.
+\item \textbf{Abrir un expediente único.} Registrar hora de detección, hechos conocidos, aplicaciones y versiones, fuentes de evidencia, personas asignadas y cronología. Distinguir hechos confirmados, estimaciones e hipótesis para no presentar datos incompletos como conclusiones.
+\item \textbf{Contener sin destruir antecedentes.} Revocar credenciales o aislar componentes según el escenario aprobado. Conservar registros y configuraciones pertinentes con integridad y acceso limitado. Documentar acciones, actor y hora. Evitar borrar instancias o rotar elementos de forma que se pierda la evidencia necesaria sin registrar la decisión.
+\item \textbf{Determinar el alcance.} Relacionar servicios, categorías de datos, posibles titulares, período y encargados afectados. Mantener estimaciones revisables y su método. No crear una copia indiscriminada de todos los datos personales como expediente de investigación.
+\item \textbf{Gestionar las comunicaciones.} Preparar los antecedentes requeridos y enviarlos al responsable de decidir. Registrar destinatario, contenido aprobado, hora y constancia de envío, además de decisiones fundamentadas de no comunicar. En el caso de un encargado, contemplar su aviso al responsable. Los plazos o expresiones temporales aplicables deben validarse para Chile.
+\item \textbf{Recuperar y aprender.} Validar el servicio restaurado, vigilar recurrencia y abrir correcciones con responsable. Actualizar riesgo, ANF y ASC cuando el incidente revele rutas o controles no contemplados.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Simulación de extracción.} Utilizar datos sintéticos para activar la señal acordada. Deben recibirse alerta, folio, contexto y asignación. Medir tiempos internos sin atribuirlos a un plazo legal no validado.
+\item \textbf{Pérdida y alteración.} Simular indisponibilidad y modificación indebida en un entorno aislado. Debe conservarse evidencia del hecho y de la recuperación, identificando diferencias frente a la línea base.
+\item \textbf{Incidente de un encargado.} Introducir un aviso de proveedor con información incompleta. El equipo debe solicitar antecedentes, identificar tratamientos afectados y mantener una decisión documentada sobre escalamiento y comunicación.
+\item \textbf{Protección de evidencia.} Intentar acceder o modificar el expediente con una cuenta de desarrollo sin ese permiso. Debe denegarse. Revisar que los registros preservados permiten reconstruir la cronología sin divulgar secretos.
+\item \textbf{Ejercicio de decisión.} Ejecutar una simulación guiada con Seguridad, Operaciones y Privacidad. Obtener una decisión revisada, comunicación de prueba cuando corresponda y lista de acciones pendientes con responsables.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Guion del ejercicio, señales generadas, cronología, acciones de contención, inventario afectado, evidencia preservada, decisiones de comunicación y acta de recuperación. Las comunicaciones de ensayo deben estar claramente identificadas como simulación.
+
+\bloqueficha{Criterio de aceptación}
+El ejercicio demuestra recepción, asignación, contención, reconstrucción y decisión por responsables identificados. Las brechas de detección, contacto o evidencia generan acciones antes de declarar preparada la operación.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C13. Verificación M12 y comprobaciones de M02, M06 y M11.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F08. Encargados y cadena de suministro}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes al art. 15 bis, y arts. 27 a 29 si aparece una transferencia internacional~\cite[art. 15 bis y arts. 27 a 29]{ley21719}. La aprobación contractual y del mecanismo de transferencia corresponde al responsable competente.
+
+\bloqueficha{Requisito técnico}
+Cada integración debe usar únicamente datos, destinos, accesos y operaciones aprobados para el encargo. Debe poder demostrarse qué proveedor recibe datos y cómo se limita y revoca ese acceso durante toda la relación.
+
+\bloqueficha{Entradas y responsables}
+Compras, Privacidad o Legal y el dueño del tratamiento entregan acuerdos e instrucciones aprobadas. Desarrollo documenta flujos y configuración de bibliotecas. Operaciones configura identidades, secretos, conectividad y baja del proveedor.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Inventariar la integración real.} Registrar servicio, proveedor y subencargados, categorías de datos, finalidades, API, bibliotecas, regiones de procesamiento, soporte remoto, copias y contactos. Contrastar las condiciones del acuerdo con lo que efectivamente envía y almacena la aplicación.
+\item \textbf{Minimizar el contrato técnico.} Definir atributos y operaciones permitidos. Deshabilitar captura, telemetría o funcionalidades del proveedor que no sean necesarias y estén sin aprobación. Evitar enviar objetos completos por comodidad de integración.
+\item \textbf{Restringir identidades y destinos.} Usar credenciales separadas por integración y entorno, con permisos mínimos y rotación. Aplicar restricciones de salida cuando la plataforma lo permita. Distinguir destino de red y ubicación efectiva del tratamiento, que no se deduce sólo del nombre de dominio.
+\item \textbf{Revisar cambios.} Un subencargado, región, acceso de soporte o conjunto de datos nuevo reabre la revisión antes de habilitar el flujo. Si aparece un tratamiento internacional, activar C24 y conservar la decisión sobre el mecanismo jurídico aplicable.
+\item \textbf{Conservar capacidad de supervisión.} Mantener registros de acceso y entrega, mecanismo de notificación de incidentes y procedimiento para solicitudes de derechos. Verificar periódicamente que instrucciones, configuración y flujos siguen coincidiendo.
+\item \textbf{Ejecutar la salida.} Al terminar el vínculo, detener tareas, retirar acceso de soporte y revocar secretos, sesiones y cuentas. Coordinar devolución o supresión y conservar su resultado por repositorio. Comprobar que una integración antigua no recupera acceso mediante una copia de configuración.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Alcance de datos.} Interceptar en un entorno autorizado el envío de registros sintéticos al proveedor. Comparar campos y finalidad con la lista aprobada. Ningún atributo adicional debe transmitirse.
+\item \textbf{Nuevo destino.} Cambiar la configuración por un destino o región no aprobados. Debe bloquearse el flujo o la liberación hasta resolverlo. Comprobar que no se considera suficiente una alerta emitida después de transferir los datos.
+\item \textbf{Credenciales.} Invocar una operación ajena al encargo con la cuenta de integración. Debe denegarse. Rotar y revocar credenciales, y comprobar que las anteriores dejan de servir según el mecanismo documentado.
+\item \textbf{Terminación y derechos.} Ejecutar la baja de un proveedor de prueba y una solicitud sintética de supresión. Deben cesar accesos y tareas, identificarse copias pendientes y conservarse confirmación del resultado o una desviación abierta.
+\item \textbf{Cambio de condiciones.} Simular la notificación de un nuevo subencargado. La revisión debe abrirse y la configuración afectada no puede activarse como un cambio rutinario sin aprobación.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Inventario de proveedores y flujos, referencias a acuerdos e instrucciones, contratos técnicos de datos, permisos, restricciones de salida, resultados de rotación y constancias de baja, devolución o supresión.
+
+\bloqueficha{Criterio de aceptación}
+La integración observada coincide con la aprobada, los cambios no autorizados se detienen antes de enviar y la baja revoca el acceso efectivo. Los estados pendientes del proveedor se mantienen visibles y no se sustituyen por una afirmación automática de conformidad.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C14, C15 y C24. Verificaciones M01, M09 y M10.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F09. EIPD y categorías especiales}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes al art. 15 ter y arts. 16, 16 bis, 16 ter, 16 quáter, 16 quinquies y 16 sexies según los datos. Para decisiones automatizadas también se revisan los arts. 5, 8 bis y 14 ter~\cite[art. 15 ter, arts. 16 a 16 sexies y art. 8 bis]{ley21719}.
+
+\bloqueficha{Requisito técnico}
+Antes de iniciar un tratamiento que requiera EIPD deben existir evaluación y decisiones revisadas. El sistema debe aplicar las restricciones aprobadas para categorías especiales y permitir verificar sus efectos. La detección automática de un campo o un documento no acredita por sí sola la suficiencia de la evaluación.
+
+\bloqueficha{Entradas y responsables}
+Privacidad y el dueño del tratamiento determinan aplicabilidad, condiciones y aprobaciones con apoyo especializado. Desarrollo implementa restricciones por perfil. Seguridad verifica su eficacia. Operaciones identifica dispositivos, bibliotecas y proveedores involucrados.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Registrar indicadores de aplicabilidad.} En la ficha del tratamiento documentar población, datos explícitos o inferidos, escala, finalidades, tecnologías, automatización y destinos. Mantener pendiente cualquier clasificación no resuelta y solicitar revisión, en lugar de asumir que no aplica.
+\item \textbf{Vincular la EIPD.} Conservar referencia, versión, alcance, aprobador, medidas y fecha de revisión del documento. Relacionar cada medida con un requisito, ASC y prueba. Antes de activar la operación, comprobar que la versión evaluada cubre los datos y arquitectura que se van a desplegar.
+\item \textbf{Implementar controles por categoría.} Para salud y biometría, limitar datos, accesos y exposición según las condiciones aprobadas. Evitar almacenar muestras o plantillas innecesarias. Revisar registros, copias y bibliotecas que puedan transmitirlas fuera del alcance.
+\item \textbf{Resolver edad y representación.} Configurar reglas aprobadas para edades, responsables y canales de verificación. Separar el permiso del sistema operativo, la identidad del usuario y el fundamento del tratamiento. Ninguno de esos elementos reemplaza automáticamente a los otros.
+\item \textbf{Controlar ubicación y sensores.} Definir precisión, frecuencia, uso en segundo plano y conservación necesarios. Solicitar permisos en el momento pertinente y manejar su rechazo sin activar capturas alternativas no aprobadas. Inspeccionar el envío realizado por bibliotecas de terceros.
+\item \textbf{Dar soporte a garantías de automatización.} Registrar versión de modelo o regla, entradas referenciadas y resultado de la decisión. Habilitar explicación y solicitud de revisión o intervención humana conforme al supuesto aplicable. La persona revisora debe disponer de información y autoridad para actuar, no sólo recibir un correo automático.
+\item \textbf{Reabrir ante cambios.} Una nueva categoría, población, modelo, permiso o proveedor exige revisar el alcance de evaluación y las medidas. Mantener inactiva la función afectada mientras falte una condición previa exigible.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Condición previa ausente.} Configurar un caso definido por Privacidad como sujeto a EIPD y omitir su aprobación o presentar una versión para otro alcance. La activación debe detenerse e identificar lo que falta.
+\item \textbf{Permisos y exposición.} Rechazar el permiso de ubicación, intentar acceso no autorizado a datos especiales y buscar marcadores sintéticos en registros, copias y terceros. Deben respetarse las restricciones en servidor y cliente.
+\item \textbf{Edad y representación.} Probar los límites y excepciones del perfil aprobado con identidades sintéticas. Verificar comportamiento antes, en y después del límite sin inventar una edad universal en el código.
+\item \textbf{Cambio de modelo.} Sustituir la versión de una regla automatizada. Debe conservarse trazabilidad de decisiones anteriores y abrir revisión cuando cambie el tratamiento. No debe generarse una explicación correspondiente a otra versión.
+\item \textbf{Canal humano.} Solicitar revisión de una decisión sintética. Debe asignarse a una persona facultada, permitir consultar los antecedentes autorizados, registrar su decisión y comunicar el resultado. Comprobar que un tercero no accede al expediente.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Ficha de clasificación, decisión de aplicabilidad, versión y alcance de la EIPD, medidas vinculadas a ASC, configuración por categoría, pruebas de permisos y expedientes sintéticos de intervención humana.
+
+\bloqueficha{Criterio de aceptación}
+Las condiciones previas aplicables están resueltas antes de activar el tratamiento y las medidas aprobadas superan sus ensayos. El informe diferencia verificación técnica de revisión de suficiencia jurídica y del impacto sobre titulares.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C16 a C23. Verificaciones M08 y M12, con M01, M02, M05 y M10.
+
+
+\par\begingroup
+\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+\ifdim\dimen0<12\baselineskip\newpage\fi
+\endgroup
+\subsection{F10. Desarrollo seguro y liberación}
+
+\bloqueficha{Fuente normativa}
+Ley 21.719, disposiciones del texto modificado correspondientes a los arts. 14 quáter y 14 quinquies, como fundamento de protección desde el diseño y seguridad~\cite[arts. 14 quáter y 14 quinquies]{ley21719}. Referencias técnicas seleccionadas: ISO/IEC 27002, controles 8.25 a 8.33, guías OWASP por plataforma y SSDF 1.1~\cite{iso27002,owaspASVS2025,owaspMASVS,owaspTCASVS,nistSSDF2022}.
+
+\bloqueficha{Requisito técnico}
+Cada cambio que afecte al tratamiento debe tener requisitos y controles revisados, pruebas pertinentes y una decisión de liberación vinculada al artefacto evaluado. La ausencia de una plataforma de automatización no exime de ejecutar y conservar las comprobaciones previstas.
+
+\bloqueficha{Entradas y responsables}
+El dueño de la aplicación fija alcance y responsables. Desarrollo conserva cambios y pruebas. Seguridad revisa hallazgos y selección de requisitos. Privacidad evalúa cambios de tratamiento. Operaciones identifica el artefacto que se despliega y mantiene la capacidad de reversión.
+
+\bloqueficha{Implementación}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Revisar el cambio antes de construir.} Incorporar a la tarea finalidad, campos, permisos, destinos, dependencias y efecto sobre conservación o derechos. Un campo, biblioteca o proveedor nuevo puede requerir actualizar el ANF y el aviso. Seleccionar requisitos ASVS, MASVS o TCASVS con versión e identificador exactos.
+\item \textbf{Implementar con revisión.} Vincular el cambio a su requisito y revisar validación de entrada, autorización, manejo de errores y exposición de datos. Separar la persona que implementa de quien revisa cambios críticos según la política definida. Proteger ramas, cuentas y secretos del repositorio.
+\item \textbf{Preparar entornos y datos.} Separar credenciales y configuración de desarrollo, prueba y producción. Usar datos sintéticos como opción inicial. Cualquier uso excepcional de datos reales debe tener aprobación y salvaguardas específicas. Comprobar que compilaciones y diagnósticos no empaquetan credenciales o archivos internos.
+\item \textbf{Ejecutar un conjunto definido de verificaciones.} Incluir análisis estático, dependencias, secretos y configuración según las tecnologías presentes. Añadir las pruebas de autorización, consentimiento, minimización, derechos, supresión y recuperación aplicables. Cada ejecución identifica herramienta y versión, parámetros, alcance y datos de prueba.
+\item \textbf{Tratar hallazgos.} Registrar evidencia, reproducibilidad, impacto, responsable y condición de corrección. Una señal asistida requiere confirmación. La excepción interna tiene alcance y vencimiento, pero no convierte una obligación legal incumplida en satisfecha. Repetir la comprobación tras corregir.
+\item \textbf{Vincular revisión y artefacto.} Identificar revisión del repositorio, artefacto, configuración y entorno. Conservar un manifiesto de verificaciones y aprobaciones. Antes de desplegar, comprobar que corresponden a esa versión. Un cambio posterior exige revisar las pruebas afectadas.
+\item \textbf{Comenzar bajo demanda y automatizar después.} Al inicio, ejecutar las herramientas y revisiones mediante un procedimiento controlado, con invocaciones MCP cuando estén implementadas. Posteriormente incorporar comprobaciones deterministas a CI/CD. Las decisiones jurídicas y los casos asistidos mantienen revisión humana.
+\item \textbf{Supervisar tras la liberación.} Comprobar controles esenciales, alertas y capacidad de reversión. Si se revierte una versión con migraciones o datos nuevos, revisar qué operaciones siguen siendo seguras y qué cambios de datos no se revierten automáticamente.
+\end{enumerate}
+
+\bloqueficha{Pruebas y resultados esperados}
+\begin{enumerate}[leftmargin=*,itemsep=.35\baselineskip]
+\item \textbf{Nuevo tratamiento encubierto.} Añadir un campo o destino a un cambio sin actualizar inventario ni requisito. La revisión o comparación de esquemas debe detectarlo y dejar la liberación pendiente.
+\item \textbf{Artefacto no revisado.} Intentar liberar una versión distinta de la probada o con una revisión obligatoria ausente. El procedimiento manual o el control automatizado debe rechazarla y registrar el motivo.
+\item \textbf{Hallazgos controlados.} Introducir en un repositorio de prueba un secreto sintético y una dependencia vulnerable seleccionada para el ensayo. La comprobación debe detectar los casos previstos sin divulgar credenciales reales. Verificar el tratamiento de falsos positivos y las exclusiones documentadas.
+\item \textbf{Corrección y regresión.} Corregir una autorización defectuosa y repetir tanto la prueba negativa como un acceso válido. Debe impedirse el acceso indebido y mantenerse la funcionalidad autorizada.
+\item \textbf{Repetibilidad y operación.} Repetir las verificaciones sobre el mismo artefacto y configuración. Las diferencias de resultado deben explicarse por datos, entorno o herramientas identificados. Ensayar la reversión y registrar los límites cuando existan cambios de datos irreversibles.
+\end{enumerate}
+
+\bloqueficha{Evidencia que se debe conservar}
+Tareas vinculadas, requisitos por versión, revisión de cambios, manifiesto de artefacto, configuración, reportes de herramientas, pruebas funcionales y de seguridad, resolución de hallazgos y acta de liberación. Registrar expresamente cualquier verificación que siga pendiente.
+
+\bloqueficha{Criterio de aceptación}
+El artefacto liberado es el revisado, las comprobaciones aplicables tienen evidencia y los hallazgos bloqueantes están resueltos. Una herramienta aún no implementada se identifica como pendiente y no produce un resultado ficticio de verificación.
+
+\bloqueficha{Trazabilidad dentro de la propuesta}
+C05, C11 y C12. Verificaciones M01 a M12 según aplicabilidad y catálogo de requisitos del ANF.
+
+\par\endgroup
+
+\section{Complejidad, estados y evidencia}
+La complejidad no expresa importancia legal: baja = regla local/\allowbreak configuración. Media = varios módulos/\allowbreak integración. Alta = sistemas distribuidos, proveedores o juicio interdisciplinario. A = automática. S = asistida. M = manual. El MCP informa la parte técnica con alcance y versión. No asigna conformidad legal global.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.19\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.4\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.41\textwidth-2\tabcolsep\relax}}
+\caption{Estados de implementación y verificación. Fuente: Elaboración propia.}\label{tab:estados}\\
+\toprule Estado & Criterio & No basta con\\
+\midrule\endfirsthead
+\toprule Estado & Criterio & No basta con\\
+\midrule\endhead
+Pendiente & Falta aplicabilidad, prueba, aprobador o evidencia. & Herramienta instalada o tarea abierta.\\
+Implementado & Cambio/\allowbreak configuración presente en versión y entorno indicados. & Código unido sin despliegue ni validación.\\
+Verificado & Criterio pasado, cobertura declarada, evidencia preservada y revisión hecha según método. & Escáner limpio aislado o porcentaje agregado.\\
+Parcial & Parte cubierta, brecha y dueño registrados. & Aceptar riesgo legalmente exigible.\\
+No conforme & Criterio falla o falta condición previa exigible. & Excepción técnica.\\
+No aplica justificado & Persona competente documenta hechos/\allowbreak condición y fecha de reexamen. & Campo vacío o presunción del MCP.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Evidencia: requisito, ASC/\allowbreak check ID y versión, app/\allowbreak release, entorno, alcance, fecha, método, criterio, resultado, hallazgo, responsable, revisión y localizador. Evitar tokens, contraseñas, bases reales o datos personales en el expediente. Hash de archivo apoya integridad, pero no valida veracidad/\allowbreak completitud.
+
+\section{Implementación sin pipeline existente}
+\begin{enumerate}
+\item Aprobar ONF, perfiles, responsables y taxonomía. Inventariar tratamientos y sistemas.
+\item Definir las reglas MCP por check, incluir datasets sintéticos, permitir/\allowbreak rechazar valores y formato de evidencia.
+\item Ejecutar M01 a M06 y M09 a M11 bajo demanda sobre repositorios y entornos de prueba. Muestrear falsos positivos y cobertura.
+\item Ensayar manualmente derechos, incidentes, EIPD y casos especiales. Corregir brechas antes de liberar la operación afectada.
+\item En fase posterior integrar checks deterministas en CI/\allowbreak CD. Señales asistidas requieren triage, y decisiones legales mantienen aprobación humana.
+\item Repetir ante cambio de finalidad, dato, permiso, plataforma, SDK, proveedor, país, incidente y versión regulatoria.
+\end{enumerate}
+
+\section{Roles y puntos que requieren acción organizativa}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.29\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.35\textwidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.36\textwidth-2\tabcolsep\relax}}
+\caption{Roles y responsabilidades de la propuesta. Fuente: Elaboración propia.}\label{tab:responsabilidades}\\
+\toprule Actividad & Autoridad funcional & Aporte técnico\\
+\midrule\endfirsthead
+\toprule Actividad & Autoridad funcional & Aporte técnico\\
+\midrule\endhead
+Rol/\allowbreak base/\allowbreak finalidad/\allowbreak excepciones & Privacidad/\allowbreak Legal y dueño del tratamiento & Mapas de datos, límites, configuración y consecuencia.\\
+ANF/\allowbreak ASC y perfil de riesgo & Dueño de app con Seguridad/\allowbreak AppSec & Arquitectura, requisitos, test y evidencia.\\
+Implementación & Desarrollo/\allowbreak Plataforma/\allowbreak Operación & Código/\allowbreak configuración y señales repetibles.\\
+Verificación & Verificador designado & Reproducibilidad, triage y alcance probado.\\
+Derechos/\allowbreak incidente & Autoridad/\allowbreak proceso organizativo & Encontrar, bloquear, corregir, exportar y preparar antecedentes.\\
+Modelo prevención/\allowbreak certificación & Dirección y responsables de cumplimiento & Sistema soporta caracterización y evidencia, no sustituye programa ni certificación.\\
+\bottomrule
+\end{longtable}
+\endgroup
+Estos puntos se entrelazan con el software, pero no se cumplen sólo con una configuración o función: la organización debe asignar autoridad, proceso, contratos, recursos y decisión. La Ley 21.719 impone acciones preventivas. El modelo de prevención previsto en el art. 49 del texto modificado mediante la Ley 21.719 es voluntario y, si se adopta, activa sus elementos y el reglamento DS 662. \cite{ley21719,decreto662}
+
+\section{Pendientes para aprobación interna}
+\begin{enumerate}
+\item Validar ley/\allowbreak versión vigente, fechas, instrucciones de la Agencia y normas sectoriales en fecha de adopción.
+\item Resolver roles, tratamientos, categorías, plataforma, flujos, países y proveedores reales. No usar las condicionales como exclusiones en bloque.
+\item Contrastar contenido completo/\allowbreak licenciado de ISO 27034 y fijar la naturaleza de cada referencia. Los controles ISO citados apoyan el marco. No se presume que todos apliquen.
+\item Congelar las versiones OWASP indicadas y revisar los identificadores contra sus publicaciones oficiales, incluida TCASVS 5.0.2.
+\item Definir MCP, umbrales, repositorios, handling de falsos positivos, responsables de revisión y protección/\allowbreak retención de evidencia.
+\item Ejecutar pruebas con datos sintéticos. Validar borrado/\allowbreak restauración, derechos y bloqueo en todas las rutas reales.
+\item Aprobar gates, responsables y proceso de excepciones. Un incumplimiento legal no se convierte en conforme por aceptación de riesgo.
+\end{enumerate}

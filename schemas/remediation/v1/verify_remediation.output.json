@@ -1,0 +1,158 @@
+{
+  "$defs": {
+    "Difference": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "before_item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Before Item Id"
+        },
+        "after_item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After Item Id"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "selected": {
+          "title": "Selected",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rule_id",
+        "before_item_id",
+        "after_item_id",
+        "state",
+        "reason",
+        "selected"
+      ],
+      "title": "Difference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "rem/1.0",
+      "default": "rem/1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "source_report_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Report Ids",
+      "type": "array"
+    },
+    "catalog_version": {
+      "title": "Catalog Version",
+      "type": "string"
+    },
+    "catalog_digest": {
+      "title": "Catalog Digest",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "partial",
+        "blocked"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "human_review_status": {
+      "const": "pending",
+      "default": "pending",
+      "title": "Human Review Status",
+      "type": "string"
+    },
+    "legal_conclusion": {
+      "const": "not_determined",
+      "default": "not_determined",
+      "title": "Legal Conclusion",
+      "type": "string"
+    },
+    "automatic_closure": {
+      "const": false,
+      "default": false,
+      "title": "Automatic Closure",
+      "type": "boolean"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "differences": {
+      "items": {
+        "$ref": "#/$defs/Difference"
+      },
+      "title": "Differences",
+      "type": "array"
+    }
+  },
+  "required": [
+    "target_id",
+    "scope_id",
+    "source_report_ids",
+    "catalog_version",
+    "catalog_digest",
+    "status",
+    "blockers",
+    "limitations",
+    "counts",
+    "differences"
+  ],
+  "title": "Comparison",
+  "type": "object"
+}

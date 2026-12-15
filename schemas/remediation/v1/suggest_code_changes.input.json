@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "properties": {
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "item_id": {
+      "title": "Item Id",
+      "type": "string"
+    },
+    "stack_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stack Id"
+    }
+  },
+  "required": [
+    "target_id",
+    "scope_id",
+    "report_id",
+    "item_id"
+  ],
+  "title": "suggest_code_changesArguments"
+}

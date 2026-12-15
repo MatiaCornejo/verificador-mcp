@@ -1,0 +1,72 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M12",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "rev",
+      "kind": "change_review",
+      "observations": {
+        "critical": true,
+        "review_ref": "PR-41",
+        "branch_protection_ref": "cfg-3",
+        "author": "ana",
+        "reviewer": "luis"
+      }
+    },
+    {
+      "case_id": "ret",
+      "kind": "finding_retest",
+      "observations": {
+        "findings": [
+          {
+            "id": "F1",
+            "status": "fixed",
+            "fix_ref": "c1",
+            "retest_ref": "t1",
+            "retest_result": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "rb",
+      "kind": "rollback_rehearsal",
+      "observations": {
+        "controls": [
+          "db"
+        ],
+        "version": "12",
+        "irreversible_changes": [
+          {
+            "explanation": "columna eliminada, respaldo previo"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "rep",
+      "kind": "repeat_runs",
+      "observations": {
+        "runs": [
+          {
+            "run_id": "1",
+            "inputs_digest": "d1",
+            "environment": "ci",
+            "tool_version": "1.0",
+            "result": "pass"
+          },
+          {
+            "run_id": "2",
+            "inputs_digest": "d1",
+            "environment": "ci",
+            "tool_version": "1.0",
+            "result": "pass"
+          }
+        ]
+      }
+    }
+  ]
+}

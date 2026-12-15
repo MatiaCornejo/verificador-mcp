@@ -1,0 +1,15 @@
+{
+  "law": "Ley 19.628 según Ley 21.719 (protección y tratamiento de datos personales)",
+  "version": "2026-12-01",
+  "in_force_from": "2026-12-01",
+  "source": "BCN LeyChile idNorma 141599 y 1209272 (descargado el 2026-10-23)",
+  "files": {
+    "ley-19628-version-2026-12-01.xml": "3e3d2f5fd5bb2f75f5b70d1916cd34357ce28e9469434c1162a3c01d0dbda000",
+    "ley-19628-version-2026-12-01.txt": "df08b3eb994a64424b581a9e296705d2beef40872041da820232b7d97bce2e4e",
+    "ley-21719-texto-modificatorio.xml": "4b60e4c81b043b7f74f744c711ea9a382be2f38db6732ab6b8a0728a5c64480c"
+  },
+  "note": "La versión aún no rige antes de in_force_from; revisar modificaciones posteriores antes de citar. Los textos están en docs/normativa/. `project_sources` es el texto de la ley que aporta el proyecto en compliance-security/; las citas de las reglas de extensión (arts. 8° bis, 14 quinquies, 15 bis, 16 ter) coinciden con él.",
+  "project_sources": {
+    "compliance-security/Ley/Ley 21719.md": "30442274bec5071ca70a8ffe9a10323e614cf1945f06d0a929575a48daa39d5a"
+  }
+}

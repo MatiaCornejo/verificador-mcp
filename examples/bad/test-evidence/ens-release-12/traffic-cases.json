@@ -1,0 +1,33 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M10",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "o",
+      "kind": "outbound",
+      "observations": {
+        "destination": "api.stripe.com",
+        "fields": [
+          "amount"
+        ]
+      }
+    },
+    {
+      "case_id": "b",
+      "kind": "blocking_test",
+      "observations": {
+        "blocked_before_send": true
+      }
+    },
+    {
+      "case_id": "redir",
+      "kind": "redirect",
+      "observations": {
+        "final_destination": "evil.example"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M07",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "r",
+      "kind": "receipt",
+      "observations": {
+        "received_at_before": "x",
+        "received_at_after": "x",
+        "folio_before": 1,
+        "folio_after": 1
+      }
+    },
+    {
+      "case_id": "d",
+      "kind": "delivery",
+      "observations": {
+        "contains_foreign_subject_data": false,
+        "authenticated": true
+      }
+    },
+    {
+      "case_id": "t",
+      "kind": "deadline",
+      "observations": {
+        "reference_case_id": "t1",
+        "computed_due": "2026-11-10"
+      }
+    },
+    {
+      "case_id": "x",
+      "kind": "right_execution",
+      "observations": {
+        "sources": {
+          "db": true,
+          "search": true
+        }
+      }
+    },
+    {
+      "case_id": "rect",
+      "kind": "rectification",
+      "observations": {
+        "corrected_value": "B",
+        "final_value": "B",
+        "destination_down": true,
+        "destination_state": "pending",
+        "destinations": {
+          "search": "applied"
+        }
+      }
+    },
+    {
+      "case_id": "port",
+      "kind": "portability",
+      "observations": {
+        "exported_fields": [
+          "name",
+          "email"
+        ],
+        "parseable": true,
+        "authorized": true
+      }
+    },
+    {
+      "case_id": "idem",
+      "kind": "idempotency",
+      "observations": {
+        "effects_after_first": 1,
+        "effects_after_repeat": 1
+      }
+    }
+  ]
+}

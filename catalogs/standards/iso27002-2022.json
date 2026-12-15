@@ -1,0 +1,101 @@
+{
+ "standard": "ISO_27002",
+ "edition": "2022",
+ "origin": "compliance-security",
+ "license": "Documento del proyecto (resumen; no es el texto de la norma ISO)",
+ "note": "Solo los numerales que los documentos del proyecto desarrollan; un numeral ausente aquí no significa que no exista en la norma.",
+ "sources": [
+  {
+   "path": "ISO/27002.md",
+   "sha256": "30fa026cbc4e8a56e5baf864da70b0bd94e73430cab4bffecfdc1eb4ba03c4fe"
+  }
+ ],
+ "count": 17,
+ "entries": [
+  {
+   "id": "8.25",
+   "title": "Desarrollo seguro de software",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.26",
+   "title": "Arquitectura e ingeniería de sistemas seguros",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.27",
+   "title": "Codificación segura",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.28",
+   "title": "Pruebas de seguridad en desarrollo y aceptación",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.29",
+   "title": "Evaluación de seguridad de componentes externos",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.31",
+   "title": "Separación de entornos de desarrollo, prueba y producción",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.32",
+   "title": "Gestión de cambios",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.8",
+   "title": "Gestión de vulnerabilidades técnicas",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.9",
+   "title": "Gestión de configuración (Infrastructure as Code)",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.20",
+   "title": "& 8.21 Seguridad y segregación en redes",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.6",
+   "title": "Gestión de capacidad",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.13",
+   "title": "Copias de seguridad (Backups)",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.14",
+   "title": "Redundancia de instalaciones de procesamiento",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "5.29",
+   "title": "& 5.30 Continuidad del negocio y preparación de las TIC",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.15",
+   "title": "Registros de eventos (Logging) & 8.16 Actividades de monitoreo",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.24",
+   "title": "Uso de criptografía",
+   "source_locator": "ISO/27002.md"
+  },
+  {
+   "id": "8.2",
+   "title": "& 8.5 Autenticación y Autorización en Software",
+   "source_locator": "ISO/27002.md"
+  }
+ ]
+}

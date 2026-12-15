@@ -1,0 +1,15 @@
+{
+  "scope_id": "scope1",
+  "artifact_revision": "release-12",
+  "items": [
+    {
+      "decision_id": "D1",
+      "treatment_id": "T1",
+      "application": "crm",
+      "scope": "clientes",
+      "date": "2026-10-01",
+      "approver": "dpo",
+      "reviewed_at": "2026-10-02"
+    }
+  ]
+}

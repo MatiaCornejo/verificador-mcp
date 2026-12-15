@@ -1,0 +1,38 @@
+{
+  "envelope": "evidence-cases/1",
+  "check_id": "M08",
+  "artifact_revision": "release-12",
+  "scope_id": "scope1",
+  "origin": "provided_report",
+  "cases": [
+    {
+      "case_id": "c1",
+      "kind": "consent_sequence",
+      "observations": {
+        "events": [
+          {
+            "version": 1,
+            "type": "grant"
+          },
+          {
+            "version": 2,
+            "type": "withdraw"
+          }
+        ],
+        "final_state": "granted",
+        "optional_use_allowed": true,
+        "duplicate_effects": 0
+      }
+    },
+    {
+      "case_id": "geo",
+      "kind": "geolocation",
+      "observations": {
+        "precision_m": 500,
+        "interval_s": 600,
+        "background_collection": false,
+        "alternative_path_after_refusal": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "artifact_revision": "release-12",
+  "extends": "org-baseline",
+  "M01": {
+    "inventory": [
+      {
+        "component": "openapi",
+        "operation": "POST /users",
+        "direction": "in",
+        "field_path": "email",
+        "type": "string",
+        "classification": "personal",
+        "purpose": "P1",
+        "owner": "team"
+      },
+      {
+        "component": "openapi",
+        "operation": "POST /users",
+        "direction": "out",
+        "field_path": "email",
+        "type": "string",
+        "classification": "personal",
+        "purpose": "P1",
+        "owner": "team"
+      },
+      {
+        "component": "openapi",
+        "operation": "POST /users",
+        "direction": "in",
+        "field_path": "name",
+        "type": "string",
+        "classification": "personal",
+        "purpose": "P1",
+        "owner": "team"
+      },
+      {
+        "component": "openapi",
+        "operation": "POST /users",
+        "direction": "out",
+        "field_path": "name",
+        "type": "string",
+        "classification": "personal",
+        "purpose": "P1",
+        "owner": "team"
+      }
+    ],
+    "destinations": [
+      {
+        "destination_key": "api.stripe.com",
+        "purpose": "pagos",
+        "owner": "team"
+      }
+    ]
+  },
+  "M02": {
+    "canaries": [
+      "SYNTH_run1_case1"
+    ],
+    "sinks": [
+      {
+        "sink_id": "app",
+        "path": "logs/app.log",
+        "allowed": false
+      },
+      {
+        "sink_id": "audit",
+        "path": "logs/audit.log",
+        "allowed": true
+      }
+    ]
+  },
+  "M03": {
+    "datasets": [
+      {
+        "dataset_id": "syn",
+        "path": "syn.csv"
+      }
+    ]
+  },
+  "M05": {
+    "field_allowlist": {
+      "user": [
+        "id",
+        "name"
+      ]
+    }
+  },
+  "M06": {
+    "policy": {
+      "allowed_principals": [
+        "backup-svc"
+      ]
+    }
+  },
+  "M07": {
+    "sources": [
+      "db",
+      "search"
+    ],
+    "export_fields": [
+      "name",
+      "email"
+    ]
+  },
+  "M08": {
+    "treatments": [
+      {
+        "treatment_id": "T1",
+        "purpose_id": "P1",
+        "legal_basis_ref": "LB-1",
+        "application": "crm",
+        "scope": "clientes",
+        "decision_required": true
+      }
+    ]
+  },
+  "M09": {
+    "copy_map": [
+      {
+        "copy_id": "db"
+      },
+      {
+        "copy_id": "cache"
+      }
+    ]
+  },
+  "M10": {
+    "approved": [
+      {
+        "destination_key": "api.stripe.com",
+        "fields": [
+          "amount"
+        ],
+        "region": "us",
+        "region_source": "documented"
+      }
+    ]
+  },
+  "M12": {
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "category": "health",
+        "applicability": "required",
+        "scope": "app-salud"
+      }
+    ]
+  }
+}

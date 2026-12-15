@@ -1,0 +1,529 @@
+{
+  "M03": {
+    "required_safeguards": [
+      "encrypted"
+    ]
+  },
+  "M04": {
+    "baseline": {
+      "argon2": {
+        "m_min": 19456,
+        "t_min": 2,
+        "p_min": 1
+      },
+      "bcrypt": {
+        "cost_min": 10
+      }
+    }
+  },
+  "M05": {
+    "special_profiles": [
+      "minor"
+    ],
+    "age_rule": {
+      "min_age": 14,
+      "exceptions": [],
+      "sensitive_guardian_below": 16
+    },
+    "auth_markers": [
+      "auth",
+      "login",
+      "jwt",
+      "token",
+      "session",
+      "permission",
+      "current_user",
+      "guard",
+      "protected",
+      "bearer",
+      "oauth",
+      "apikey",
+      "api_key",
+      "authorize",
+      "role",
+      "principal",
+      "identity",
+      "verify",
+      "locals"
+    ]
+  },
+  "M06": {
+    "policy": {
+      "encrypted_required": true,
+      "retention_days_max": 30,
+      "rto_s": 21600
+    }
+  },
+  "M07": {
+    "deadline_rule": {
+      "amount": 30,
+      "unit": "calendar_days",
+      "holidays": [],
+      "extension": {
+        "amount": 30,
+        "unit": "calendar_days"
+      }
+    },
+    "temporal_cases": []
+  },
+  "M08": {
+    "geolocation": {
+      "max_precision_m": 100,
+      "min_interval_s": 60
+    }
+  },
+  "M09": {
+    "retention": {
+      "days": 90
+    }
+  },
+  "M11": {
+    "tls_baseline": {
+      "min_version": "TLSv1.2"
+    }
+  },
+  "M12": {
+    "max_advisory_age_days": 30,
+    "blocking_severities": [
+      "critical",
+      "high"
+    ]
+  },
+  "PII": {
+    "patterns": {
+      "EMAIL": {
+        "regex": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+        "confidence": "media"
+      },
+      "CREDIT_CARD": {
+        "regex": "(?<!\\d\\.)\\b(?:\\d[ -]?){13,19}\\b(?!\\.\\d|[eE][+-]?\\d)",
+        "validator": "tarjeta_credito",
+        "confidence": "baja"
+      },
+      "IPV4": {
+        "regex": "\\b(?:(?:25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)\\b",
+        "validator": "ipv4_valido",
+        "confidence": "media"
+      },
+      "RUT_CL": {
+        "regex": "\\b\\d{1,2}\\.?\\d{3}\\.?\\d{3}-?[\\dkK]\\b",
+        "validator": "rut_cl_modulo11",
+        "confidence": "media"
+      },
+      "PHONE_CL": {
+        "regex": "(?<!\\d)(?<!\\d\\.)(?:\\+?56)?\\s?9\\s?\\d{4}\\s?\\d{4}\\b(?!\\.\\d|[eE][+-]?\\d)",
+        "confidence": "media"
+      },
+      "PATENTE_CL": {
+        "regex": "\\b[A-Za-z]{2}[.\\-]?\\d{4}\\b|\\b[BCDFGHJKLPRSTVWXYZbcdfghjklprstvwxyz]{4}[.\\-]?\\d{2}\\b",
+        "confidence": "baja",
+        "context_keywords": [
+          "patente",
+          "placa",
+          "ppu",
+          "vehiculo",
+          "vehículo",
+          "matricula",
+          "matrícula",
+          "plate"
+        ]
+      },
+      "MARITAL_STATUS_CL": {
+        "regex": "(?i)\\b(solter[oa]|casad[oa]|viud[oa]|divorciad[oa]|separad[oa] judicialmente|conviviente civil|anulad[oa])\\b",
+        "confidence": "media"
+      },
+      "SENSITIVE_HEALTH": {
+        "regex": "(?i)\\b(fonasa|banm[ée]dica|consalud|cruz blanca|colmena|vida tres|nueva masvida|isapre\\W{0,3}esencial)\\b",
+        "confidence": "media"
+      }
+    },
+    "field_keywords": [
+      {
+        "keyword": "email",
+        "pii_type": "EMAIL",
+        "confidence": "media"
+      },
+      {
+        "keyword": "phone",
+        "pii_type": "PHONE",
+        "confidence": "media"
+      },
+      {
+        "keyword": "telefono",
+        "pii_type": "PHONE",
+        "confidence": "media"
+      },
+      {
+        "keyword": "rut",
+        "pii_type": "RUT_CL",
+        "confidence": "media"
+      },
+      {
+        "keyword": "nombre",
+        "pii_type": "NAME",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "apellido",
+        "pii_type": "NAME",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "direccion",
+        "pii_type": "ADDRESS",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "salud",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "diagnostico",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "biometria",
+        "pii_type": "SENSITIVE_BIOMETRIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "huella",
+        "pii_type": "SENSITIVE_BIOMETRIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "sindical",
+        "pii_type": "SENSITIVE_UNION",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "afiliacion_sindical",
+        "pii_type": "SENSITIVE_UNION",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "religion",
+        "pii_type": "SENSITIVE_RELIGION",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "orientacion_sexual",
+        "pii_type": "SENSITIVE_SEXUAL_ORIENTATION",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "genero",
+        "pii_type": "SENSITIVE_GENDER",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "identidad_de_genero",
+        "pii_type": "SENSITIVE_GENDER",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "discapacidad",
+        "pii_type": "SENSITIVE_DISABILITY",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "situacion_socioeconomica",
+        "pii_type": "SENSITIVE_SOCIOECONOMIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "estado_civil",
+        "pii_type": "MARITAL_STATUS_CL",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "enfermedad",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "condicion_medica",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "patologia",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "tratamiento_medico",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "medicamento",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "isapre",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "fonasa",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "plan_salud",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "prevision_salud",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "cotizacion_salud",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "salario",
+        "pii_type": "SENSITIVE_SOCIOECONOMIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "sueldo",
+        "pii_type": "SENSITIVE_SOCIOECONOMIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "renta",
+        "pii_type": "SENSITIVE_SOCIOECONOMIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "remuneracion",
+        "pii_type": "SENSITIVE_SOCIOECONOMIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "ingreso_mensual",
+        "pii_type": "SENSITIVE_SOCIOECONOMIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "patente",
+        "pii_type": "PATENTE_CL",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "placa_patente",
+        "pii_type": "PATENTE_CL",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "ppu",
+        "pii_type": "PATENTE_CL",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "full_name",
+        "pii_type": "NAME",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "first_name",
+        "pii_type": "NAME",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "last_name",
+        "pii_type": "NAME",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "username",
+        "pii_type": "NAME",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "fitzpatrick",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "cancer",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "mole_count",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "smoking",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "alcohol",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "pesticide",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "symptom",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "body_location",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "image_path",
+        "pii_type": "SENSITIVE_HEALTH",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "etnia",
+        "pii_type": "SENSITIVE_ETHNIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "origen_etnico",
+        "pii_type": "SENSITIVE_ETHNIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "origen_racial",
+        "pii_type": "SENSITIVE_ETHNIC",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "afiliacion_politica",
+        "pii_type": "SENSITIVE_POLITICAL",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "partido_politico",
+        "pii_type": "SENSITIVE_POLITICAL",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "ideologia",
+        "pii_type": "SENSITIVE_IDEOLOGY",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "conviccion",
+        "pii_type": "SENSITIVE_IDEOLOGY",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "genetic",
+        "pii_type": "SENSITIVE_BIOLOGICAL_PROFILE",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "genoma",
+        "pii_type": "SENSITIVE_BIOLOGICAL_PROFILE",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "perfil_biologico",
+        "pii_type": "SENSITIVE_BIOLOGICAL_PROFILE",
+        "confidence": "baja"
+      },
+      {
+        "keyword": "vida_sexual",
+        "pii_type": "SENSITIVE_SEXUAL_ORIENTATION",
+        "confidence": "baja"
+      }
+    ],
+    "allowlist": {
+      "IPV4": [
+        "^127\\.0\\.0\\.1$",
+        "^0\\.0\\.0\\.0$",
+        "^10\\.",
+        "^192\\.168\\."
+      ],
+      "CREDIT_CARD": [
+        "^4242[ -]?4242[ -]?4242[ -]?4242$",
+        "^4000[ -]?0000[ -]?0000[ -]?0002$"
+      ],
+      "EMAIL": [
+        "(?i)^.+\\.(png|jpe?g|gif|svg|webp|bmp|ico|tiff?|heic|avif)$"
+      ]
+    }
+  },
+  "M02": {
+    "log_object_names": [
+      "row",
+      "rows",
+      "record",
+      "records",
+      "data",
+      "payload",
+      "body",
+      "request",
+      "req",
+      "form",
+      "params",
+      "kwargs",
+      "args",
+      "item",
+      "entity",
+      "dto",
+      "user",
+      "patient",
+      "customer",
+      "profile",
+      "session"
+    ]
+  },
+  "M10": {
+    "sdk_table": {
+      "sentry-sdk": "*.sentry.io",
+      "@sentry/browser": "*.sentry.io",
+      "@sentry/node": "*.sentry.io",
+      "@sentry/react": "*.sentry.io",
+      "sentry_flutter": "*.sentry.io",
+      "firebase-admin": "*.googleapis.com",
+      "firebase": "*.googleapis.com",
+      "@firebase/app": "*.googleapis.com",
+      "firebase_core": "*.googleapis.com",
+      "firebase_analytics": "*.googleapis.com",
+      "firebase_messaging": "*.googleapis.com",
+      "mixpanel": "*.mixpanel.com",
+      "mixpanel-browser": "*.mixpanel.com",
+      "mixpanel_flutter": "*.mixpanel.com",
+      "analytics-node": "*.segment.io",
+      "@segment/analytics-next": "*.segment.io",
+      "stripe": "*.stripe.com",
+      "@stripe/stripe-js": "*.stripe.com",
+      "flutter_stripe": "*.stripe.com",
+      "amplitude": "*.amplitude.com",
+      "@amplitude/analytics-browser": "*.amplitude.com",
+      "amplitude_flutter": "*.amplitude.com",
+      "ddtrace": "*.datadoghq.com",
+      "dd-trace": "*.datadoghq.com",
+      "datadog_flutter_plugin": "*.datadoghq.com",
+      "posthog": "*.posthog.com",
+      "posthog-js": "*.posthog.com",
+      "posthog_flutter": "*.posthog.com",
+      "google_fonts": [
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ]
+    }
+  }
+}
